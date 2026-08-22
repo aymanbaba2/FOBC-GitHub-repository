@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join — Fintech of Boston College</title>
+  <meta name="description" content="Join Fintech of Boston College as a General Member, opt into the mailing list, or flag interest in the Investment Committee.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Karla:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-inner">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/brand/logo.svg" alt="Fintech of Boston College" width="384" height="384">
+    </a>
+    <ul class="nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="team.html">Team</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="join.html" aria-current="page">Join</a></li>
+    </ul>
+  </header>
+  <main id="main">
+    <header class="page-hero is-centered">
+      <h1>Join the roster.</h1>
+      <p class="lede">General membership is open to full-time Boston College undergraduates who will be listed on the MyBC roster.</p>
+    </header>
+    <div class="form-wrap">
+      <form id="join-form" class="form-panel" novalidate>
+        <label>
+          Full name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>
+          BC email
+          <input type="email" name="email" autocomplete="email" inputmode="email" required>
+        </label>
+        <label>
+          Class year
+          <select name="year" required>
+            <option value="">Select</option>
+            <option>2027</option>
+            <option>2028</option>
+            <option>2029</option>
+            <option>2030</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Major <span>(optional)</span>
+          <input type="text" name="major" autocomplete="organization-title">
+        </label>
+        <label class="span-2">
+          How did you hear about FOBC?
+          <input type="text" name="source">
+        </label>
+        <div class="form-checks span-2">
+          <label class="check">
+            <input type="checkbox" name="full_time" value="yes" required>
+            I am a full-time undergraduate student at Boston College.
+          </label>
+          <label class="check">
+            <input type="checkbox" id="apply-ic" name="apply_ic" value="yes">
+            I want to be considered for the Investment Committee. A separate questionnaire will follow.
+          </label>
+          <label class="check">
+            <input type="checkbox" id="mailing-list" name="mailing_list" value="yes">
+            Add me to the mailing list.
+          </label>
+        </div>
+        <button class="btn btn-primary span-2" type="submit">Submit interest</button>
+        <p class="form-status span-2" id="form-status" hidden></p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>Fintech of Boston College (FOBC). A recognized undergraduate student organization.</p>
+    <p class="credit">Responses append to the club Google Sheet after the Apps Script web app URL is set in join.js.</p>
+  </footer>
+  <script src="join.js"></script>
+</body>
+</html>
