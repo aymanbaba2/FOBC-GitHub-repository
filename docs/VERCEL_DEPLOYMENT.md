@@ -32,8 +32,16 @@ the **Vishal Karir RSVP** tab. Updating GitHub alone does not deploy Apps Script
 
 ## Status
 
-Local Vercel configuration is prepared. GitHub repository selection, remote
-connection, Vercel import, production deployment, DNS, and the live Apps Script
-route still require verification. No deployment is implied by this guide.
+The private repository is `aymanbaba2/FOBC-GitHub-repository`, connected to the
+existing Vercel project `bc-fintech/fintech-of-boston-college`. Production tracks
+`main`; `codex/vercel-preview` is available for pre-production validation.
+Framework is Other and Root Directory is blank; `vercel.json` supplies the build
+and output settings. The existing custom domain redirects `bcfintech.org` to
+`www.bcfintech.org`, which is assigned to Production. Preserve this DNS setup.
+
+The GitHub-backed release and live Apps Script route still require verification.
+The last inspected production deployment was an older Vercel Drop upload, not
+the newly pushed GitHub version. Do not assume a push has shipped until Vercel
+shows a successful deployment for that commit and the live content is checked.
 
 Official reference: https://vercel.com/docs/project-configuration/vercel-json
