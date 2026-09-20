@@ -39,9 +39,16 @@ Framework is Other and Root Directory is blank; `vercel.json` supplies the build
 and output settings. The existing custom domain redirects `bcfintech.org` to
 `www.bcfintech.org`, which is assigned to Production. Preserve this DNS setup.
 
-The GitHub-backed release and live Apps Script route still require verification.
-The last inspected production deployment was an older Vercel Drop upload, not
-the newly pushed GitHub version. Do not assume a push has shipped until Vercel
-shows a successful deployment for that commit and the live content is checked.
+Release `96ebf9d` was successfully deployed to Production through GitHub and
+verified on the custom domain. Home and Events now feature Vishal Karir, and
+the event form uses the new event-specific source. Root and `/home` redirect
+correctly to `/home/`; extensionless Events and Join routes work. Private source
+paths and unknown routes return 404.
+
+The owner confirmed deploying the updated Apps Script before production
+publication. No live RSVP was submitted as part of release verification; local
+mock tests cover routing and form behavior. For future releases, confirm both
+the successful Vercel deployment and live content rather than assuming a push
+has shipped.
 
 Official reference: https://vercel.com/docs/project-configuration/vercel-json
