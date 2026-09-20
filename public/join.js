@@ -36,10 +36,16 @@ if (form) {
       year: data.get("year") || "",
       major: data.get("major") || "",
       source: data.get("source") || "",
-      full_time: yn(form.querySelector('[name="full_time"]')),
+      // Eligibility is assumed; preserve the Sheet's existing yes/no field.
+      full_time: "yes",
       apply_ic: yn(icToggle),
       mailing_list: yn(mailToggle),
     };
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Submitting…"; }
+    form.setAttribute("aria-busy", "true");
+    showStatus("Saving your details…", "loading");
 
     try {
       const response = await fetch(SHEETS_WEBAPP_URL, {
@@ -65,8 +71,10 @@ if (form) {
       }
 
       form.reset();
-      showStatus("Thank you. Your interest is on the FOBC roster sheet.", "ok");
+      window.location.assign("thank-you.html");
     } catch (err) {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Submit interest"; }
+      form.removeAttribute("aria-busy");
       showStatus("We could not save that just now. Try again in a moment, or message the club in Telegram.", "error");
     }
   });

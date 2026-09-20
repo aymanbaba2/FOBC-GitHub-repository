@@ -7,6 +7,10 @@
  */
 var SPREADSHEET_ID = "";
 var CLUB_INBOX = "";
+var KEVIN_JOHNSON_RSVP_SHEET = "Kevin Johnson RSVP";
+var SOLANA_ACROSS_CAMPUSES_RSVP_SHEET = "Solana Across Campuses RSVP";
+var DEFI_YIELD_STRATEGIES_RSVP_SHEET = "DeFi Yield Strategies RSVP";
+var VISHAL_KARIR_RSVP_SHEET = "Vishal Karir RSVP";
 
 function payload_(e) {
   if (e && e.postData && e.postData.contents) {
@@ -54,6 +58,32 @@ function joinSheet_() {
   return sheet;
 }
 
+function kevinJohnsonRsvpSheet_() {
+  return eventRsvpSheet_(KEVIN_JOHNSON_RSVP_SHEET);
+}
+
+function solanaAcrossCampusesRsvpSheet_() {
+  return eventRsvpSheet_(SOLANA_ACROSS_CAMPUSES_RSVP_SHEET);
+}
+
+function defiYieldStrategiesRsvpSheet_() {
+  return eventRsvpSheet_(DEFI_YIELD_STRATEGIES_RSVP_SHEET);
+}
+
+function eventRsvpSheet_(sheetName) {
+  const ss = spreadsheet_();
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp", "Name", "Email", "Event"]);
+    sheet.getRange(1, 1, 1, 4).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
 function inbox_() {
   const override = String(CLUB_INBOX || "").trim();
   if (override) return override;
@@ -65,34 +95,64 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     const p = payload_(e);
-    const row = [
-      new Date(),
-      p.name || "",
-      p.email || "",
-      p.year || "",
-      p.major || "",
-      p.source || "",
-      p.full_time || "no",
-      p.apply_ic || "no",
-      p.mailing_list || "no",
-    ];
-    joinSheet_().appendRow(row);
+    const source = String(p.source || "");
+    const isKevinRsvp = source.indexOf("Event RSVP — Kevin Johnson, Coinbase") === 0;
+    const isSolanaRsvp = source.indexOf("Event RSVP — Solana Across Campuses") === 0;
+    const isDefiYieldRsvp = source.indexOf("Event RSVP — DeFi Yield Strategies") === 0;
+    const isVishalRsvp = source === "Event RSVP — Vishal Karir — September 24, 2026";
+    const eventName = isKevinRsvp
+      ? "Kevin Johnson, Coinbase — September 14, 2026"
+      : isSolanaRsvp
+        ? "Solana Across Campuses — September 17, 2026"
+        : isDefiYieldRsvp
+          ? "Putting Capital to Work: Yield Strategies in DeFi — September 21, 2026"
+          : isVishalRsvp
+            ? "From Wall Street to Digital Assets: Vishal Karir, CFA — September 24, 2026"
+            : "";
+    const isEventRsvp = Boolean(eventName);
+    const row = isEventRsvp
+      ? [new Date(), p.name || "", p.email || "", eventName]
+      : [
+          new Date(),
+          p.name || "",
+          p.email || "",
+          p.year || "",
+          p.major || "",
+          p.source || "",
+          p.full_time || "no",
+          p.apply_ic || "no",
+          p.mailing_list || "no",
+        ];
+    (isKevinRsvp
+      ? kevinJohnsonRsvpSheet_()
+      : isSolanaRsvp
+        ? solanaAcrossCampusesRsvpSheet_()
+        : isDefiYieldRsvp
+          ? defiYieldStrategiesRsvpSheet_()
+          : isVishalRsvp
+            ? eventRsvpSheet_(VISHAL_KARIR_RSVP_SHEET)
+            : joinSheet_()).appendRow(row);
 
     try {
       const to = inbox_();
       if (to) {
         MailApp.sendEmail({
           to: to,
-          subject: "FOBC join: " + (p.name || "submission"),
-          body:
-            "Name: " + row[1] + "\n" +
-            "Email: " + row[2] + "\n" +
-            "Year: " + row[3] + "\n" +
-            "Major: " + row[4] + "\n" +
-            "Heard about: " + row[5] + "\n" +
-            "Full-time: " + row[6] + "\n" +
-            "Investment Committee: " + row[7] + "\n" +
-            "Mailing list: " + row[8] + "\n",
+          subject: isEventRsvp
+            ? "FOBC event RSVP: " + (p.name || "submission")
+            : "FOBC join: " + (p.name || "submission"),
+          body: isEventRsvp
+            ? "Name: " + row[1] + "\n" +
+              "Email: " + row[2] + "\n" +
+              "Event: " + row[3] + "\n"
+            : "Name: " + row[1] + "\n" +
+              "Email: " + row[2] + "\n" +
+              "Year: " + row[3] + "\n" +
+              "Major: " + row[4] + "\n" +
+              "Heard about: " + row[5] + "\n" +
+              "Full-time: " + row[6] + "\n" +
+              "Investment Committee: " + row[7] + "\n" +
+              "Mailing list: " + row[8] + "\n",
         });
       }
     } catch (mailErr) {

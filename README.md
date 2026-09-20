@@ -1,30 +1,60 @@
 # Fintech of Boston College
 
-Static site for [Fintech of Boston College](index.html) (FOBC). Open `index.html` in a browser, or serve the folder:
+## The website is `public/`
 
-```bash
-python3 -m http.server 8080
+**Edit and upload this same folder.** It contains the complete, final website:
+pages, fonts, images, styles, scripts, and redirects. No build, install, or copy
+step is required. Open [public/index.html](public/index.html) to preview it.
+
+```text
+bcfintech.org/
+├── public/          ← The only website. Upload this folder.
+├── docs/            ← Deployment, event publishing, and maintenance guides.
+├── sheet/           ← Google Apps Script backend; not part of the website upload.
+├── club-materials/  ← Slides, logo originals, and saved working files; not uploaded.
+└── README.md
 ```
 
-Then visit `http://localhost:8080`.
+## Deploy to Vercel with GitHub
 
-## Join form
+The root `vercel.json` serves `public/` with no install or build step and keeps
+the existing Home and Events URLs. Follow [the Vercel deployment guide](docs/VERCEL_DEPLOYMENT.md)
+for repository import, domain setup, and the separate Apps Script release.
 
-Responses live in a **private Google Sheet** owned by the club Gmail. The website can append a row; it cannot read the sheet. A copy of each submission is also emailed to that same account (or `CLUB_INBOX` in `sheet/Code.gs`).
+## Alternative: Cloudflare Pages
 
-1. Create a Google Sheet while signed into the club email. **Share → Restricted.** Do not use “Anyone with the link.”
-2. **Extensions → Apps Script**. Replace the default file with [`sheet/Code.gs`](sheet/Code.gs). Optionally set `CLUB_INBOX`. Save.
-3. **Deploy → New deployment → Web app**. Execute as *Me*. Who has access: *Anyone* (needed so the public form can POST; this is not sheet view access). Authorize mail and spreadsheet scopes.
-4. Copy the web app URL into [`join.js`](join.js) as `SHEETS_WEBAPP_URL`.
+For manual deployment, upload **`public/`**, not the entire repository.
+For Git-connected Pages, use:
 
-Do not publish the spreadsheet URL on the site. Do not use Web3Forms or Formsubmit if you want the data only in Google under your account.
+| Setting | Value |
+| --- | --- |
+| Framework | None |
+| Root directory | Leave blank |
+| Build command | `exit 0` |
+| Output directory | `public` |
 
-Until the web app URL is set, the form validates and explains that the sheet is not connected.
+Follow the [deployment guide](docs/DEPLOYMENT.md) for complete instructions.
+The folder is ready to upload, but nothing is automatically published.
 
-Columns: Timestamp, Name, Email, Year, Major, Heard about, Full-time undergrad, Investment Committee (`yes`/`no`), Mailing list (`yes`/`no`).
+## Make changes
 
-## Replace later
+- Home: `public/home/index.html`.
+- Events and slides: `public/events.html`. Follow the
+  [event publishing guide](docs/EVENT_GUIDE.md) to keep Home and Events aligned.
+- Join: `public/join.html` and `public/join.js`.
+- Shared appearance: `public/styles.css`; navigation: `public/site.js`.
+- Home animation: `public/home-motion.js`; holdings: `public/portfolio.js`.
+- [Design conventions](docs/DESIGN.md), [product context](docs/PRODUCT.md),
+  and [validation notes](docs/VALIDATION.md).
 
-- Head of Education and Head of Marketing names and photographs on `team.html`
+Upload `public/` again after editing, or push changes through your connected
+Pages repository. There is no generated duplicate to refresh.
 
-Hero photograph is the supplied autumn aerial of Gasson Hall, compressed to `assets/hero/gasson.webp`. The tab icon is `assets/brand/logo.svg`.
+Forms send to the live Sheet even in local previews. Mock requests while testing.
+Full-time eligibility is assumed; Join sends `full_time: "yes"` automatically.
+New club-run event RSVPs require explicit backend routing; partner events use
+their organizer's registration link.
+
+Everything placed in `public/` is public. Keep private documents and working
+files outside it. `club-materials/` is ignored by Git; retain your own backup
+of those materials. The Sheet backend is deployed separately in Google Apps Script.

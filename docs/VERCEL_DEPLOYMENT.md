@@ -1,0 +1,39 @@
+# Deploy FOBC through GitHub and Vercel
+
+The root `vercel.json` serves only `public/`, with no installation or build step.
+It preserves `/home/`, extensionless page links, and existing `.html` links.
+The trailing slash on Home matters because its relative base resolves assets
+and navigation from that directory.
+
+## Connect and deploy
+
+1. Create or select the FOBC GitHub repository. Prefer a private repository.
+   Push the reviewed website, configuration, and maintenance documentation.
+   Exclude node_modules, outputs, local credentials, and club-materials.
+2. In Vercel, import that repository with framework **Other** and repository root
+   left unchanged. Configuration supplies output `public` and empty install/build
+   commands. Select the branch actually pushed as the production branch.
+3. Verify the generated deployment before changing domain DNS. Check `/`,
+   `/home`, `/home/`, `/events`, `/events.html#materials`, `/join`, assets, and an
+   unknown route. Confirm private paths such as `/sheet/Code.gs` return 404.
+4. Add `bcfintech.org` to the Vercel project's Domains settings. Use the exact
+   DNS records Vercel shows for this project at the existing DNS provider.
+   Preserve all email MX/TXT records. Do not change nameservers just to host
+   the website on Vercel.
+5. Wait for domain verification and HTTPS, then check the custom domain again.
+   Future pushes to the selected production branch trigger deployments.
+
+## RSVP release dependency
+
+The Apps Script runs separately from Vercel. Before making the new RSVP form
+live, deploy the current `sheet/Code.gs` to the existing Apps Script deployment,
+preserving the live spreadsheet/inbox settings. Vishal's source must route to
+the **Vishal Karir RSVP** tab. Updating GitHub alone does not deploy Apps Script.
+
+## Status
+
+Local Vercel configuration is prepared. GitHub repository selection, remote
+connection, Vercel import, production deployment, DNS, and the live Apps Script
+route still require verification. No deployment is implied by this guide.
+
+Official reference: https://vercel.com/docs/project-configuration/vercel-json

@@ -1,3 +1,9 @@
 .DS_Store
 .cursor/
 .impeccable/
+club-materials/
+node_modules
+outputs/
+.vercel/
+.env
+.env.*

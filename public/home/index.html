@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home — Fintech of Boston College</title>
+  <meta name="description" content="Explore finance and technology with Fintech of Boston College. Find events, meeting materials, and ways to get involved.">
+  <base href="../">
+  <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 767px)">
+  <script src="site.js" defer></script>
+  <script src="pocket.js" defer></script>
+  <script src="assets/vendor/gsap-3.13.0/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap-3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="home-motion.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body class="home" data-page="home">
+  <!-- Mobile pocket guide / da55a0ab.
+  THESIS: Identity and the next meeting lead; useful destinations stay within thumb reach.
+  OWN-WORLD: FOBC paper, maroon, restrained gold, Karla and Newsreader; flat editorial geometry.
+  STORY: Discover FOBC, attend, catch up, and participate; detail opens when requested.
+  FIRST VIEWPORT: Compact masthead and headline directly followed by a date-led event.
+  FORM: Approved pocket-guide composition, candidate 4; mobile only, shared content and desktop preserved.
+  FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md -->
+  <a class="skip" href="home/index.html#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="home/index.html"><img src="assets/brand/logo.svg" alt="Fintech of Boston College" width="384" height="384"><span>Fintech of<br>Boston College</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <nav id="primary-nav" aria-label="Primary"><ul class="nav"><li><a href="home/index.html" aria-current="page">Home</a></li><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li><li><a href="events.html">Events</a></li><li><a href="chat.html">Chat</a></li><li><a href="join.html" class="nav-join">Join</a></li></ul></nav>
+  </header>
+  <main id="main">
+    <section class="hero" data-st-03="20" data-st-mobile-resolution="10" data-st-spread="3" data-st-fill-duration="0.03" data-st-cover-start="clamp(bottom bottom)" aria-labelledby="hero-heading">
+      <div class="hero-layout"><div class="hero-copy"><h1 id="hero-heading">Explore the<br>future of <span>finance.</span></h1><p>Fintech of Boston College brings students closer to the ideas, people, and technologies shaping what comes next.</p><div class="hero-actions"><a class="btn btn-primary" href="events.html"><span class="link-label">Explore events</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="text-link" href="join.html"><span class="link-label">Join FOBC</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div><div class="hero-artwork"><svg class="hero-art" viewBox="0 0 480 480" aria-hidden="true" focusable="false"><rect x="200" y="0" width="36" height="36" fill="#eadad9"/><rect x="240" y="0" width="36" height="36" fill="#8c2232"/><rect x="280" y="0" width="36" height="36" fill="#b67a7f"/><rect x="320" y="0" width="36" height="36" fill="#8c2232"/><rect x="360" y="0" width="36" height="36" fill="#8c2232"/><rect x="80" y="40" width="36" height="36" fill="#8c2232"/><rect x="200" y="40" width="36" height="36" fill="#8c2232"/><rect x="240" y="40" width="36" height="36" fill="#b67a7f"/><rect x="280" y="40" width="36" height="36" fill="#8c2232"/><rect x="320" y="40" width="36" height="36" fill="#8c2232"/><rect x="360" y="40" width="36" height="36" fill="#eadad9"/><rect x="200" y="80" width="36" height="36" fill="#b67a7f"/><rect x="240" y="80" width="36" height="36" fill="#8c2232"/><rect x="280" y="80" width="36" height="36" fill="#8c2232"/><rect x="320" y="80" width="36" height="36" fill="#eadad9"/><rect x="360" y="80" width="36" height="36" fill="#8c2232"/><rect x="440" y="80" width="36" height="36" fill="#8c2232"/><rect x="200" y="120" width="36" height="36" fill="#8c2232"/><rect x="240" y="120" width="36" height="36" fill="#8c2232"/><rect x="280" y="120" width="36" height="36" fill="#eadad9"/><rect x="320" y="120" width="36" height="36" fill="#8c2232"/><rect x="360" y="120" width="36" height="36" fill="#8c2232"/><rect x="80" y="160" width="36" height="36" fill="#8c2232"/><rect x="120" y="160" width="36" height="36" fill="#b67a7f"/><rect x="160" y="160" width="36" height="36" fill="#8c2232"/><rect x="200" y="160" width="36" height="36" fill="#8c2232"/><rect x="240" y="160" width="36" height="36" fill="#eadad9"/><rect x="280" y="160" width="36" height="36" fill="#8c2232"/><rect x="320" y="160" width="36" height="36" fill="#8c2232"/><rect x="360" y="160" width="36" height="36" fill="#c5a572"/><rect x="80" y="200" width="36" height="36" fill="#b67a7f"/><rect x="120" y="200" width="36" height="36" fill="#8c2232"/><rect x="160" y="200" width="36" height="36" fill="#8c2232"/><rect x="200" y="200" width="36" height="36" fill="#eadad9"/><rect x="320" y="200" width="36" height="36" fill="#8c2232"/><rect x="80" y="240" width="36" height="36" fill="#8c2232"/><rect x="120" y="240" width="36" height="36" fill="#8c2232"/><rect x="160" y="240" width="36" height="36" fill="#eadad9"/><rect x="200" y="240" width="36" height="36" fill="#8c2232"/><rect x="80" y="280" width="36" height="36" fill="#8c2232"/><rect x="120" y="280" width="36" height="36" fill="#eadad9"/><rect x="160" y="280" width="36" height="36" fill="#8c2232"/><rect x="200" y="280" width="36" height="36" fill="#8c2232"/><rect x="400" y="280" width="36" height="36" fill="#8c2232"/><rect x="80" y="320" width="36" height="36" fill="#eadad9"/><rect x="120" y="320" width="36" height="36" fill="#8c2232"/><rect x="160" y="320" width="36" height="36" fill="#8c2232"/><rect x="200" y="320" width="36" height="36" fill="#c5a572"/><rect x="240" y="320" width="36" height="36" fill="#b67a7f"/><rect x="280" y="320" width="36" height="36" fill="#eadad9"/><rect x="320" y="320" width="36" height="36" fill="#8c2232"/><rect x="360" y="320" width="36" height="36" fill="#8c2232"/><rect x="400" y="320" width="36" height="36" fill="#8c2232"/><rect x="240" y="360" width="36" height="36" fill="#eadad9"/><rect x="280" y="360" width="36" height="36" fill="#8c2232"/><rect x="320" y="360" width="36" height="36" fill="#8c2232"/><rect x="360" y="360" width="36" height="36" fill="#8c2232"/><rect x="400" y="360" width="36" height="36" fill="#8c2232"/><rect x="40" y="400" width="36" height="36" fill="#8c2232"/><rect x="240" y="400" width="36" height="36" fill="#8c2232"/><rect x="280" y="400" width="36" height="36" fill="#c5a572"/><rect x="320" y="400" width="36" height="36" fill="#8c2232"/><rect x="360" y="400" width="36" height="36" fill="#8c2232"/><rect x="400" y="400" width="36" height="36" fill="#eadad9"/><rect x="160" y="440" width="36" height="36" fill="#eadad9"/><rect x="240" y="440" width="36" height="36" fill="#8c2232"/><rect x="280" y="440" width="36" height="36" fill="#8c2232"/><rect x="320" y="440" width="36" height="36" fill="#8c2232"/><rect x="360" y="440" width="36" height="36" fill="#eadad9"/><rect x="400" y="440" width="36" height="36" fill="#b67a7f"/></svg><p>Ideas connect.<br>Possibilities take shape.</p></div></div>
+      <a class="scroll-cue" href="home/index.html#next-up"><span>Scroll to discover</span><svg viewBox="0 0 24 32" aria-hidden="true"><path d="m5 7 7 7 7-7M5 17l7 7 7-7"/></svg></a>
+      <div class="transition-space" aria-hidden="true"></div>
+    </section>
+    <section class="next-event" id="next-up" aria-labelledby="next-event-heading" tabindex="-1">
+      <div class="next-event-inner">
+      <h2 id="next-event-heading">Next up</h2>
+      <div class="next-event-layout">
+        <h3 class="next-event-title">From Wall Street to Digital Assets: Vishal Karir, CFA</h3>
+        <div class="next-event-details">
+          <p class="next-event-date"><time datetime="2026-09-24">Thursday, September 24</time></p>
+          <p class="next-event-time">6:30–7:30 PM</p>
+          <p class="next-event-place">245 Beacon Street · Room 205 · In person</p>
+        </div>
+        <div class="next-event-summary">
+          <p>Meet Vishal Karir, CFA, founder of Harmoney Capital and former BlackRock portfolio manager, for a conversation on institutional investing, blockchain, and early-stage ventures.</p>
+          <p class="next-event-host">Former VP, Prime Brokerage Technology, Morgan Stanley · Over 20 years in investments and technology</p>
+        </div>
+        <div class="next-event-actions">
+          <a class="btn btn-light" href="events.html#vishal-rsvp"><span class="link-label">RSVP for Thursday</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="text-link" href="events.html"><span class="link-label">Events &amp; materials</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <p class="event-cancellation">Monday, September 21’s meeting is canceled because we could not secure a room. Join us Thursday for our conversation with Vishal Karir, CFA.</p>
+      </div>
+    </section>
+    <section class="mobile-only catch-up section-wrap" aria-labelledby="catch-up-heading">
+      <h2 id="catch-up-heading">Keep the conversation going.</h2>
+      <a class="catch-up-link" href="events.html#materials">
+        <span><time datetime="2026-09-17">September 17, 2026</time><strong>Blockchain as Financial Infrastructure</strong><span>Slides from Solana Across Campuses</span></span>
+        <svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+      </a>
+      <a class="text-link" href="events.html#materials"><span class="link-label">Browse meeting materials</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </section>
+    <section class="learn-section section-wrap" aria-labelledby="learn-heading">
+      <div class="learning-content">
+        <div class="learning-copy">
+      <div class="section-intro">
+        <h2 id="learn-heading">A place to learn.<br><span class="editorial">A place to put it to work.</span></h2>
+        <p>From your first wallet to your first investment pitch, there’s a way into the conversation.</p>
+      </div>
+          <article>
+            <h3>Understand what’s next.</h3>
+            <p>Explore digital assets, AI, payments, and capital markets through workshops, research, and industry conversations.</p>
+            <a class="text-link" href="about.html"><span class="link-label">What we study</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </article>
+          <article>
+            <h3>Bring your own ideas.</h3>
+            <p>Anyone can pitch. Gain experience through DormDAO and a $100,000 educational portfolio. The Investment Committee and Executive Board vote on the book.</p>
+            <a class="text-link" href="join.html"><span class="link-label">Get involved</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </article>
+        </div>
+        <aside class="book-panel" id="holdings" aria-labelledby="book-heading">
+        <h3 id="book-heading">Holdings</h3>
+        <p class="book-note">Indicative USD values use CoinGecko prices × units held. Educational portfolio; not investment advice.</p>
+        <div id="book-content">
+        <div class="book-table-wrap">
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th scope="col">Asset</th>
+                <th scope="col" class="num">Units</th>
+                <th scope="col" class="num">Price</th>
+                <th scope="col" class="num">Value</th>
+              </tr>
+            </thead>
+            <tbody id="book-body">
+<tr data-holding-id="ethereum" data-quantity="12.81"><th scope="row"><span class="ticker">ETH</span> <span class="asset-name">Ethereum</span></th><td class="num">12.81</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="grass" data-quantity="5280.361096"><th scope="row"><span class="ticker">GRASS</span> <span class="asset-name">Grass</span></th><td class="num">5,280.3611</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="solana" data-quantity="72.16951"><th scope="row"><span class="ticker">SOL</span> <span class="asset-name">Solana</span></th><td class="num">72.1695</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="bittensor" data-quantity="35.885688"><th scope="row"><span class="ticker">TAO</span> <span class="asset-name">Bittensor</span></th><td class="num">35.8857</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="ethena" data-quantity="32584.626"><th scope="row"><span class="ticker">ENA</span> <span class="asset-name">Ethena</span></th><td class="num">32,584.626</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="hyperliquid" data-quantity="691.27"><th scope="row"><span class="ticker">HYPE</span> <span class="asset-name">Hyperliquid</span></th><td class="num">691.27</td><td class="num">—</td><td class="num">—</td></tr>
+<tr data-holding-id="ridges-ai" data-quantity="366.540658"><th scope="row"><span class="ticker">SN62</span> <span class="asset-name">Ridges AI</span></th><td class="num">366.5407</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" colspan="3">Book</th>
+                <td class="num" id="book-total">—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="mobile-only mobile-book" aria-label="Educational holdings">
+          <p id="mobile-book-status" role="status">Live prices load when you open holdings.</p>
+          <ul id="mobile-book-list"></ul>
+          <p class="mobile-book-total"><span>Book total</span><strong id="mobile-book-total">—</strong></p>
+        </div>
+        <noscript><p>Live prices require JavaScript. This portfolio is for education, not investment advice.</p></noscript>
+        </div>
+      </aside>
+      </div>
+    </section>
+    <aside class="alumni-section section-wrap" aria-labelledby="alumni-heading"><h2 id="alumni-heading">Alumni network &amp; career opportunities</h2><div class="alumni-logos">
+          <img loading="lazy" src="assets/logos/citi.svg" alt="Citi">
+          <img loading="lazy" src="assets/logos/goldman-sachs.svg" alt="Goldman Sachs">
+          <img loading="lazy" src="assets/logos/jpmc.svg" alt="JPMorgan Chase">
+          <img loading="lazy" src="assets/logos/bcg.svg" alt="Boston Consulting Group">
+          <img loading="lazy" src="assets/logos/coinbase.svg" alt="Coinbase">
+          <img loading="lazy" src="assets/logos/kraken.svg" alt="Kraken">
+          <img loading="lazy" src="assets/logos/mastercard.svg" alt="Mastercard">
+          <img loading="lazy" src="assets/logos/avant.svg" alt="Avant">
+          <img loading="lazy" src="assets/logos/aave.svg" alt="Aave">
+          <img loading="lazy" src="assets/logos/ethereum.svg" alt="Ethereum Foundation">
+          <img loading="lazy" src="assets/logos/solana.svg" alt="Solana">
+          
+        </div><p>Employer names reflect alumni connections and career interests, not sponsorship.</p></aside>
+  </main>
+  <footer class="site-footer"><div><a class="footer-name" href="home/index.html">Fintech of Boston College.</a><p>A recognized undergraduate student organization.<br>Finance, technology, and a place to start.</p></div><div class="footer-links"><a href="events.html">Events</a><a href="events.html#materials">Meeting materials</a><a href="https://t.me/+3tS8RvDOLqIyODAx" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:contact@bcfintech.org">contact@bcfintech.org</a><a href="https://x.com/Fintech_BC" target="_blank" rel="noopener noreferrer">FOBC on X</a></div></footer>
+<nav class="mobile-nav" aria-label="Quick navigation"><a href="home/index.html" data-destination="home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9"/></svg><span>Home</span></a><a href="events.html" data-destination="events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14v16H5zM8 3v4m8-4v4M5 10h14"/></svg><span>Events</span></a><a href="events.html#materials" data-destination="materials"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h6l2 2h8v15H4zM8 11h8m-8 4h6"/></svg><span>Materials</span></a><a href="join.html" data-destination="join"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Join</span></a></nav>
+</body>
+</html>
