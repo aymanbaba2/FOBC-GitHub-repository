@@ -161,10 +161,14 @@ The repository backend in `sheet/Code.gs` currently recognizes these prefixes:
 | `Event RSVP — DeFi Yield Strategies` | DeFi Yield Strategies RSVP |
 | `Event RSVP — Vishal Karir — September 24, 2026` (exact match) | Vishal Karir RSVP |
 
-September 24 release: deploy the updated Apps Script before publishing the
-Vishal event form. The September 21 meeting is canceled; retain its previous
-registrations, but do not transfer them into Vishal's RSVP tab. Home and Events
-show a cancellation notice. A canceled meeting does not become a Materials entry.
+October 1 pitch session: the organizer chose to reuse the existing Vishal
+Karir RSVP route and tab without redeploying Apps Script. The visible event and
+Google Calendar details say “Investment Pitches: $DRV & $SOLO,” but every new
+Sheet row is labeled “From Wall Street to Digital Assets: Vishal Karir, CFA —
+September 24, 2026” by the backend. Use each row’s timestamp to identify
+pitch-session RSVPs. The same limitation applies to notification emails.
+Correcting the row and email labels later requires an Apps Script update;
+changing only `data-source` on the website would send responses to Join.
 
 An unrecognized source currently falls through to the Join sheet. Reusing an
 old prefix for a different date also routes to the old event and its old name.
