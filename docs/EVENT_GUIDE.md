@@ -23,6 +23,17 @@ external sites; never paste a Unicode arrow or emoji.
 **Events is the complete upcoming list. Home highlights only the earliest
 confirmed upcoming event. Materials contains resources from completed meetings.**
 
+### Current publishing state (October 6, 2026)
+
+- October 5's Getting Started with AI meeting has concluded. Its **LLMs on Your
+  Mac** slideshow is the newest Materials entry, followed by September 17 and
+  September 14 resources.
+- Home's mobile catch-up link points to the latest workshop. With no next event
+  confirmed, the Home band shows “More dates soon” and links to Materials and Chat.
+- The completed workshop's RSVP form and Google Calendar actions are removed.
+  Existing Sheet registrations and backend routes remain untouched.
+- Slides: https://docs.google.com/presentation/d/18qwWUZxVTYDGPzyXBleZ5HzfQrq896hdOSJe-leKbFQ/view?usp=sharing
+
 ## 1. Collect the information
 
 | Required field | What to provide |
