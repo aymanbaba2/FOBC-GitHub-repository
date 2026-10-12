@@ -28,7 +28,7 @@ confirmed upcoming event. Materials contains resources from completed meetings.*
 - October 5's Getting Started with AI meeting has concluded. Its **LLMs on Your
   Mac** slideshow is the newest Materials entry, followed by September 17 and
   September 14 resources.
-- Home's mobile catch-up link points to the latest workshop. With no next event
+- Home's Learn column points to the latest workshop. With no next event
   confirmed, the Home band shows “More dates soon” and links to Materials and Chat.
 - The completed workshop's RSVP form and Google Calendar actions are removed.
   Existing Sheet registrations and backend routes remain untouched.
@@ -241,11 +241,10 @@ the visible copy, calendar URL, and registration service together.
 
 If this is the earliest confirmed upcoming event, replace the entire
 `#next-up` section in `home/index.html` using this structure. Keep this section directly
-after the hero. Do not change its ID, the hero’s pixel attributes, or the
-`--home-handoff-height` CSS variable when editing an event.
-Keep `.next-event-inner` around all event content, including its heading. The
-animation moves that wrapper as one unit; edit the copy and links, not its
-transform, padding, or timeline. The section's `tabindex` supports the scroll cue.
+(Home no longer hosts a Next up card; see “Keep Home current” below.)
+Keep `.next-event-inner` (with its `data-reveal` attribute) around all event
+content, including its heading; it is the card surface. Edit the copy and links,
+not its padding or styling.
 
 ```html
 <section class="next-event" id="next-up" aria-labelledby="next-event-heading" tabindex="-1">
@@ -343,36 +342,35 @@ Update the transcript format label if it is a PDF or Google Doc. Use Drive viewe
 links for recordings and documents; do not embed or auto-download large media.
 The folder link is the fallback for extra resources and preview failures.
 
-### Keep the mobile pocket guide current
+### Keep Home current
 
 Home and Events have one shared version of each event's markup across screen
 sizes. Update the Home feature as above; do not create a separate mobile event.
 The mobile date stamp is derived from `.next-event-date time[datetime]`; use a
 complete `YYYY-MM-DD` date, and keep its visible date text synchronized.
-Desktop retains the pixel handoff. Mobile has no pixel wave or reserved spacer;
-publishers must not change animation geometry to accommodate an event.
+The hero canvas and scroll reveals never depend on event content.
 
-After adding meeting materials, update Home's `.catch-up` section to the latest
-available meeting: title, `<time datetime>` and displayed date, and only the
-resource types actually available. Keep its destination `events.html#materials`.
-This latest-meeting teaser is manually maintained, not automatically fetched
-from Drive. For no available materials, use “Meeting materials coming soon”
-and link to Events without promising files that are not published.
+After adding meeting materials, update Home's **Learn** column by hand: in
+`home/index.html`, the first `li.index-col` has a `p.index-detail` whose `<span>`
+reads `Latest · Mon D, YYYY` and whose `<strong>` holds the meeting title. When an
+event is confirmed, use `Next · Mon D` and the event title instead. Nothing else on
+Home lists events; Events is the full program.
 
-Bottom navigation is present in every public page. Preserve its four destinations
-and `data-destination` attributes. Events/Materials selection follows the URL hash.
-The header menu retains all six existing pages. No mobile-specific URLs are needed.
+When a meeting's materials are published, also add it to the semester calendar at the
+top of the Materials tab on Events: one `<li><time datetime="YYYY-MM-DD">Mon D</time> Title</li>` in
+`ol.semester-log`. Set `data-from`/`data-to` on `figure.semester` each semester.
 
-The educational portfolio's source is the seven fallback rows in Home's
-`#book-body`: ticker/name, `data-holding-id`, and full-precision `data-quantity`.
-`portfolio.js` reads these once and renders both desktop and mobile from the same
-response. If quantities are intentionally changed, update both the data attribute
-and its formatted fallback Units cell; preserve this no-script representation.
-Mobile loads pricing on first expansion, desktop near the portfolio section.
+Navigation is the Index in `site.js`; there is no phone bottom bar to maintain.
+
+Portfolio updates itself: `book.js` reads the composition from the DormDAO sheet
+and prices from CoinGecko on every visit (see DESIGN.md, "Book data rules").
+Nothing in the HTML needs editing when positions change. Once or twice a semester,
+refresh the `#book-snapshot` JSON and the static table rows in Home so the
+no-JS and offline fallback stays close to reality.
 
 ### No upcoming event
 
-Keep the Home maroon section and pixel adjacency, but use:
+Keep the Home `#next-up` card, but use:
 
 ```html
 <section class="next-event" id="next-up" aria-labelledby="next-event-heading" tabindex="-1">
@@ -399,10 +397,16 @@ Remove RSVP, date/location, and calendar controls. Leave Events’ existing
 - [ ] Calendar opens with the correct event details.
 - [ ] Images load with the right crop and alt text.
 - [ ] Check long titles at desktop, tablet, 390px, and 375px: no clipped text or overflow.
-- [ ] Check the Home pixel handoff and keyboard access to every action.
+- [ ] Check the Home hero, price tape, and keyboard access to every action.
 - [ ] Materials preview and full-deck link work while signed out.
 - [ ] Review on a separate Cloudflare preview before production publication.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for Cloudflare settings. Publish `public/`
 directly; never upload the entire repository with its backend code, club
 materials, or local drafts. No packaging or build command is required.
+
+### Topics on Home
+
+The seven topics shown as tags on the campus in Home's scroll story come from the
+hidden `ul.topic-source` list in chapter IV of `home/index.html`. Edit that list to
+change them; keep it to seven short labels.

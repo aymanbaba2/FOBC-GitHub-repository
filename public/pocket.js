@@ -1,18 +1,6 @@
 /* Mobile pocket guide: shared content, reversible enhancements, no route forks. */
 (() => {
   const mobile = matchMedia('(max-width: 767px)');
-  const bar = document.querySelector('.mobile-nav');
-  function updateNavigation() {
-    let page = document.body.dataset.page;
-    if (page === 'events' && location.hash === '#materials') page = 'materials';
-    if (page === 'thank-you') page = 'join';
-    bar?.querySelectorAll('a').forEach(link => {
-      if (link.dataset.destination === page) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  ['hashchange', 'popstate', 'fobc:viewchange'].forEach(type => addEventListener(type, updateNavigation));
-  updateNavigation();
   const eventDate = document.querySelector('.next-event-date time');
   if (eventDate && /^\d{4}-\d{2}-\d{2}$/.test(eventDate.dateTime)) {
     const date = new Date(eventDate.dateTime + 'T12:00:00');
@@ -56,7 +44,7 @@
     });
     disclosures.push(sync);sync();
   }
-  disclosure(document.querySelector('#book-content'), 'View holdings', 'Close holdings');
+  if (document.body.dataset.page !== 'portfolio') disclosure(document.querySelector('#book-content'), 'View holdings', 'Close holdings');
   document.querySelectorAll('.officer').forEach(officer => disclosure(officer.querySelector('.bio'), 'Read biography', 'Close biography', officer.querySelector('h2')?.textContent));
   document.querySelectorAll('.material-preview').forEach(preview => disclosure(preview, 'Preview slides', 'Close preview', preview.closest('.material-entry')?.querySelector('h3')?.textContent));
   mobile.addEventListener('change', () => disclosures.forEach(sync => sync()));

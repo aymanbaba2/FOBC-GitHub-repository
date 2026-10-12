@@ -1,132 +1,153 @@
-# FOBC — typography, geometry, and motion
+# FOBC — design system v4
 
-Approved direction: warm white, oversized type, FOBC maroon, and an abstract
-pixel field on desktop. Below 768px, the approved pocket guide prioritizes
-the next event, meeting materials, and joining across all pages.
-Home introduces the club and sends students to the next meeting.
-The other pages prioritize reading, registration, and finding materials.
+Approved direction (October 2026): **Boston College, in the register of an asset
+manager's quarterly letter.** Ivory paper and ink, BC maroon for rules and active
+states, BC gold for hairlines and figures, and serif-led typography. The only dark
+surface is the Index overlay; Home's scroll story is printed on the same paper.
+Tokens live in `public/styles.css` (`:root` for paper, `.dark` for night) and mirror
+`marketing-kit/palette.json`.
 
-## Visual system
+## Tokens
 
-- Paper #fffcf8; secondary surface #f3ede7; ink #211c1d.
-- FOBC maroon #8c2232 matches the supplied logo; deep maroon #641724.
-- Gold #c5a572 is confined to sparse geometric accents and hover feedback.
-- Karla is the primary face. Newsreader is occasional editorial emphasis.
-  Both are local WOFF2 files; only Karla is preloaded.
-- Content width: 1280px maximum. Phone gutters are at least 20px and accommodate
-  the left and right safe-area insets.
-- Square controls, flat surfaces, quiet dividers; no decorative drop shadows.
-- Display type reaches 96px on desktop. Body text is 18px, 17px on mobile.
-- Preserve the supplied logo's square viewBox and original proportions.
+| Token | Paper | Night (`.dark`) | Use |
+| --- | --- | --- | --- |
+| `--bg` | `#f6f2ea` | `#120a0c` | Page ground |
+| `--surface` / `--raised` | `#fffdf8` / `#eee7da` | `#1b1013` / `#261619` | Panels, wells |
+| `--fg` | `#1a1416` | `#f3eee6` | Text |
+| `--fg-muted` / `--fg-faint` | `#5e5457` / `#706568` | `#b2a7a2` / `#9b8d8f` | Secondary text and meta |
+| `--line` / `--line-strong` | `#ddd4c6` / `#c4b8a6` | ivory at 12% / 24% | Rules |
+| `--maroon` | `#8c2232` | same | Index bars, buttons, active rules, h1 accent |
+| `--gold` / `--gold-ink` | `#b29d6c` / `#7a6232` | `#c9ae78` / `#d8c08e` | Hairlines and decoration / small gold text |
+| `--up` / `--down` | `#2f7a52` / `#b0353f` | `#7fc8a0` / `#e8838e` | Price change and ROI only |
 
-## Composition
+**Type:** Source Serif 4 for headlines, section titles, and large figures
+(weight 300–400, slightly tight tracking); Geist for body and UI; Geist Mono for
+labels, dates, tickers, and table figures. No italic display accents: emphasis is
+color (maroon on paper, gold on night). Roman numerals (I–IV) number categories and lists.
 
-Desktop Home: compact header; viewport-height introduction and square clusters;
-scroll invitation; pixel handoff into a centered maroon Next up event;
-learning beside a maroon Holdings panel; balanced alumni strip; separate footer.
+**Shape:** 2px radius, hairline rules, 2px ink rules for section starts, and a 3px
+maroon top rule on forms. No shadows, glows, or grain.
 
-The desktop handoff shares one CSS variable between its reserved space and pixel
-layer, with a 120px maximum. Next up uses 64px desktop vertical padding, a 56px
-maximum title, and two desktop columns.
-The hero uses geometry and a concise scroll cue; campus photography is not part of Home.
+**Logo:** always the full-color BC artwork (`assets/brand/logo.svg`). On a dark ground
+it sits on a 3px paper-colored tile. Single-color or white versions are not used.
 
-On desktop, the entire event inner wrapper rises by half the pixel layer's height over the
-same timeline. This centers it within the final combined maroon region, not
-just the section below the wave. Content remains readable throughout. Without
-motion, the spacer is absent and the event uses ordinary symmetric padding.
+## Page signatures
 
-Learning occupies the complete left column, including its heading, introduction,
-and two topics. Holdings is the only element in the right column: one flat maroon
-panel with warm-white text, a pricing note, and all seven assets. Columns use a
-46/54 ratio with a 48px gap and stack below 1000px. Desktop retains the table;
-below 768px, Holdings opens through a disclosure and shows an asset list with
-value, units, price, and total. Both presentations use the seven semantic fallback
-rows in Home as their holdings source and render the same price response.
-Prices load near view on desktop and when Holdings is expanded on mobile.
-Missing prices remain dashes; a failed request keeps units and shows a retry note.
-Without JavaScript, the expanded semantic table remains available.
+Every inner page opens with a masthead crumb naming its Index category (I–IV), with a
+four-bar glyph whose current bar rises on load, and a 2px ink rule.
+- **About** was folded in (October 2026): its coverage list is “What we cover” on Events
+  (`#coverage`) and its membership rules are “How membership works” on Join
+  (`#membership`). `/about` redirects to `/join#membership`.
+- **Events:** the semester as a pixel calendar (one square per day; meetings maroon;
+  past days darker; today outlined), built by `events.js` from the `ol.semester-log` list.
+- **Portfolio:** an allocation bar (one segment per position, sized by live weight)
+  above the tape and table.
+- **Team:** a board. A stat line (officers, open seats, schools; counts follow the cards),
+  the two chairs at double width, and open seats as hatched cards that point to Join.
+- **Join:** three steps drawn as rising bars, with the last in maroon.
+- **Chat:** the pitch beside a brand-styled Telegram channel panel showing the kind of
+  update posted there, drawn from real recent meetings and labeled as such, then three
+  numbered reasons to join.
 
-The alumni strip has eleven marks (Circle omitted, asset retained). At 1200px+
-they occupy one distributed row; intermediate widths use centered six/five
-rows; mobile uses four/four/three. Logo proportions and the disclaimer remain.
+**Story format: editorial spread.** Captions live in their own paper column (left, ~34%);
+the scene is a figure that runs under the translucent header and out to the page's right
+edge (hairline on its left and bottom), labeled per chapter ("Fig. 1 · Earth" …
+"Fig. 5 · DormDAO portfolio, live"). Nothing overlaps the scene. On phones the figure
+fills the top 60% edge to edge and the caption sits below. Captions are set like a book page: a running head
+(maroon mono kicker, "III · Chestnut Hill", over a hairline) pinned at the column top, and
+the heading and text starting on a fixed line 38% down the column (28% for the longer
+intro), so nothing jumps between chapters. Phones stack kicker, heading, and text under the figure. A compact chapter rail (I–V, current label shown, maroon progress line)
+sits at the foot of the caption column.
+The story reacts from the first scroll; the dive starts at p .08.
 
-The desktop hero artwork is semantic-free SVG geometry. The three offset clusters
-use solid maroon, paler maroon cells, and three gold accents. Below 768px the
-artwork, scroll cue, pixel boundary, and handoff spacer are hidden. The mobile
-hero has natural content height, a short maroon/gold rule, a compact headline,
-introductory copy, and a Join link. Text remains actual HTML.
+**Campus topics.** During chapter IV the seven topics (from the hidden
+`ul.topic-source` list) rise as tags pinned to the tallest BC buildings, away from Gasson.
 
-Mobile Home runs from this compact identity into Next up, a catch-up link to
-meeting materials, learning, expandable Holdings, the alumni strip, and footer.
-Next up uses 28px top / 26px bottom padding and a 30–40px title. Its month/day
-badge is derived from the existing event time element's date, with the complete
-date still readable in the content. Details, description, and full-width actions
-follow the title. The catch-up entry is maintained in HTML alongside the archive.
+**Portfolio table.** At the end the campus blocks rebuild as the portfolio table: one row
+per position (sorted by weight), each bar made of blocks with length proportional to the
+live weight, maroon for gains and rose for losses. The camera looks straight down, and HTML
+cells align to each row: ticker and name on the left; value, weight, and ROI on the right;
+a header row and a net asset value total (phones drop the value column and show "NAV").
 
-Alumni content has 64px vertical padding on desktop and 32px on mobile. It ends
-without a second recruitment section or bottom rule. The Home footer is a
-distinct full-width paper-deep surface with 40px desktop padding and the same
-content alignment. All mobile footers use 28px vertical padding. Body bottom
-padding reserves 74px plus the bottom safe-area inset for the fixed navigation;
-scroll padding includes additional clearance.
+## Navigation: the Index
 
-Decorative link cues use inline 18px SVGs, a 1.6px rounded stroke, currentColor,
-and no fill. Internal destinations use a right arrow; external destinations use
-an up-right arrow. Icons cannot shrink and are hidden from assistive technology.
-Labels and icons share a non-wrapping flex group while the label itself can wrap.
-Standalone text-link controls have a minimum 44px height. Never use Unicode
-arrows or emoji as link icons.
+The header carries the brand, a live NAV readout (on Home and Portfolio), an
+**Index** button, and **Join**. The plain link list in the header is the no-JS fallback.
+Index opens a full-screen dialog (focus moves in, Tab is trapped, Escape closes) with
+four columns: **I. Learn**, **II. Invest**, **III. People**, **IV. Join**. Each has one
+detail line and its links. Each column is a bar: hover or keyboard focus fills it with
+maroon from the base, like a bar filling. Columns live in
+`site.js` (`INDEX`).
 
-Events use a consistent date/content/mark hierarchy. Materials group files by
-meeting, newest first: a lazy slide preview beside title, date, description,
-and ruled resource links for slides, recording, and transcript. File-type labels
-help students choose; a separate folder link opens the complete meeting archive.
-On mobile, resource details and links precede a Preview slides disclosure;
-the embed loads only when that preview is expanded in the active Materials view.
-Desktop previews load when Materials is opened. Without JavaScript, preview
-containers remain expanded and direct slide links provide access.
-Only available resources are listed. Drive hosts the files; static HTML lists
-the meetings, with no automatic folder scanning or embedded audio/video downloads.
-Team portraits use 4:5 wells. Mobile officers use compact rows with an 84px by
-105px portrait, name, role, links, and a Read biography disclosure; biographies
-remain expanded without JavaScript and on desktop.
-Join retains its existing field names and payload.
-About topic labels alternate clear and maroon surfaces in reading order.
-Join keeps optional field notes inline with their labels. Full-time undergraduate
-eligibility remains stated in the introduction, but is assumed in the form;
-the payload always sends `full_time: "yes"` without an extra checkbox.
+Home is the story followed by the same four columns ("Where to next."), then the
+footer. Book details live on `portfolio.html`, alumni on `team.html#alumni`, materials on Events.
+
+Shared shell: sticky 68px paper header (night over Home's story), footer with
+serif name, link grid, and a mono legal line with the not-investment-advice note.
+
+Home (v3, "Pixel Planet"), in order:
+1. **Scroll story** (`section.story`, `story.js`, three.js 0.169 vendored). 360vh tall
+   (340vh on phones), printed on paper: maroon pixel Earth with an ink star chart, maroon
+   map, maroon campus among warm-grey neighbors, then the portfolio map with a sticky full-screen canvas. Native scroll drives one
+   continuous, log-scale zoom with true relative scale between three pixel layers:
+   - p 0–.13: Earth as square tiles (Natural Earth land mask on a Fibonacci sphere),
+     beside the h1 (above it on phones); Boston marked in gold.
+   - .17–.40: the globe turns to Boston and the camera dives.
+   - .40–.53: pixel map of Greater Boston (Natural Earth coastline minus OSM water:
+     Charles, Mystic, reservoirs); labels for Boston, Cambridge, Chestnut Hill.
+   - .57–.84: BC campus from OSM footprints, extruding as voxels in a ripple from
+     Gasson Hall (gold); surrounding neighborhood in dim grey; isometric tilt and orbit.
+   - .8–1: the campus blocks rebuild as the portfolio table (see above).
+   Captions are real HTML chapters (`data-from`/`data-to`), with a left scrim (bottom on
+   phones) and a chapter rail. Reduced motion: no scrubbing; four stills are rendered
+   once and stacked with their captions. No WebGL or JS: stacked captions plus the
+   static SVG cluster.
+2. **The index** (`section.home-index`): four columns, as described above.
+   The Learn column's "Latest" line is edited by hand (see EVENT_GUIDE).
+
+Portfolio page (`portfolio.html`, `book.js`): NAV, return since inception, and two
+conditional figures, the price tape, and a table with units, price and 24h change,
+entry, ROI, and value and weight.
+
+Removed as generic in v3/v4: pill eyebrows, numbered section labels, the facts band,
+pillar cards, blanket fade-up reveals, italic accent serif, grain, and glows.
+
+### Book data rules
+- Composition comes from the DormDAO sheet (BOSTON COLLEGE tab): tokens, entry price
+  (column R), invested capital, opening date. Read on every page load through the
+  Google Visualization JSONP endpoint, so added, trimmed, or exited positions
+  appear automatically.
+- Prices and 24h change come live from CoinGecko. Known tickers are mapped in `book.js`;
+  new tickers are resolved through CoinGecko search (exact symbol, best market-cap rank)
+  and cached per browser.
+- ROI = price ÷ entry − 1. Return = NAV ÷ invested − 1. ETH benchmark = ETH now ÷ ETH
+  entry − 1. Outperformance = (1 + return) ÷ (1 + benchmark) − 1, which matches the sheet.
+- DormDAO standing ranks BC's live return against other schools' since-inception USD
+  returns from the LEADERBOARD tab. **Shown only when BC is in the top 5.** Outperformance
+  is **shown only when positive.** Other schools' names and numbers are never shown.
+- Fallback: `#book-snapshot` in Home holds the last known composition and the other
+  schools' returns. It is used if the sheet or CoinGecko fails, labeled "as of".
+
+Inner pages: large serif page titles with a maroon second line. Events opens with “What we cover”, a four-column list numbered I–VII. Team portraits are grayscale, colorizing on hover,
+with mono maroon roles, followed by the alumni logo grid (`#alumni`). Events uses serif
+tabs with a maroon underline, 104px light serif date numerals, and mono location rules.
+Join places the form on a white panel with a 3px maroon top rule.
 
 ## Motion and accessibility
 
-Only Home loads GSAP and ScrollTrigger. On desktop, cells assemble once over 650ms,
-then the bottom-to-top scroll wave and event rise share the hero-to-event handoff.
-The transition cannot cover headline or controls.
+- Story: progress is smoothed (14% per frame); rendering pauses offscreen and in
+  background tabs; it redraws on scroll if frames are throttled; DPR is capped at 2
+  (1.75 on phones).
+- Buttons and links: 180–260ms color and arrow-nudge transitions; underline
+  draws in on text links.
+- Focus: 2px maroon outline (gold on night), 3px offset.
+- Keep keyboard access, skip link, mobile menu Escape/focus-out, Events tab
+  arrow/Home/End navigation, and no-JS fallbacks from v1.
 
-On desktop the hero plus measured header fills at least one small viewport height
-and grows with its content. Mobile uses natural content height. The desktop scroll cue
-is a real anchor with two SVG chevrons, moving
-6px for three 1.3-second cycles. Its click uses native smooth scrolling and
-focuses the event; reduced motion jumps immediately. No scroll pinning is used.
+## Mobile (below 768px, `mobile.css`)
 
-Supporting interactions are short CSS state changes. There is no continuous
-marquee, parallax, smooth-scroll replacement, or animated page loading gate.
-Reduced motion removes the enhancement; script failure leaves useful HTML.
-
-Navigation shares Home, About, Team, Events, Chat, and Join across pages, with
-a primary landmark, visible focus, and an expandable mobile menu with Escape
-and focus-out handling. Upcoming and Materials support hash navigation,
-arrow keys, Home/End, browser history, and a no-JavaScript fallback.
-
-Below 768px, every page also has a fixed Home / Events / Materials / Join quick
-navigation bar. The header menu retains all six destinations. Quick navigation
-uses maroon text and a top rule for the active destination; Events and Materials
-track the current hash and history, and the thank-you page marks Join active.
-The bar respects bottom and side safe areas and hides while an input, select,
-textarea, or editable element has focus, keeping form entry clear.
-
-Mobile disclosure buttons communicate their expanded state and controlled
-content, with 48px minimum height. Main mobile
-buttons are at least 50px high; resource rows are at least 56px. The identity rule
-reveals once over 500ms and is static with reduced motion. Enhancements apply
-only below 768px; returning to desktop restores expanded content and the existing
-desktop presentation.
+Navigation on phones is the header alone: brand, Index, and Join. The fixed bottom
+quick-nav bar was removed in October 2026 because it duplicated the Index. The story keeps the same chapters: the globe sits
+above the headline, captions sit at the bottom over a scrim, and buttons go full
+width. Portfolio figures are 2×2 and the table becomes a mono asset list; officers use compact rows with a
+biography disclosure; slide previews load only when expanded.

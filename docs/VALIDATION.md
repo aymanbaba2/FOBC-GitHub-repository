@@ -1,5 +1,94 @@
 # Website validation
 
+## October 12 — load audit, running head, portrait focus
+
+- Portfolio (and the Home Index NAV) now paint the saved snapshot instantly and swap in
+  live sheet + CoinGecko values when they arrive, so nothing appears late.
+- Audit of every page at 1440px: no script errors, no overflow, Index present; Events tabs
+  honor the hash; Index overlay navigation and back/forward restore cleanly.
+- Team portraits use per-photo focal points (`--fx`, `--fy`) so faces are centered.
+
+## October 12 — block-built portfolio table, book-page captions
+
+- The story's ending is now a table built from the campus blocks; all rows, header, and
+  total sit inside the figure at 1440×900 and 375×812; no overflow; console clean.
+- Captions top-aligned with chapter kickers. Index columns are fully clickable
+  (stretched category link; inner links keep their targets).
+
+## October 12 — editorial spread, portfolio map, campus topics
+
+- Chose the editorial spread over full-bleed; the full-bleed code path, caption plates,
+  and scrim were removed. The figure runs under the header and to the right edge.
+- Portfolio map (treemap) replaces the bars; all seven districts and labels inside the
+  figure at 1440×900 and 375×812, with labels adapting to district size.
+- Topic tags on campus; Events lost "What we cover" and the calendar moved to Materials.
+- No horizontal overflow; no console errors after a clean load.
+
+## October 12 — Portfolio rename, copy pass, nav trim
+
+- “The book” renamed Portfolio (`portfolio.html`, `/portfolio`); copy tightened on every page.
+- About folded into Events (“What we cover”) and Join (“How membership works”);
+  `/about` and `/about.html` permanently redirect to `/join#membership` (Vercel and `_redirects`).
+- Phone bottom bar removed; header Index and Join remain. Story chapter rail restyled
+  on a paper plate with roman numerals and a maroon progress line.
+- Checked at 1440px and 375px: no overflow; no console errors after a clean load.
+
+## October 12 — caption legibility, earlier start, Chat page
+
+- Captions after the intro now sit on paper plates; map labels are chips. Checked over
+  the dive, map, campus, and bars at 1440px and 375px.
+- The story starts on the first scroll (globe turn 0–.2, dive from .08); intermediate
+  stages shifted earlier to match.
+- Bars: desktop shifted right of the caption plate (all seven labels within 1440px);
+  phones scale the chart to 90% width and lift it above the plate.
+- Chat rebuilt: channel panel plus three reasons. No overflow at 375px.
+
+## October 12 — light story, faster pacing, page signatures
+
+- Story recolored for paper and shortened from 640vh to 360vh (340vh on phones), with
+  faster smoothing (20% per frame) and a shorter bar cascade. Scrubbed at p = 0, .46, .76, 1.
+- New page elements verified at 1440px and 375px: About contents, Events calendar
+  (Sep 14, Sep 17, Oct 5 in maroon; Oct 12 outlined), the book's allocation bar (live),
+  the Team board and open seats, and the Join steps. No horizontal overflow; no console
+  errors after a clean load.
+
+## October 12 — v4 identity, condensed Home, and the Index
+
+- Paper/ink/maroon/gold tokens with a `.dark` night scope for the story and Index
+  overlay; Source Serif 4 restored from history; Instrument Serif removed.
+- Index overlay checked: opens from the header, focus moves to Close, `aria-expanded`
+  updates, and keyboard focus fills a column's maroon bar. The header switches to night
+  over the story and back to paper after it.
+- `portfolio.html` renders live: sheet and CoinGecko both live, #1 of 17 (Villanova's
+  leaderboard row now has a value). Fixed a late-JSONP ReferenceError after a timeout.
+- 1440px and 375px: no horizontal overflow; logo shown in full color on every surface.
+
+## October 12 — v3 "Pixel Planet" scroll story and live book
+
+- Story verified at 1440×900 and 375×812 by scrubbing p = 0, .24, .28, .46, .6, .76,
+  .9, 1: globe → dive → Boston map → campus → bars. No console errors; no horizontal
+  overflow at 375px.
+- Book math checked against the sheet using the sheet's own prices: NAV $119,016.42,
+  return +14.56%, ETH benchmark −4.14%, outperformance +19.50%, HYPE ROI +439.53%.
+  All match the sheet.
+- Conditional display unit checks: rank 3 shown, rank 7 hidden; negative
+  outperformance hidden. Live at the time: sheet and CoinGecko both live, #1 of 16.
+- Not yet verified in a real browser setting: reduced-motion stills and the no-WebGL
+  fallback (code paths reviewed only), real phones, and frame time on low-end devices.
+
+## October 12 — Brand system v2 ("Dark Institutional") redesign
+
+- Every public page moved to the v2 tokens, Geist / Geist Mono / Instrument
+  Serif, a sticky translucent header, and the new footer. Class names used by
+  EVENT_GUIDE templates are unchanged; Join and RSVP payloads are untouched.
+- Home rebuilt: canvas ledger field (static SVG fallback), live price tape and
+  holdings from one CoinGecko request (live response verified: seven assets,
+  book total rendered), facts band, Next up card, pillars, archive cards.
+  GSAP and the pixel handoff were removed; reveals use IntersectionObserver.
+- Browser checks at 1440px and 375px: no horizontal overflow; mobile quick nav,
+  Holdings disclosure, and pocket date unchanged in behavior.
+- Real-phone testing remains outstanding.
+
 ## September 19 — Vishal Karir event replacement
 
 - Replaced the canceled September 21 session on Home and Events with Vishal

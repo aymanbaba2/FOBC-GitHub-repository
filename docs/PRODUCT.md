@@ -21,14 +21,11 @@ meeting materials, and joining the organization. Secondary readers include
 alumni, industry guests, and university advisors.
 
 The primary path is Home → Events/RSVP or Join. Events contains Upcoming and
-Materials views. Below 768px, every page uses the approved pocket guide, with
-Home, Events, Materials, and Join available in fixed quick navigation. The header
-menu retains all six destinations. Mobile Home introduces the club, presents
-the next event, links to recent meeting materials, and continues into learning
-and expandable Holdings.
+Materials views. Navigation is the Index (Learn, Invest, People, Join) on every
+screen size; there is no separate phone bar.
 
 Home features the earliest confirmed upcoming event; publishers update the two
-pages and Home's catch-up entry together using EVENT_GUIDE.md. There is no
+pages and Home's Learn column together using EVENT_GUIDE.md. There is no
 automatic rollover. The mobile event badge derives its month and day from the
 existing event date's time element; it is not a second editorial date source.
 
@@ -46,17 +43,18 @@ interests, not sponsorship. Club-owned event forms require explicit Sheet routin
 
 ## Brand and interaction commitments
 
-Warm-white paper, FOBC maroon, restrained gold, Karla, and Newsreader. Use the
-actual FOBC logo with its proportions intact. Desktop Home has abstract geometric
-artwork and a native-scroll pixel/event handoff. Mobile Home has a compact
-typographic introduction and date-led event. Both retain the distinct Holdings panel.
+Brand system v4: Boston College maroon and gold on ivory paper, set like a fund letter;
+Source Serif 4, Geist, and Geist Mono. The logo is always the full-color artwork.
+Home opens with a scroll story (pixel Earth → Boston → Chestnut Hill campus →
+the live book as bars), followed by a four-column index (Learn, Invest, People, Join) that doubles as the
+site navigation. The live book (DormDAO sheet composition, CoinGecko prices) is
+on `portfolio.html`. Mobile keeps the same
+order with compact type and the pocket-guide navigation.
 See DESIGN.md for layout details.
 
-Six navigation destinations: Home, About, Team, Events, Chat, Join. Keep
-keyboard access, visible focus, accessible mobile navigation, reduced motion,
-and useful no-script fallbacks. Mobile quick navigation follows the active Events
-or Materials hash, respects safe areas, and hides while editable form controls
-have focus. Biography, Holdings, and slide-preview disclosures progressively
+Destinations: Home, Events, Portfolio, Team, Chat, Join (About was folded into
+Events and Join). Keep keyboard access, visible focus, reduced motion, and useful
+no-script fallbacks (the header's plain link list). Biography, Holdings, and slide-preview disclosures progressively
 enhance mobile content; without JavaScript, their content remains expanded and
 direct resource links stay usable.
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio — Fintech of Boston College</title>
+  <meta name="description" content="FOBC’s DormDAO portfolio: positions, entry prices, and live ROI. Educational; not investment advice.">
+
+  <link rel="icon" href="assets/brand/favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b0909">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css" media="(max-width: 767px)">
+  <script src="site.js" defer></script>
+  <script src="pocket.js" defer></script>
+  <script src="book.js" defer></script>
+
+</head>
+<body class="page-inner" data-page="portfolio">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="home/index.html" aria-label="Fintech of Boston College home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
+    <nav aria-label="Primary"><ul class="header-nav"><li><a href="home/index.html">Home</a></li><li><a href="events.html">Events</a></li><li><a href="portfolio.html" aria-current="page">Portfolio</a></li><li><a href="team.html">Team</a></li><li><a href="chat.html">Chat</a></li><li><a href="join.html">Join</a></li></ul></nav>
+  </header>
+<main id="main" class="inner-main"><header class="page-hero"><p class="crumb"><span class="cat-bars" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></span><span>II. Invest</span><span aria-hidden="true">/</span><span>Portfolio</span></p><h1 id="book-heading">Portfolio.</h1><p>Members research and pitch; the Investment Committee and Executive Board vote. Every position is held in FOBC’s DormDAO sub-DAO and priced live.</p></header>
+<section class="book" id="book">
+      <dl class="book-figures">
+        <div><dt>Net asset value</dt><dd data-book="nav">$119,016</dd></div>
+        <div><dt>Return since <span data-book="since">October 2024</span></dt><dd data-book="return">+14.6%</dd></div>
+        <div data-book-badge="rank" hidden><dt>DormDAO rank, since inception</dt><dd><strong></strong></dd></div>
+        <div data-book-badge="bench" hidden><dt>Ahead of holding ETH</dt><dd><strong></strong></dd></div>
+      </dl>
+      <div class="allocation" id="book-allocation" role="img" aria-label="Allocation by position"></div>
+      <div class="tape" aria-label="Live prices"><ul class="tape-track" id="tape-track"><li><span class="t-sym">HYPE</span><span class="t-name">Hyperliquid</span></li><li><span class="t-sym">ETH</span><span class="t-name">Ethereum</span></li><li><span class="t-sym">TAO</span><span class="t-name">Bittensor</span></li><li><span class="t-sym">SOL</span><span class="t-name">Solana</span></li><li><span class="t-sym">ENA</span><span class="t-name">Ethena</span></li><li><span class="t-sym">GRASS</span><span class="t-name">Grass</span></li><li><span class="t-sym">SN62</span><span class="t-name">Ridges AI</span></li></ul></div>
+      <div id="book-content" class="book-panel">
+        <div class="book-table-wrap">
+          <table class="book-table">
+            <thead><tr><th scope="col">Asset</th><th scope="col" class="num">Units</th><th scope="col" class="num">Price · 24h</th><th scope="col" class="num">Entry</th><th scope="col" class="num">ROI</th><th scope="col" class="num">Value · weight</th></tr></thead>
+            <tbody id="book-body">
+<tr><th scope="row"><span class="ticker">HYPE</span><span class="asset-name">Hyperliquid</span></th><td class="num">691.2700</td><td class="num">$82.97</td><td class="num">$15.38</td><td class="num">+439.5%</td><td class="num">$57,355</td></tr>
+<tr><th scope="row"><span class="ticker">ETH</span><span class="asset-name">Ethereum</span></th><td class="num">12.8090</td><td class="num">$2,489.78</td><td class="num">$2,597.34</td><td class="num">-4.1%</td><td class="num">$31,892</td></tr>
+<tr><th scope="row"><span class="ticker">TAO</span><span class="asset-name">Bittensor</span></th><td class="num">35.8857</td><td class="num">$281.04</td><td class="num">$352.27</td><td class="num">-20.2%</td><td class="num">$10,085</td></tr>
+<tr><th scope="row"><span class="ticker">SOL</span><span class="asset-name">Solana</span></th><td class="num">72.1695</td><td class="num">$107.50</td><td class="num">$175.08</td><td class="num">-38.6%</td><td class="num">$7,758</td></tr>
+<tr><th scope="row"><span class="ticker">ENA</span><span class="asset-name">Ethena</span></th><td class="num">32,584.6260</td><td class="num">$0.2120</td><td class="num">$0.4761</td><td class="num">-55.5%</td><td class="num">$6,907</td></tr>
+<tr><th scope="row"><span class="ticker">GRASS</span><span class="asset-name">Grass</span></th><td class="num">5,280.3611</td><td class="num">$0.7652</td><td class="num">$3.34</td><td class="num">-77.1%</td><td class="num">$4,041</td></tr>
+<tr><th scope="row"><span class="ticker">SN62</span><span class="asset-name">Ridges AI</span></th><td class="num">366.5407</td><td class="num">$2.67</td><td class="num">$15.06</td><td class="num">-82.3%</td><td class="num">$979</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="5">Net asset value</th><td class="num" id="book-total">$119,016</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="mobile-only mobile-book" aria-label="Holdings">
+          <ul id="mobile-book-list"></ul>
+          <p class="mobile-book-total"><span>Net asset value</span><strong id="mobile-book-total">$119,016</strong></p>
+        </div>
+      </div>
+      <p class="book-note"><span data-book="asof">Prices as of October 12, 2026</span>. Composition from DormDAO records; ROI is price against average entry. Educational portfolio; not investment advice.</p>
+      <script type="application/json" id="book-snapshot">{"asOf":"2026-10-12","opened":"2024-10-01","invested":103893.65,"ethEntry":2597.341152,"positions":[{"ticker":"ETH","tokens":12.809,"sheetPrice":2489.7811,"entry":2597.341152,"opened":"2024/10/01"},{"ticker":"GRASS","tokens":5280.361096,"sheetPrice":0.765229,"entry":3.338344,"opened":"2024/11/26"},{"ticker":"SOL","tokens":72.16951,"sheetPrice":107.5,"entry":175.079103,"opened":"2024/10/30"},{"ticker":"TAO","tokens":35.885688,"sheetPrice":281.04,"entry":352.272586,"opened":"2025/2/12"},{"ticker":"ENA","tokens":32584.626,"sheetPrice":0.211979,"entry":0.476139,"opened":"2025/02/10"},{"ticker":"HYPE","tokens":691.27,"sheetPrice":82.97,"entry":15.378294,"opened":"2025/03/06"},{"ticker":"SN62","tokens":366.540658,"sheetPrice":2.67,"entry":15.058012,"opened":"2025/11/19"}],"others":[-0.2364,-0.1163,-0.4458,-0.6671,-0.3148,-0.0943,0.1154,-0.0691,-0.0045,-0.3164,-0.3376,0.0061,-0.0038,-0.2903,-0.1891]}</script>
+    </section>
+</main>
+  <footer class="site-footer"><div><a class="footer-name" href="home/index.html">Fintech of Boston College</a><p>A recognized undergraduate organization at Boston College.<br>Finance, technology, and a place to start.</p></div><div class="footer-links"><a href="events.html">Events</a><a href="events.html#materials">Meeting materials</a><a href="https://t.me/+3tS8RvDOLqIyODAx" target="_blank" rel="noopener noreferrer">Telegram</a><a href="mailto:contact@bcfintech.org">contact@bcfintech.org</a><a href="https://x.com/Fintech_BC" target="_blank" rel="noopener noreferrer">FOBC on X</a></div><div class="footer-legal"><span>© 2026 Fintech of Boston College</span><span>Educational portfolio · Not investment advice</span></div></footer>
+</body>
+</html>
