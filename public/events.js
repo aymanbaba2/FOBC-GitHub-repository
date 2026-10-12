@@ -126,3 +126,37 @@ document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
     }
   });
 });
+
+// Semester calendar: one square per day, meetings in maroon. The <ol> stays as the
+// accessible list and legend; the grid is a visual summary built from it.
+document.querySelectorAll(".semester").forEach(fig => {
+  const from = new Date(fig.dataset.from + "T12:00:00"), to = new Date(fig.dataset.to + "T12:00:00");
+  const meetings = new Map([...fig.querySelectorAll(".semester-log time")].map(t => [t.dateTime, t.parentElement.textContent.replace(t.textContent, "").trim()]));
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const iso = d => d.toISOString().slice(0, 10);
+  const grid = document.createElement("div");
+  grid.className = "semester-grid";
+  grid.setAttribute("aria-hidden", "true");
+  for (let m = new Date(from.getFullYear(), from.getMonth(), 1, 12); m <= to; m.setMonth(m.getMonth() + 1)) {
+    const month = document.createElement("div");
+    month.className = "semester-month";
+    month.innerHTML = `<span>${m.toLocaleDateString("en-US", { month: "short" })}</span>`;
+    const days = document.createElement("div");
+    days.className = "semester-days";
+    const first = new Date(m), lead = (first.getDay() + 6) % 7; // Monday-first weeks
+    for (let i = 0; i < lead; i++) days.append(document.createElement("i"));
+    for (let d = new Date(first); d.getMonth() === first.getMonth(); d.setDate(d.getDate() + 1)) {
+      const cell = document.createElement("i");
+      cell.className = "day";
+      const key = iso(d);
+      if (d < from || d > to) cell.classList.add("off");
+      else if (meetings.has(key)) { cell.classList.add("meet"); cell.title = `${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })} · ${meetings.get(key)}`; }
+      else if (d < today) cell.classList.add("past");
+      if (key === iso(today)) cell.classList.add("today");
+      days.append(cell);
+    }
+    month.append(days);
+    grid.append(month);
+  }
+  fig.querySelector("figcaption").after(grid);
+});

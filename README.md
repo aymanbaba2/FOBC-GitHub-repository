@@ -12,6 +12,8 @@ bcfintech.org/
 ├── docs/            ← Deployment, event publishing, and maintenance guides.
 ├── sheet/           ← Google Apps Script backend; not part of the website upload.
 ├── club-materials/  ← Slides, logo originals, and saved working files; not uploaded.
+├── marketing-kit/   ← Brand book, palette, slide and social builders; not uploaded.
+├── scripts/         ← build_planet_data.py: regenerates the story's map data.
 └── README.md
 ```
 
@@ -38,14 +40,22 @@ The folder is ready to upload, but nothing is automatically published.
 
 ## Make changes
 
-- Home: `public/home/index.html`.
-- Events and slides: `public/events.html`. Follow the
-  [event publishing guide](docs/EVENT_GUIDE.md) to keep Home and Events aligned.
+Pages: Home (`home/index.html`), Events, Portfolio, Team, Join, Chat, plus Thank-you
+and 404 (all in `public/`). `/about` permanently redirects to `/join#membership`.
+
+- Home: `public/home/index.html` (scroll story + the four-column Index).
+- Events and materials: `public/events.html` and `public/events.js`. Follow the
+  [event publishing guide](docs/EVENT_GUIDE.md) to keep Home's Learn column,
+  the Events list, and the semester calendar aligned.
 - Join: `public/join.html` and `public/join.js`.
-- Shared appearance: `public/styles.css`; navigation: `public/site.js`.
-- Home animation: `public/home-motion.js`; holdings: `public/portfolio.js`.
+- Shared appearance: `public/styles.css` and `public/mobile.css`; the Index
+  navigation: `public/site.js`.
+- Home scroll story: `public/story.js` (three.js; data in `public/assets/data/`, rebuilt by
+  `scripts/build_planet_data.py`); live portfolio: `public/portfolio.html` + `public/book.js` (DormDAO sheet + CoinGecko).
 - [Design conventions](docs/DESIGN.md), [product context](docs/PRODUCT.md),
   and [validation notes](docs/VALIDATION.md).
+- [Marketing starter kit](marketing-kit/README.md) for brand assets, content guidance,
+  social templates, and a promotional slide deck.
 
 Upload `public/` again after editing, or push changes through your connected
 Pages repository. There is no generated duplicate to refresh.
@@ -56,5 +66,6 @@ New club-run event RSVPs require explicit backend routing; partner events use
 their organizer's registration link.
 
 Everything placed in `public/` is public. Keep private documents and working
-files outside it. `club-materials/` is ignored by Git; retain your own backup
-of those materials. The Sheet backend is deployed separately in Google Apps Script.
+files outside it. `club-materials/`, the investment memos and their builders in
+`marketing-kit/slides/`, and one-off member-data scripts are ignored by Git (see
+`.gitignore`); retain your own backup of those materials. The Sheet backend is deployed separately in Google Apps Script.

@@ -52,3 +52,22 @@ the successful Vercel deployment and live content rather than assuming a push
 has shipped.
 
 Official reference: https://vercel.com/docs/project-configuration/vercel-json
+
+## Release checklist: October 2026 redesign
+
+Push to a preview branch first; Vercel builds a preview deployment for every
+non-production branch. Merge to `main` only after the preview passes.
+
+- `/` → `/home/`; scroll story plays from the first scroll; captions and figure
+  labels change per chapter; the ending table shows live NAV and positions.
+- `/portfolio` loads instantly from the snapshot, then shows "Prices live from
+  CoinGecko"; DormDAO rank appears only in the top five.
+- `/events` and `/events#materials` (calendar in Materials), `/team`, `/join`
+  (form fields and payload unchanged), `/chat`, `/thank-you.html`, an unknown
+  route (404 page).
+- `/about` and `/about.html` → `/join#membership` (permanent).
+- Index overlay opens from the header on every page; back/forward restore cleanly.
+- Response headers: fonts and `assets/vendor/` cached for a year; other assets a day.
+- Phones: real-device check of the story, Index overlay, and Join form.
+
+The Apps Script backend is unchanged by this release.

@@ -1,2 +1,5 @@
 # Cloudflare Pages: canonical homepage.
 / /home/ 302
+/about /join.html#membership 301
+/about.html /join.html#membership 301
+/portfolio /portfolio.html 200
