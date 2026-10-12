@@ -222,3 +222,19 @@ Corrected secondary-text contrast, mobile no-script navigation, Index modal
 background isolation and cache restoration, and native Materials/Upcoming hash
 targets. Apps Script and Join payload code remain unchanged. Physical-phone and
 throttled Core Web Vitals checks remain follow-ups.
+
+
+## October 12 — Home scroll refinements
+
+Removed mobile Fig. labels while retaining the Roman chapter kickers. The globe
+faces Boston earlier, fills the figure with maroon pixels, then reveals the
+regional coastline outward at viewport scale. Greater Boston’s caption continues
+through the handoff. The sticky stage starts below the header and its progress
+counts the first scroll pixel, removing the preliminary page shift and zoom pause.
+
+Verified at 1440×900 and 375×812: stage top stays at 68px / 64px from progress 0
+to .015; mobile Fig. labels take no space; no horizontal overflow; pixel field,
+coastline reveal, and final portfolio render correctly. Reduced motion renders
+four static chapter images with explicit offscreen dimensions (the hidden canvas
+previously produced empty images). JavaScript syntax and diff whitespace checks
+pass. Physical-device testing remains a follow-up.
