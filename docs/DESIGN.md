@@ -50,15 +50,15 @@ four-bar glyph whose current bar rises on load, and a 2px ink rule.
   numbered reasons to join.
 
 **Story format: editorial spread.** Captions live in their own paper column (left, ~34%);
-the scene is a figure that runs under the translucent header and out to the page's right
+the scene is a figure pinned immediately below the header and out to the page's right
 edge (hairline on its left and bottom), labeled per chapter ("Fig. 1 · Earth" …
 "Fig. 5 · DormDAO portfolio, live"). Nothing overlaps the scene. On phones the figure
-fills the top 60% edge to edge and the caption sits below. Captions are set like a book page: a running head
+fills the top 60% edge to edge and the caption sits below. Phones omit the redundant Fig. labels; the Roman chapter kicker identifies each scene. Captions are set like a book page: a running head
 (maroon mono kicker, "III · Chestnut Hill", over a hairline) pinned at the column top, and
 the heading and text starting on a fixed line 38% down the column (28% for the longer
 intro), so nothing jumps between chapters. Phones stack kicker, heading, and text under the figure. A compact chapter rail (I–V, current label shown, maroon progress line)
 sits at the foot of the caption column.
-The story reacts from the first scroll; the dive starts at p .08.
+The stage is pinned below the header from page top, with no preliminary page shift. Scroll progress and the dive both begin at the first scroll pixel. A maroon pixel field covers the globe-to-map handoff (p .16–.37), then opens outward to reveal the coastline at viewport scale; the globe finishes facing Boston before the handoff. Greater Boston’s caption remains visible through p .34.
 
 **Campus topics.** During chapter IV the seven topics (from the hidden
 `ul.topic-source` list) rise as tags pinned to the tallest BC buildings, away from Gasson.
@@ -89,11 +89,12 @@ Home (v3, "Pixel Planet"), in order:
 1. **Scroll story** (`section.story`, `story.js`, three.js 0.169 vendored). 360vh tall
    (340vh on phones), printed on paper: maroon pixel Earth with an ink star chart, maroon
    map, maroon campus among warm-grey neighbors, then the portfolio map with a sticky full-screen canvas. Native scroll drives one
-   continuous, log-scale zoom with true relative scale between three pixel layers:
+   continuous, log-scale zoom between three pixel layers, with a covered globe-to-map scale handoff:
    - p 0–.13: Earth as square tiles (Natural Earth land mask on a Fibonacci sphere),
      beside the h1 (above it on phones); Boston marked in gold.
-   - .17–.40: the globe turns to Boston and the camera dives.
-   - .40–.53: pixel map of Greater Boston (Natural Earth coastline minus OSM water:
+   - .0–.14: the globe turns toward Boston as the camera starts its dive.
+   - .16–.37: a maroon pixel field connects the globe to the regional map, revealing outward.
+   - .34–.53: pixel map of Greater Boston (Natural Earth coastline minus OSM water:
      Charles, Mystic, reservoirs); labels for Boston, Cambridge, Chestnut Hill.
    - .57–.84: BC campus from OSM footprints, extruding as voxels in a ripple from
      Gasson Hall (gold); surrounding neighborhood in dim grey; isometric tilt and orbit.
@@ -135,7 +136,7 @@ Join places the form on a white panel with a 3px maroon top rule.
 
 ## Motion and accessibility
 
-- Story: progress is smoothed (14% per frame); rendering pauses offscreen and in
+- Story: progress is smoothed (20% per frame); rendering pauses offscreen and in
   background tabs; it redraws on scroll if frames are throttled; DPR is capped at 2
   (1.75 on phones).
 - Buttons and links: 180–260ms color and arrow-nudge transitions; underline

@@ -1,6 +1,6 @@
 // FOBC Home scroll story: pixel Earth → Boston → Chestnut Hill campus → the live book.
-// One continuous zoom (log scale) drives crossfades between three pixel layers at true
-// relative scale, so the dive from orbit to Gasson Hall reads as a single camera move.
+// A log-scale dive connects three pixel layers; a maroon pixel field covers the
+// globe-to-map scale handoff so the route to Gasson Hall reads as one camera move.
 // Map data: Natural Earth (public domain); © OpenStreetMap contributors (ODbL).
 import * as THREE from "./assets/vendor/three-0.169.0/three.module.min.js";
 
@@ -128,6 +128,19 @@ async function main() {
     mapMesh.setColorAt(k, c);
   });
   map.add(mapMesh);
+
+  // A screen-filling pixel surface connects the globe's coarse land tiles to the
+  // regional map. The coastline is revealed through it, never as a tiny postcard.
+  const bridgeCols = mobile ? 26 : 48;
+  const bridgeRows = mobile ? 34 : 40;
+  const bridgeMat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false });
+  const bridge = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), bridgeMat, bridgeCols * bridgeRows);
+  bridge.renderOrder = 10;
+  bridge.frustumCulled = false;
+  for (let i = 0; i < bridge.count; i++) {
+    bridge.setColorAt(i, COLORS.maroon.clone().lerp(COLORS.deep, hash(i + 21) * 0.3));
+  }
+  scene.add(bridge);
   const pinMat = new THREE.MeshBasicMaterial({ color: COLORS.ink, transparent: true });
   const pin = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), pinMat);
   pin.position.z = 0.01;
@@ -277,12 +290,15 @@ async function main() {
 
   // ---------- Sizing and scale chain ----------
   let colorsArePortfolio = false;
-  let W = 1, H = 1, dist = 4, mapW = 1, campusW = 1, visW = 1, visH = 1;
+  let W = 1, H = 1, dist = 4, mapW = 1, campusW = 1, visW = 1, visH = 1, stickyTop = 0;
   const BOSTON_SPAN = rad(boston.bbox[2] - boston.bbox[0]) * Math.cos(rad(BC.lat)); // map width on the unit globe
   const CAMPUS_FRACTION = (lon1 - lon0) / (boston.bbox[2] - boston.bbox[0]);
   let S_MAP = 600, S_CAMPUS = 12000;
   function resize() {
-    W = canvas.clientWidth; H = canvas.clientHeight;
+    // The static figure is hidden in CSS; give its offscreen renders real dimensions.
+    W = reduce ? Math.min(760, section.querySelector(".story-chapters").clientWidth) : canvas.clientWidth;
+    H = reduce ? Math.round(W * 0.9) : canvas.clientHeight;
+    stickyTop = parseFloat(getComputedStyle(stage).top) || 0;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     const tan = Math.tan(rad(camera.fov / 2));
@@ -310,7 +326,7 @@ async function main() {
 
   function draw(p, t) {
     // Globe orientation: idle spin, then turn Boston to face the camera.
-    const turn = smooth(0, 0.2, p);
+    const turn = smooth(0, 0.14, p);
     const target = -rad(BC.lon);
     const idle = target + 0.75 + t * 0.05;
     const d = Math.atan2(Math.sin(idle - target), Math.cos(idle - target));
@@ -321,25 +337,49 @@ async function main() {
     camera.clearViewOffset();
 
     // One zoom variable from orbit to campus.
-    const logS = Math.log(S_MAP) * smooth(0.08, 0.34, p) + Math.log(S_CAMPUS / S_MAP) * smooth(0.44, 0.58, p);
+    const logS = Math.log(S_MAP) * smooth(0, 0.34, p) + Math.log(S_CAMPUS / S_MAP) * smooth(0.44, 0.58, p);
     const S = Math.exp(logS);
     globe.scale.setScalar(S);
     globe.position.z = 1 - S;
-    const globeA = 1 - smooth(Math.log(10), Math.log(45), logS);
+    const globeA = 1 - smooth(0.21, 0.26, p);
     globe.visible = globeA > 0.001;
     landMat.opacity = globeA; coreMat.opacity = globeA; seaMat.opacity = 0.22 * globeA; markerMat.opacity = globeA * (0.6 + 0.4 * Math.sin(t * 4));
     starMat.opacity = 0.18 * (1 - smooth(0, Math.log(8), logS));
     starField.rotation.y = t * 0.004;
 
-    const mapScale = S / S_MAP * (mapW / boston.w);
+    // Hold the regional map at viewport scale during the covered handoff, then
+    // resume the geographic zoom toward Chestnut Hill once the map has resolved.
+    const mapScale = Math.max(1, S / S_MAP) * (mapW / boston.w);
     map.scale.setScalar(mapScale);
     map.position.set(0, 0, 1);
-    const mapA = smooth(Math.log(S_MAP * 0.02), Math.log(S_MAP * 0.12), logS) * (1 - smooth(Math.log(S_CAMPUS * 0.45), Math.log(S_CAMPUS * 0.85), logS));
+    const mapA = smooth(0.25, 0.28, p) * (1 - smooth(Math.log(S_CAMPUS * 0.45), Math.log(S_CAMPUS * 0.85), logS));
     map.visible = mapA > 0.001;
     const pinA = mapA * (1 - smooth(Math.log(S_MAP * 1.6), Math.log(S_MAP * 2.6), logS));
     mapMat.opacity = mapA; pinMat.opacity = pinA;
     const pulse = (t * 0.7) % 1;
     ring.scale.setScalar(1 + pulse * 2.4); ringMat.opacity = pinA * (1 - pulse);
+
+    const bridgeA = smooth(0.16, 0.22, p);
+    bridge.visible = p > 0.16 && p < 0.37;
+    bridgeMat.opacity = bridgeA;
+    if (bridge.visible) {
+      const dx = visW / bridgeCols, dy = visH / bridgeRows;
+      const gap = lerp(0.9, 0.985, bridgeA);
+      for (let i = 0; i < bridge.count; i++) {
+        const col = i % bridgeCols, row = Math.floor(i / bridgeCols);
+        // A gentle outward reveal keeps the destination centered, with enough
+        // variation that the coastline emerges as pixels rather than a wipe.
+        const radius = Math.hypot((col + 0.5) / bridgeCols - 0.5, (row + 0.5) / bridgeRows - 0.5);
+        const delay = radius * 0.045 + hash(i + 51) * 0.012;
+        const reveal = smooth(0.275 + delay, 0.325 + delay, p);
+        dummy.position.set((col + 0.5) * dx - visW / 2, visH / 2 - (row + 0.5) * dy, 1);
+        dummy.quaternion.identity();
+        dummy.scale.set(dx * gap * (1 - reveal), dy * gap * (1 - reveal), 1);
+        dummy.updateMatrix();
+        bridge.setMatrixAt(i, dummy.matrix);
+      }
+      bridge.instanceMatrix.needsUpdate = true;
+    }
 
     // Campus: rises, tilts, orbits, then becomes the book.
     const campusScale = S / S_CAMPUS * (campusW / campus.w);
@@ -397,7 +437,7 @@ async function main() {
     mapLabels.forEach(l => {
       const [x, y] = project(l.x, l.y, 0, map);
       l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      l.el.style.opacity = (mapA * (l.home ? 1 : 1 - smooth(Math.log(S_MAP * 1.4), Math.log(S_MAP * 3), logS))).toFixed(2);
+      l.el.style.opacity = (mapA * smooth(0.32, 0.38, p) * (l.home ? 1 : 1 - smooth(Math.log(S_MAP * 1.4), Math.log(S_MAP * 3), logS))).toFixed(2);
     });
     const [lx, ly] = project(gassonTop.x, gassonTop.y, gassonTop.z * rise + 2, campusGroup);
     gassonLabel.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
@@ -436,7 +476,9 @@ async function main() {
   const FIGURES = ["Fig. 1 · Earth", "Fig. 2 · Greater Boston", "Fig. 3 · Chestnut Hill, 42.3355° N", "Fig. 4 · Boston College", "Fig. 5 · DormDAO portfolio, live"];
   function progress() {
     const rect = section.getBoundingClientRect();
-    return clamp01(-rect.top / Math.max(1, rect.height - innerHeight));
+    // The stage is already pinned below the header at page top. Count the first
+    // scroll pixel, and use its actual height for mobile browser chrome changes.
+    return clamp01((stickyTop - rect.top) / Math.max(1, rect.height - stage.clientHeight));
   }
   function syncChapters(p) {
     chapters.forEach(c => c.classList.toggle("is-active", p >= Number(c.dataset.from) && p < Number(c.dataset.to)));
