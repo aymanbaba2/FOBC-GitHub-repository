@@ -71,3 +71,31 @@ non-production branch. Merge to `main` only after the preview passes.
 - Phones: real-device check of the story, Index overlay, and Join form.
 
 The Apps Script backend is unchanged by this release.
+
+## Verified release — October 12, 2026
+
+[Release PR #1](https://github.com/aymanbaba2/FOBC-GitHub-repository/pull/1)
+merged as `467779ebab0a0e9e577ebf45da9ee58368c4cbaa`. Vercel reported
+Production deployment success at
+https://fintech-of-boston-college-oeo743vr7-bc-fintech.vercel.app.
+The source revision audited on the protected preview was `fbe8881`.
+The owner completed Vercel two-factor sign-in to allow preview inspection;
+preview protection and DNS were preserved.
+
+Verified on `https://www.bcfintech.org`:
+
+- `/`, `/home`, and `/home/index.html`: 307 to `/home/`.
+- Home, Events (extensionless and `.html`), Portfolio, Team, Join, Chat, and
+  Thank-you: HTTP 200; Home displays the new WebGL story and live NAV.
+- `/about` and `/about.html`: 308 to `/join#membership`.
+- Unknown routes, `/sheet/Code.gs`, and `/docs/PRODUCT.md`: HTTP 404.
+- Fonts and the vendored Three.js module: one-year immutable cache;
+  campus JSON: one-day cache. Served pages/assets include `nosniff`.
+- Apex `bcfintech.org`: 308 to `https://www.bcfintech.org/`.
+
+All 199 local HTML resource/anchor references pass. Eight page templates passed
+1440px and 375px browser checks. Reduced motion, absent WebGL, no-script mobile
+navigation, keyboard/history navigation, lazy slides, and mocked Join
+failure/retry/success passed. No real form submissions were sent.
+See [the release audit](RELEASE_AUDIT_2026-10-12.md) for findings and remaining
+physical-device and throttled-performance checks.

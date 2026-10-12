@@ -209,3 +209,16 @@ custom domains, or HTTP 404 behavior. Validate those on a preview deployment.
 
 Nothing was published, pushed, committed, or redeployed. Follow
 [DEPLOYMENT.md](DEPLOYMENT.md) for the separate publication step.
+
+## October 12 — audited Vercel production release
+
+Published through PR #1 (merge `467779e`) after the local audit and a successful
+protected Vercel preview. Production deployment and custom-domain route checks
+passed; full release evidence is in VERCEL_DEPLOYMENT.md and
+RELEASE_AUDIT_2026-10-12.md. The earlier historical statements that nothing was
+published refer to those individual validation entries, not this release.
+
+Corrected secondary-text contrast, mobile no-script navigation, Index modal
+background isolation and cache restoration, and native Materials/Upcoming hash
+targets. Apps Script and Join payload code remain unchanged. Physical-phone and
+throttled Core Web Vitals checks remain follow-ups.
