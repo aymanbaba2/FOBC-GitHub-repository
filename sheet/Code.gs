@@ -11,6 +11,7 @@ var KEVIN_JOHNSON_RSVP_SHEET = "Kevin Johnson RSVP";
 var SOLANA_ACROSS_CAMPUSES_RSVP_SHEET = "Solana Across Campuses RSVP";
 var DEFI_YIELD_STRATEGIES_RSVP_SHEET = "DeFi Yield Strategies RSVP";
 var VISHAL_KARIR_RSVP_SHEET = "Vishal Karir RSVP";
+var PARTNERS_SHEET = "Partners";
 
 function payload_(e) {
   if (e && e.postData && e.postData.contents) {
@@ -84,6 +85,61 @@ function eventRsvpSheet_(sheetName) {
   return sheet;
 }
 
+function partnersSheet_() {
+  const ss = spreadsheet_();
+  let sheet = ss.getSheetByName(PARTNERS_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(PARTNERS_SHEET);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp", "Name", "Email", "Organization", "Role", "Interest", "Message", "Status"]);
+    sheet.getRange(1, 1, 1, 8).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Partner inquiries from partners.html: their own sheet and a notification the board can act on.
+function recordPartner_(p) {
+  const clip = (v, n) => String(v || "").slice(0, n);
+  partnersSheet_().appendRow([new Date(), clip(p.name, 120), clip(p.email, 160), clip(p.organization, 160), clip(p.role, 120), clip(p.interest, 60), clip(p.message, 2000), "New"]);
+  try {
+    const to = inbox_();
+    if (to) {
+      MailApp.sendEmail({
+        to: to,
+        replyTo: clip(p.email, 160),
+        subject: "FOBC partner inquiry: " + (clip(p.organization, 160) || clip(p.name, 120) || "new"),
+        body: "Name: " + clip(p.name, 120) + "\nEmail: " + clip(p.email, 160) + "\nOrganization: " + clip(p.organization, 160) +
+          "\nRole: " + clip(p.role, 120) + "\nInterest: " + clip(p.interest, 60) + "\n\n" + clip(p.message, 2000) + "\n",
+      });
+    }
+  } catch (mailErr) {
+    // Row is saved; a blocked notification must not fail the submit.
+  }
+}
+
+// Any event form that sends `event` (see events.js) gets its own tab named after the event,
+// so new meetings need no code change. Sheet names cannot contain [ ] * ? : / \.
+function recordEventRsvp_(p) {
+  const clip = (v, n) => String(v || "").slice(0, n);
+  const eventName = clip(p.event, 120);
+  const tab = eventName.replace(/[\[\]*?:\/\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
+  eventRsvpSheet_(tab).appendRow([new Date(), clip(p.name, 120), clip(p.email, 160), eventName]);
+  try {
+    const to = inbox_();
+    if (to) {
+      MailApp.sendEmail({
+        to: to,
+        subject: "FOBC event RSVP: " + (clip(p.name, 120) || "submission"),
+        body: "Name: " + clip(p.name, 120) + "\nEmail: " + clip(p.email, 160) + "\nEvent: " + eventName + "\n",
+      });
+    }
+  } catch (mailErr) {
+    // Row is saved; a blocked notification must not fail the submit.
+  }
+}
+
 function inbox_() {
   const override = String(CLUB_INBOX || "").trim();
   if (override) return override;
@@ -95,6 +151,14 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     const p = payload_(e);
+    if (p.event && String(p.source || "").indexOf("Event RSVP") === 0) {
+      recordEventRsvp_(p);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
+    if (p.kind === "partner") {
+      recordPartner_(p);
+      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+    }
     const source = String(p.source || "");
     const isKevinRsvp = source.indexOf("Event RSVP — Kevin Johnson, Coinbase") === 0;
     const isSolanaRsvp = source.indexOf("Event RSVP — Solana Across Campuses") === 0;

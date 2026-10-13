@@ -23,16 +23,18 @@ external sites; never paste a Unicode arrow or emoji.
 **Events is the complete upcoming list. Home highlights only the earliest
 confirmed upcoming event. Materials contains resources from completed meetings.**
 
-### Current publishing state (October 6, 2026)
+### Current publishing state (October 13, 2026)
 
-- October 5's Getting Started with AI meeting has concluded. Its **LLMs on Your
-  Mac** slideshow is the newest Materials entry, followed by September 17 and
-  September 14 resources.
-- Home's Learn column points to the latest workshop. With no next event
-  confirmed, the Home band shows “More dates soon” and links to Materials and Chat.
-- The completed workshop's RSVP form and Google Calendar actions are removed.
-  Existing Sheet registrations and backend routes remain untouched.
-- Slides: https://docs.google.com/presentation/d/18qwWUZxVTYDGPzyXBleZ5HzfQrq896hdOSJe-leKbFQ/view?usp=sharing
+- **Thursday, October 15, 5:30–6:30 PM ET: "AI and Blockchain: Markets, Overlap, and
+  Careers"** (FOBC general meeting) is the one upcoming event, on Events
+  (`#event-ai-blockchain-2026-10-15`, form `#ai-blockchain-rsvp`) and in Home's Learn column.
+  **The room is pending:** when it is booked, replace "Room pending" in `events.html`, the
+  calendar `location` in both Google Calendar URLs.
+- Its form sends `data-source` = the Vishal Karir route (so the current deployment files it in
+  the **Vishal Karir RSVP** tab; tell meetings apart by timestamp) **and** `data-event`.
+  Once the updated `sheet/Code.gs` is deployed, every form with `data-event` files into its own
+  tab named after the event, with no further code changes.
+- October 5's **LLMs on Your Mac** slides remain the newest Materials entry.
 
 ## 1. Collect the information
 
@@ -180,6 +182,11 @@ September 24, 2026” by the backend. Use each row’s timestamp to identify
 each meeting’s RSVPs. The same limitation applies to notification emails.
 Correcting the row and email labels later requires an Apps Script update;
 changing only `data-source` on the website would send responses to Join.
+
+**Generic route (in `sheet/Code.gs`, live after the next deployment):** a form with
+`data-event="Event title — Month Day, Year"` and a `data-source` starting with
+`Event RSVP` is filed in a tab named after `data-event`. Until that deployment, keep a
+known `data-source` (as the October 15 form does) so RSVPs are not lost.
 
 An unrecognized source currently falls through to the Join sheet. Reusing an
 old prefix for a different date also routes to the old event and its old name.

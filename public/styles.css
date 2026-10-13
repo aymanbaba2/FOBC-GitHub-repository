@@ -529,6 +529,20 @@ html:not(.index-ready) .header-nav a { display: inline-flex; align-items: center
 .step-num { font-family: var(--serif); font-size: 15px; color: var(--gold-ink); }
 .steps strong { font-family: var(--serif); font-size: 19px; font-weight: 400; line-height: 1.15; }
 .steps span:last-child { font-size: 13px; line-height: 1.4; color: var(--fg-muted); }
+/* Partners: the five-step talent pathway, rising to Hire in maroon. */
+.steps-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.steps-5 li { padding: 12px 10px; }
+.steps-5 li:nth-child(1) { min-height: 150px; }
+.steps-5 li:nth-child(2) { min-height: 180px; }
+.steps-5 li:nth-child(3) { min-height: 210px; background: var(--surface); border-color: var(--line); color: inherit; }
+.steps-5 li:nth-child(3) span { color: var(--fg-muted); }
+.steps-5 li:nth-child(3) .step-num { color: var(--gold-ink); }
+.steps-5 li:nth-child(4) { min-height: 240px; }
+.steps-5 li:nth-child(5) { min-height: 270px; background: var(--maroon); border-color: var(--maroon); color: #f6efe4; }
+.steps-5 li:nth-child(5) span { color: #ead9d2; }
+.steps-5 li:nth-child(5) .step-num { color: #e6cf9f; }
+.steps-5 strong { font-size: 17px; }
+.steps-5 span:last-child { font-size: 12.5px; }
 
 /* Events: the semester as a pixel calendar. */
 .semester { margin: 0 0 40px; padding: 28px; background: var(--surface); border: 1px solid var(--line); }

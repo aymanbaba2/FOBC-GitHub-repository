@@ -89,6 +89,8 @@ document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
       year: "",
       major: "",
       source: rsvpForm.dataset.source || "",
+      // The event name rides along so the backend can file each meeting in its own tab.
+      event: rsvpForm.dataset.event || "",
       full_time: "not requested",
       apply_ic: "no",
       mailing_list: "no",
