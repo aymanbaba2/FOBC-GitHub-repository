@@ -508,7 +508,9 @@ async function main() {
     section.classList.add("story-static");
     resize();
     await Promise.race([window.FOBCBook?.catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
-    [[0, 0.03], [2, 0.46], [3, 0.8], [4, 1]].forEach(([c, p]) => {
+    // The portfolio still is taken at .92: bars fully formed from blocks, before the HTML swap (p ≥ .92),
+    // since that HTML layer is removed in this mode.
+    [[0, 0.03], [2, 0.46], [3, 0.8], [4, 0.92]].forEach(([c, p]) => {
       draw(p, 0);
       const img = new Image();
       img.src = canvas.toDataURL("image/png");

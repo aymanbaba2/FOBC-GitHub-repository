@@ -23,7 +23,6 @@
   const live = document.createElement("a");
   live.className = "header-live";
   live.href = "portfolio.html";
-  live.setAttribute("aria-label", "DormDAO portfolio net asset value");
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "index-toggle";
@@ -34,7 +33,7 @@
   const join = document.createElement("a");
   join.className = "header-join";
   join.href = "join.html";
-  join.textContent = "Join";
+  join.innerHTML = `<span>Join</span>${ARROW}`;
   header.append(live, toggle, join);
 
   // Overlay.
@@ -47,7 +46,7 @@
   const current = location.pathname.replace(/\/$/, "/index.html").split("/").pop();
   overlay.innerHTML = `
     <div class="site-index-head">
-      <a class="brand" href="home/index.html" aria-label="Fintech of Boston College home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
+      <a class="brand" href="home/index.html" aria-label="FOBC, Fintech of Boston College, home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
       <button type="button" class="site-index-close"><span>Close</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <ul class="index-grid">${INDEX.map(c => `
@@ -97,7 +96,7 @@
 
   // Live NAV wherever the book is loaded (Home and Portfolio); elsewhere the static detail stands.
   window.addEventListener("fobc:book", ({ detail: book }) => {
-    live.innerHTML = `NAV <strong>${usd.format(book.nav)}</strong> <span class="${book.ret >= 0 ? "is-up" : "is-down"}">${pct.format(book.ret)}</span>`;
+    live.innerHTML = `NAV <strong>${usd.format(book.nav)}</strong> <span class="${book.ret >= 0 ? "is-up" : "is-down"}">${pct.format(book.ret)}</span><span class="visually-hidden">, DormDAO portfolio</span>`;
     live.classList.add("has-data");
     document.querySelectorAll("[data-index-live]").forEach(el => {
       el.innerHTML = `<span class="figure">${usd.format(book.nav)}</span> NAV, ${pct.format(book.ret)} since ${new Date(book.opened + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}`;
@@ -119,4 +118,85 @@
     officers.textContent = document.querySelectorAll(".officer:not(.is-open)").length;
     document.querySelector('[data-count="open"]').textContent = document.querySelectorAll(".officer.is-open").length;
   }
+})();
+
+// Footer: the wordmark built from pixel blocks, halftoned by an ordered dither that thickens
+// toward the bottom edge, where the word bleeds off the page. It builds upward once in view;
+// blocks near the pointer turn gold. Without JS or canvas, the serif word stands in.
+(() => {
+  const mark = document.querySelector(".footer-mark");
+  const canvas = mark && mark.querySelector("canvas");
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
+  const hash = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FONT = '500 100px "Source Serif 4"';
+  let cells = [], W = 0, H = 0, unit = 8, colors = {}, start = still ? -Infinity : null, pointer = null, raf = 0;
+
+  function layout() {
+    const css = getComputedStyle(document.documentElement);
+    const v = name => css.getPropertyValue(name).trim();
+    colors = { block: v("--maroon"), gold: v("--gold"), dot: v("--line-strong") };
+    W = mark.clientWidth;
+    unit = Math.max(3, Math.round(W / 150));
+    const cols = Math.ceil(W / unit);
+    ctx.font = FONT;
+    const fs = 100 * W * 0.9 / ctx.measureText("FOBC").width;
+    const rows = Math.round(0.674 * fs / unit);
+    H = rows * unit;
+    // Rasterize the word at one pixel per cell, then read coverage straight from the alpha channel.
+    const off = document.createElement("canvas");
+    off.width = cols; off.height = rows;
+    const o = off.getContext("2d");
+    o.font = `500 ${fs / unit}px "Source Serif 4"`;
+    o.textAlign = "center";
+    o.fillText("FOBC", cols / 2, (0.14 * H + 0.66 * fs) / unit);
+    const alpha = o.getImageData(0, 0, cols, rows).data;
+    cells = [];
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const t = j / Math.max(1, rows - 1), b = BAYER[(j % 4) * 4 + (i % 4)], r = hash(i, j);
+      const inWord = alpha[(j * cols + i) * 4 + 3] > 127;
+      const kind = inWord ? (b < 0.38 + 0.62 * t ** 1.2 ? (r > 0.985 ? 2 : 1) : 0) : (b < 0.45 * t ** 2.2 ? 3 : 0);
+      if (kind) cells.push({ x: i * unit, y: j * unit, kind, delay: (1 - t) * 650 + r * 320 });
+    }
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    canvas.style.height = `${H}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(now) {
+    raf = 0;
+    ctx.clearRect(0, 0, W, H);
+    if (start === null) return;
+    let building = false;
+    const s = unit * 0.86;
+    for (const c of cells) {
+      const p = Math.min(1, Math.max(0, (now - start - c.delay) / 240));
+      if (p < 1) building = true;
+      if (!p) continue;
+      if (c.kind === 3) { ctx.fillStyle = colors.dot; ctx.fillRect(c.x + unit * 0.35, c.y + unit * 0.35, unit * 0.3 * p, unit * 0.3 * p); continue; }
+      const near = pointer && Math.hypot(pointer.x - c.x, pointer.y - c.y) < unit * 7;
+      ctx.fillStyle = near || c.kind === 2 ? colors.gold : colors.block;
+      ctx.fillRect(c.x, c.y + s * (1 - p), s, s * p);
+    }
+    if (building) request();
+  }
+  const request = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+  const ready = document.fonts && document.fonts.load ? document.fonts.load(FONT) : Promise.resolve();
+  ready.catch(() => {}).then(() => {
+    layout();
+    mark.classList.add("is-drawn");
+    request();
+    if (start === null && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start = performance.now(); request(); io.disconnect(); } }, { threshold: 0.25 });
+      io.observe(mark);
+    } else if (start === null) start = -Infinity;
+    let lastW = W;
+    if ("ResizeObserver" in window) new ResizeObserver(() => { if (mark.clientWidth !== lastW) { lastW = mark.clientWidth; layout(); request(); } }).observe(mark);
+    mark.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; request(); });
+    mark.addEventListener("pointerleave", () => { pointer = null; request(); });
+  });
 })();
