@@ -43,7 +43,7 @@ if (form) {
     };
 
     const submitBtn = form.querySelector('[type="submit"]');
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Submitting…"; }
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.querySelector(".link-label").textContent = "Submitting…"; }
     form.setAttribute("aria-busy", "true");
     showStatus("Saving your details…", "loading");
 
@@ -73,7 +73,7 @@ if (form) {
       form.reset();
       window.location.assign("thank-you.html");
     } catch (err) {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Submit interest"; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".link-label").textContent = "Submit interest"; }
       form.removeAttribute("aria-busy");
       showStatus("We could not save that just now. Try again in a moment, or message the club in Telegram.", "error");
     }

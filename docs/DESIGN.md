@@ -5,7 +5,7 @@ manager's quarterly letter.** Ivory paper and ink, BC maroon for rules and activ
 states, BC gold for hairlines and figures, and serif-led typography. The only dark
 surface is the Index overlay; Home's scroll story is printed on the same paper.
 Tokens live in `public/styles.css` (`:root` for paper, `.dark` for night) and mirror
-`marketing-kit/palette.json`.
+`brand/palette.json` in the fobc-brand-kit repository.
 
 ## Tokens
 
@@ -82,8 +82,23 @@ maroon from the base, like a bar filling. Columns live in
 Home is the story followed by the same four columns ("Where to next."), then the
 footer. Book details live on `portfolio.html`, alumni on `team.html#alumni`, materials on Events.
 
-Shared shell: sticky 68px paper header (night over Home's story), footer with
-serif name, link grid, and a mono legal line with the not-investment-advice note.
+Shared shell: sticky 68px paper header (night over Home's story) and the footer as a finale.
+It has no navigation columns, since the Index overlay and Home's "Where to next." already carry them.
+- Left: lockup, one-line description, and 44px square social buttons (X, Telegram, email).
+- Right: a serif call to action, "Start with a meeting." with "Bring your questions." in maroon,
+  plus a Join FOBC button and a See upcoming events link.
+- Then the mono legal line with the not-investment-advice note.
+- Then **the pixel wordmark**: "FOBC" in Source Serif rasterized into maroon blocks by `site.js`
+  (one cell per ~1/150 of the width), halftoned with a 4×4 Bayer dither that thickens toward the
+  bottom edge, where the word bleeds off the page, with faint background dots and rare gold blocks.
+  It builds upward once scrolled into view, and blocks near the pointer turn gold. Its height
+  is reserved in CSS (27.1% of the width) so drawing it causes no layout shift. Reduced motion
+  draws it at once; without JS the serif word stands in. Labeled "Fig. 6 · Chestnut Hill,
+  42.3355° N" (hidden on phones).
+
+Without `site.js` the header shows its plain link list: on one row on desktop; on phones it wraps
+and scrolls away (not sticky), and the story stage pins to the top instead of under it.
+Local CSS/JS references carry a `?v=` date; bump it on every page when those files change.
 
 Home (v3, "Pixel Planet"), in order:
 1. **Scroll story** (`section.story`, `story.js`, three.js 0.169 vendored). 360vh tall
@@ -133,6 +148,16 @@ Inner pages: large serif page titles with a maroon second line. Events opens wit
 with mono maroon roles, followed by the alumni logo grid (`#alumni`). Events uses serif
 tabs with a maroon underline, 104px light serif date numerals, and mono location rules.
 Join places the form on a white panel with a 3px maroon top rule.
+
+## Link preview and search
+
+`assets/brand/og.png` (1200 × 630, built by `scripts/build-og.mjs`) is the Home hero as a
+poster: lockup, "I · Earth", and the headline "The world's markets, / from Chestnut Hill."
+(maroon second line) on paper, beside the pixel Earth from `earth.json` turned toward Boston,
+with Chestnut Hill as a gold block with a hairline leader to a label. Every page sets a
+canonical URL on `https://www.bcfintech.org` (the bare domain redirects there), Open Graph
+and `summary_large_image` tags, and titles as `Page | Fintech of Boston College` (no dashes).
+Thank-you and 404 are `noindex`. `robots.txt` points to `sitemap.xml`.
 
 ## Motion and accessibility
 

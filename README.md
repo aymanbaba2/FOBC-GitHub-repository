@@ -11,9 +11,8 @@ bcfintech.org/
 ├── public/          ← The only website. Upload this folder.
 ├── docs/            ← Deployment, event publishing, and maintenance guides.
 ├── sheet/           ← Google Apps Script backend; not part of the website upload.
-├── club-materials/  ← Slides, logo originals, and saved working files; not uploaded.
-├── marketing-kit/   ← Brand book, palette, slide and social builders; not uploaded.
-├── scripts/         ← build_planet_data.py: regenerates the story's map data.
+├── club-materials/  ← Private archive (ignored by Git): decks by event, templates, memos.
+├── scripts/         ← build_planet_data.py (story map data), build-og.mjs (link preview).
 └── README.md
 ```
 
@@ -54,8 +53,12 @@ and 404 (all in `public/`). `/about` permanently redirects to `/join#membership`
   `scripts/build_planet_data.py`); live portfolio: `public/portfolio.html` + `public/book.js` (DormDAO sheet + CoinGecko).
 - [Design conventions](docs/DESIGN.md), [product context](docs/PRODUCT.md),
   and [validation notes](docs/VALIDATION.md).
-- [Marketing starter kit](marketing-kit/README.md) for brand assets, content guidance,
-  social templates, and a promotional slide deck.
+- Link previews: every page carries canonical, Open Graph, and Twitter tags pointing at
+  `public/assets/brand/og.png`. Regenerate it after changing the hero headline or brand:
+  `npm i --no-save playwright-core && node scripts/build-og.mjs`. `public/robots.txt` and
+  `public/sitemap.xml` list the six public pages; bump `lastmod` when they change.
+- Brand guides, slide and social templates, and caption starters live in the separate
+  **fobc-brand-kit** repository. Keep its `brand/palette.json` in step with `styles.css`.
 
 Upload `public/` again after editing, or push changes through your connected
 Pages repository. There is no generated duplicate to refresh.
@@ -66,6 +69,5 @@ New club-run event RSVPs require explicit backend routing; partner events use
 their organizer's registration link.
 
 Everything placed in `public/` is public. Keep private documents and working
-files outside it. `club-materials/`, the investment memos and their builders in
-`marketing-kit/slides/`, and one-off member-data scripts are ignored by Git (see
-`.gitignore`); retain your own backup of those materials. The Sheet backend is deployed separately in Google Apps Script.
+files outside it. `club-materials/` (past decks, investment memos, member data) is ignored by Git
+(see `.gitignore`); retain your own backup of those materials. The Sheet backend is deployed separately in Google Apps Script.

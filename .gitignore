@@ -1,28 +1,16 @@
 .DS_Store
 .cursor/
 .impeccable/
-club-materials/
 node_modules
 outputs/
 .vercel/
 .env
 .env.*
 
+# Private working archive: finished decks, deck sources, investment memos, member data.
+club-materials/
+
 # Build caches and scratch output from deck/document builders
 **/.build/
 **/.codex-finalizer/
 *.textClipping
-marketing-kit/slides/**/.*-raw.docx
-
-# Internal investment memos: keep out of the repository
-marketing-kit/slides/derive-pitch/
-marketing-kit/slides/sub-dao-rebalance/
-marketing-kit/slides/consolidated-proposal/
-marketing-kit/slides/build-consolidated-proposal.py
-marketing-kit/slides/build-derive-pitch.mjs
-marketing-kit/slides/build-derive-summary.py
-marketing-kit/slides/build-sub-dao-rebalance-summary.py
-marketing-kit/slides/restore-proposal-template.py
-
-# One-off local scripts that read private member data
-scripts/build_clean_email_csv.mjs
