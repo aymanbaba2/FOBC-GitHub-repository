@@ -83,6 +83,12 @@
   .closing .hero-actions { display: grid; gap: 6px; }
   .footer-inner { padding-top: 48px; gap: 32px; }
   .footer-cta-actions { flex-direction: column; align-items: stretch; }
+  .steps-5 { grid-template-columns: 1fr; gap: 6px; }
+  .steps-5 li { min-height: 0 !important; padding: 12px 14px; }
+  .steps-5 li:nth-child(1) { width: 72%; }
+  .steps-5 li:nth-child(2) { width: 79%; }
+  .steps-5 li:nth-child(3) { width: 86%; }
+  .steps-5 li:nth-child(4) { width: 93%; }
   .footer-fig { display: none; }
 
   /* Destination pages */
