@@ -1,7 +1,10 @@
 // Stamp the shared shell into every page of public/.
 //
-//   node scripts/build-site.mjs           rewrite the shell blocks in place
-//   node scripts/build-site.mjs --check   exit 1 if any page differs from what would be written
+//   node scripts/build-site.mjs                     rewrite the shell blocks in place
+//   node scripts/build-site.mjs --check             exit 1 if any page differs from what would be written
+//   node scripts/build-site.mjs --refresh-snapshot  also refetch the portfolio (api/_lib/book-source.js)
+//                                                   and rewrite #book-snapshot, the static table rows,
+//                                                   the tape, and the figures on Home and Portfolio
 //
 // Sources: site/site.json (names, links, the Index columns, the next event) and
 // site/shell/{head,header,footer}.html. Each page declares itself in one comment,
@@ -14,13 +17,15 @@
 // Local CSS/JS references get a content hash (?v=…), so they can be cached as immutable.
 // Everything outside the markers is left exactly as written. No dependencies.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(root, "public");
 const check = process.argv.includes("--check");
+const refresh = process.argv.includes("--refresh-snapshot");
 const site = JSON.parse(readFileSync(path.join(root, "site/site.json"), "utf8"));
 const shell = Object.fromEntries(["head", "header", "footer"].map(n => [n, readFileSync(path.join(root, "site/shell", `${n}.html`), "utf8")]));
 
@@ -127,6 +132,46 @@ function stamp(file, html) {
   return { html, attrs };
 }
 
+// ---------- the portfolio snapshot: the no-JS and offline fallback baked into the pages ----------
+// Rewrites #book-snapshot, the static table rows, the price tape, the figures, and the
+// rank/benchmark badges so the page's first paint matches the live book (no layout shift).
+async function snapshotHtml() {
+  const { loadBook, compute } = createRequire(import.meta.url)(path.join(root, "api/_lib/book-source.js"));
+  const live = await loadBook();
+  const snap = { ...live, live: false, positions: live.positions.map(p => ({ ...p, live: false, change24h: null })) };
+  const book = compute(snap);
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
+  const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
+  const price = p => p < 1 ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(p) : usd2.format(p);
+  const sign = n => n >= 0 ? "is-up" : "is-down";
+  const asOf = new Date(snap.asOf).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const rows = book.positions.map(p => `<tr><th scope="row"><span class="ticker">${p.ticker}</span><span class="asset-name">${esc(p.name)}</span></th><td class="num">${units.format(p.tokens)}</td><td class="num">${price(p.price)}</td><td class="num">${price(p.entry)}</td><td class="num ${p.roi == null ? "" : sign(p.roi)}">${p.roi == null ? "—" : pct.format(p.roi)}</td><td class="num">${usd.format(p.value)}</td></tr>`).join("\n");
+  const tape = book.positions.map(p => `<li><span class="t-sym">${p.ticker}</span><span class="t-name">${esc(p.name)}</span></li>`).join("");
+  const badge = (html, name, show, text) => html
+    .replace(new RegExp(`data-book-badge="${name}"( hidden)?`), `data-book-badge="${name}"${show ? "" : " hidden"}`)
+    .replace(new RegExp(`(data-book-badge="${name}"[^>]*>(?:<dt>[^<]*</dt><dd>)?<strong>)[^<]*(</strong>)`), (_, open, close) => open + (show ? text : "") + close);
+  // Function replacements: values like "$116,830" would otherwise be read as "$1" patterns.
+  const text = (html, sel, value) => html.replace(new RegExp(`(<\\w+[^>]*${sel}[^>]*>)[^<]*`, "g"), (_, open) => open + value);
+  return html => {
+    html = html.replace(/<script type="application\/json" id="book-snapshot">[\s\S]*?<\/script>/, () => `<script type="application/json" id="book-snapshot">${JSON.stringify(snap).replace(/</g, "\\u003c")}</script>`);
+    html = html.replace(/(<tbody id="book-body">)[\s\S]*?(<\/tbody>)/, () => `<tbody id="book-body">\n${rows}\n            </tbody>`);
+    html = html.replace(/(<ul class="tape-track" id="tape-track">)[\s\S]*?(<\/ul>)/, () => `<ul class="tape-track" id="tape-track">${tape}</ul>`);
+    html = text(html, 'data-book="nav"', usd.format(book.nav));
+    html = text(html, 'data-book="return"', pct.format(book.ret));
+    html = text(html, 'data-book="count"', String(book.positions.length));
+    html = text(html, 'data-book="since"', new Date(snap.opened + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }));
+    html = text(html, 'data-book="asof"', `Prices as of ${asOf}`);
+    html = text(html, 'id="book-total"', usd.format(book.nav));
+    html = text(html, 'id="mobile-book-total"', usd.format(book.nav));
+    html = badge(html, "rank", book.showRank, `#${book.rank} of ${book.schools}`);
+    html = badge(html, "bench", book.showOutperformance, pct.format(book.outperformance));
+    return html;
+  };
+}
+const applySnapshot = refresh ? await snapshotHtml() : null;
+
 const pages = readdirSync(pub).filter(f => f.endsWith(".html"));
 const changed = [];
 const sitemap = [];
@@ -134,7 +179,8 @@ for (const file of pages) {
   const before = readFileSync(path.join(pub, file), "utf8");
   const result = stamp(file, before);
   if (!result) { console.warn(`${file}: no @page comment, left alone`); continue; }
-  const { html, attrs } = result;
+  let { html, attrs } = result;
+  if (applySnapshot && html.includes('id="book-snapshot"')) html = applySnapshot(html);
   if (attrs.path && !/noindex/.test(attrs.robots || "") && attrs.canonical !== "no") sitemap.push(site.origin + attrs.path);
   if (html !== before) { changed.push(file); if (!check) writeFileSync(path.join(pub, file), html); }
 }

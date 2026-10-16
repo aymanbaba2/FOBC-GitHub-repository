@@ -132,19 +132,25 @@ pillar cards, blanket fade-up reveals, italic accent serif, grain, and glows.
 
 ### Book data rules
 - Composition comes from the DormDAO sheet (BOSTON COLLEGE tab): tokens, entry price
-  (column R), invested capital, opening date. Read on every page load through the
-  Google Visualization JSONP endpoint, so added, trimmed, or exited positions
-  appear automatically.
-- Prices and 24h change come live from CoinGecko. Known tickers are mapped in `book.js`;
-  new tickers are resolved through CoinGecko search (exact symbol, best market-cap rank)
-  and cached per browser.
+  (column R), invested capital, opening date. Prices and 24h change come from CoinGecko.
+  Both are read **server-side** by `api/book.js` (`api/_lib/book-source.js`), cached at the
+  edge for a minute, and fetched by `public/book.js` as `/api/book`. Browsers never call the
+  sheet or CoinGecko. `node scripts/serve.mjs` runs the same function locally.
+- Several lots of one ticker (the sheet lists each purchase) are shown as one position:
+  tokens add up, the entry is token-weighted, the date is the first lot's.
+- Tickers map to CoinGecko ids in the curated `TICKERS` table in `book-source.js`. A ticker
+  missing from it is priced from the sheet, shown by ticker only, and listed in the response's
+  `unknown`; add it to the table (never resolve from a symbol search: symbols collide).
 - ROI = price ÷ entry − 1. Return = NAV ÷ invested − 1. ETH benchmark = ETH now ÷ ETH
   entry − 1. Outperformance = (1 + return) ÷ (1 + benchmark) − 1, which matches the sheet.
 - DormDAO standing ranks BC's live return against other schools' since-inception USD
   returns from the LEADERBOARD tab. **Shown only when BC is in the top 5.** Outperformance
   is **shown only when positive.** Other schools' names and numbers are never shown.
-- Fallback: `#book-snapshot` in Home holds the last known composition and the other
-  schools' returns. It is used if the sheet or CoinGecko fails, labeled "as of".
+- Fallback: `#book-snapshot` in Home and Portfolio holds the last fetched book, and the
+  static table rows, tape, figures, and badges match it, so the first paint and the no-JS
+  page agree with the live one. Refresh it with `node scripts/build-site.mjs --refresh-snapshot`
+  whenever positions change (the live page is right either way; the snapshot only
+  decides what paints first and what shows without JavaScript).
 
 Inner pages: large serif page titles with a maroon second line. Events opens with “What we cover”, a four-column list numbered I–VII. Team portraits are grayscale, colorizing on hover,
 with mono maroon roles, followed by the alumni logo grid (`#alumni`). Events uses serif

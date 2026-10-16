@@ -135,6 +135,7 @@
     const v = name => css.getPropertyValue(name).trim();
     colors = { block: v("--maroon"), gold: v("--gold"), dot: v("--line-strong") };
     W = mark.clientWidth;
+    if (!W) return; // not laid out yet (fonts can resolve before layout); the ResizeObserver retries
     unit = Math.max(3, Math.round(W / 150));
     const cols = Math.ceil(W / unit);
     ctx.font = FONT;
