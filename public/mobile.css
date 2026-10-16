@@ -39,7 +39,7 @@
   .tape li { padding: 12px 22px; font-size: 12px; }
   .btn:active, .material-resource:active { filter: brightness(.92); }
   .site-header { gap: 10px; }
-  .index-toggle, .header-join { min-height: 40px; padding: 8px 12px; }
+  .index-toggle, .header-join { min-height: 44px; padding: 10px 14px; }
   .index-grid, .home-index .index-grid { grid-template-columns: 1fr; }
   .index-col { min-height: 0; padding: 26px 22px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
   .index-col h2 { font-size: 40px; }

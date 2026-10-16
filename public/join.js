@@ -48,8 +48,10 @@ if (form) {
     showStatus("Saving your details…", "loading");
 
     try {
+      // Apps Script can hang; give up after 20 s so the button never stays on "Submitting…".
       const response = await fetch(SHEETS_WEBAPP_URL, {
         method: "POST",
+        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
       });

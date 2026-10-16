@@ -14,6 +14,7 @@
 //   <!-- @shell:header --> … <!-- /@shell:header -->   (skip link + site header)
 //   <!-- @shell:footer --> … <!-- /@shell:footer -->
 //   <!-- @shell:index --> … <!-- /@shell:index -->     (Home only: the four Index columns)
+//   <!-- @shell:meetings --> … <!-- /@shell:meetings -->  (optional: site.json → meetings.line)
 // Local CSS/JS references get a content hash (?v=…), so they can be cached as immutable.
 // Everything outside the markers is left exactly as written. No dependencies.
 import { createHash } from "node:crypto";
@@ -101,6 +102,8 @@ function scriptsFor(attrs) {
   return out.join("\n");
 }
 
+// Blocks only some pages carry: Home's Index columns, and the standing meeting line (Join).
+const OPTIONAL = new Set(["index", "meetings"]);
 function stamp(file, html) {
   const attrs = pageAttrs(html);
   if (!attrs) return null;
@@ -108,7 +111,7 @@ function stamp(file, html) {
   const vars = {
     siteName: site.name, short: site.short, tagline: site.tagline, x: site.x, telegram: site.telegram, email: site.email,
     twitter: site.twitter, themeColor: site.themeColor, ogImage: site.origin + site.ogImage, ogImageAlt: site.ogImageAlt,
-    year: String(new Date().getFullYear()), home,
+    year: String(new Date().getFullYear()), home, meetingLine: site.meetings.line,
     title: home ? attrs.title : `${attrs.title} | ${site.name}`,
     ogTitle: attrs.title,
     description: attrs.description || site.description,
@@ -122,13 +125,14 @@ function stamp(file, html) {
   // The user-facing year is the only thing that would change on its own; pin it so --check stays stable across a new year's first run.
   const block = (name, body) => {
     const re = new RegExp(`<!-- @shell:${name} -->[\\s\\S]*?<!-- /@shell:${name} -->`);
-    if (!re.test(html)) { if (name !== "index") console.warn(`${file}: no @shell:${name} markers`); return; }
+    if (!re.test(html)) { if (!OPTIONAL.has(name)) console.warn(`${file}: no @shell:${name} markers`); return; }
     html = html.replace(re, () => `<!-- @shell:${name} -->\n${body}\n<!-- /@shell:${name} -->`);
   };
   block("head", render(shell.head, vars).replace(/\n$/, ""));
   block("header", render(shell.header, vars));
   block("footer", render(shell.footer, vars));
   block("index", "      " + indexHtml);
+  block("meetings", `<p class="label page-meet">Weekly meetings · ${esc(site.meetings.line)}</p>`);
   return { html, attrs };
 }
 

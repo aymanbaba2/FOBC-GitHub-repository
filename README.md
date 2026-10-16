@@ -68,6 +68,7 @@ and 404 (all in `public/`). Links between pages use clean root URLs (`/events`).
 
 - Shared shell and the Index columns: `site/site.json` and `site/shell/`. The next
   event (Home's Learn column and the Index overlay) is `site.json` → `next`.
+  The standing meeting line (footer and Join) is `site.json` → `meetings.line`.
 - Home: `public/index.html` (scroll story + the four-column Index).
 - Events and materials: `public/events.html` and `public/events.js`. Follow the
   [event publishing guide](docs/EVENT_GUIDE.md) to keep Home's Learn column,
