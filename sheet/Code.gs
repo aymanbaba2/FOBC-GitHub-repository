@@ -7,10 +7,8 @@
  */
 var SPREADSHEET_ID = "";
 var CLUB_INBOX = "";
-var KEVIN_JOHNSON_RSVP_SHEET = "Kevin Johnson RSVP";
-var SOLANA_ACROSS_CAMPUSES_RSVP_SHEET = "Solana Across Campuses RSVP";
-var DEFI_YIELD_STRATEGIES_RSVP_SHEET = "DeFi Yield Strategies RSVP";
-var VISHAL_KARIR_RSVP_SHEET = "Vishal Karir RSVP";
+// Bump when this file changes, so a browser visit to the web app URL shows which version is live.
+var VERSION = "2026-10-16 generic RSVP routing";
 var PARTNERS_SHEET = "Partners";
 
 function payload_(e) {
@@ -57,18 +55,6 @@ function joinSheet_() {
     sheet.setFrozenRows(1);
   }
   return sheet;
-}
-
-function kevinJohnsonRsvpSheet_() {
-  return eventRsvpSheet_(KEVIN_JOHNSON_RSVP_SHEET);
-}
-
-function solanaAcrossCampusesRsvpSheet_() {
-  return eventRsvpSheet_(SOLANA_ACROSS_CAMPUSES_RSVP_SHEET);
-}
-
-function defiYieldStrategiesRsvpSheet_() {
-  return eventRsvpSheet_(DEFI_YIELD_STRATEGIES_RSVP_SHEET);
 }
 
 function eventRsvpSheet_(sheetName) {
@@ -119,12 +105,36 @@ function recordPartner_(p) {
   }
 }
 
-// Any event form that sends `event` (see events.js) gets its own tab named after the event,
-// so new meetings need no code change. Sheet names cannot contain [ ] * ? : / \.
+// Every event RSVP lands in a tab named after its event, so a new meeting needs no change here:
+// the website form sends `event` ("Event title — Month Day, Year") and a `source` starting with
+// "Event RSVP". Forms published before `event` existed send only `source`; LEGACY_EVENTS keeps
+// their rows going to the tabs they always used. Sheet names cannot contain [ ] * ? : / \.
+var LEGACY_EVENTS = [
+  // [source prefix, tab, event name]
+  ["Event RSVP — Kevin Johnson, Coinbase", "Kevin Johnson RSVP", "Kevin Johnson, Coinbase — September 14, 2026"],
+  ["Event RSVP — Solana Across Campuses", "Solana Across Campuses RSVP", "Solana Across Campuses — September 17, 2026"],
+  ["Event RSVP — DeFi Yield Strategies", "DeFi Yield Strategies RSVP", "Putting Capital to Work: Yield Strategies in DeFi — September 21, 2026"],
+  ["Event RSVP — Vishal Karir — September 24, 2026", "Vishal Karir RSVP", "From Wall Street to Digital Assets: Vishal Karir, CFA — September 24, 2026"],
+];
+
+function tabFor_(eventName) {
+  return eventName.replace(/[\[\]*?:\/\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 90) || "Event RSVPs";
+}
+
+// Returns true when `p` was an event RSVP and has been recorded.
 function recordEventRsvp_(p) {
   const clip = (v, n) => String(v || "").slice(0, n);
-  const eventName = clip(p.event, 120);
-  const tab = eventName.replace(/[\[\]*?:\/\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
+  const source = String(p.source || "");
+  // Join's free-text "How did you hear" field is also sent as `source`; Join always sends a class year, RSVPs never do.
+  if (source.indexOf("Event RSVP") !== 0 || p.year) return false;
+  let eventName = clip(p.event, 120).trim();
+  let tab = eventName ? tabFor_(eventName) : "";
+  if (!eventName) {
+    const legacy = LEGACY_EVENTS.filter(function (r) { return source.indexOf(r[0]) === 0; })[0];
+    // An RSVP for an event this script has never heard of still gets its own tab, never the Join sheet.
+    eventName = legacy ? legacy[2] : clip(source.replace(/^Event RSVP\s*—?\s*/, ""), 120) || "Unnamed event";
+    tab = legacy ? legacy[1] : tabFor_(eventName);
+  }
   eventRsvpSheet_(tab).appendRow([new Date(), clip(p.name, 120), clip(p.email, 160), eventName]);
   try {
     const to = inbox_();
@@ -138,6 +148,25 @@ function recordEventRsvp_(p) {
   } catch (mailErr) {
     // Row is saved; a blocked notification must not fail the submit.
   }
+  return true;
+}
+
+function recordJoin_(p) {
+  const row = [new Date(), p.name || "", p.email || "", p.year || "", p.major || "", p.source || "", p.full_time || "no", p.apply_ic || "no", p.mailing_list || "no"];
+  joinSheet_().appendRow(row);
+  try {
+    const to = inbox_();
+    if (to) {
+      MailApp.sendEmail({
+        to: to,
+        subject: "FOBC join: " + (p.name || "submission"),
+        body: "Name: " + row[1] + "\nEmail: " + row[2] + "\nYear: " + row[3] + "\nMajor: " + row[4] + "\nHeard about: " + row[5] +
+          "\nFull-time: " + row[6] + "\nInvestment Committee: " + row[7] + "\nMailing list: " + row[8] + "\n",
+      });
+    }
+  } catch (mailErr) {
+    // Row is already saved; do not fail the submit if mail is blocked.
+  }
 }
 
 function inbox_() {
@@ -146,97 +175,26 @@ function inbox_() {
   return Session.getEffectiveUser().getEmail();
 }
 
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const p = payload_(e);
-    if (p.event && String(p.source || "").indexOf("Event RSVP") === 0) {
-      recordEventRsvp_(p);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-    }
-    if (p.kind === "partner") {
-      recordPartner_(p);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-    }
-    const source = String(p.source || "");
-    const isKevinRsvp = source.indexOf("Event RSVP — Kevin Johnson, Coinbase") === 0;
-    const isSolanaRsvp = source.indexOf("Event RSVP — Solana Across Campuses") === 0;
-    const isDefiYieldRsvp = source.indexOf("Event RSVP — DeFi Yield Strategies") === 0;
-    const isVishalRsvp = source === "Event RSVP — Vishal Karir — September 24, 2026";
-    const eventName = isKevinRsvp
-      ? "Kevin Johnson, Coinbase — September 14, 2026"
-      : isSolanaRsvp
-        ? "Solana Across Campuses — September 17, 2026"
-        : isDefiYieldRsvp
-          ? "Putting Capital to Work: Yield Strategies in DeFi — September 21, 2026"
-          : isVishalRsvp
-            ? "From Wall Street to Digital Assets: Vishal Karir, CFA — September 24, 2026"
-            : "";
-    const isEventRsvp = Boolean(eventName);
-    const row = isEventRsvp
-      ? [new Date(), p.name || "", p.email || "", eventName]
-      : [
-          new Date(),
-          p.name || "",
-          p.email || "",
-          p.year || "",
-          p.major || "",
-          p.source || "",
-          p.full_time || "no",
-          p.apply_ic || "no",
-          p.mailing_list || "no",
-        ];
-    (isKevinRsvp
-      ? kevinJohnsonRsvpSheet_()
-      : isSolanaRsvp
-        ? solanaAcrossCampusesRsvpSheet_()
-        : isDefiYieldRsvp
-          ? defiYieldStrategiesRsvpSheet_()
-          : isVishalRsvp
-            ? eventRsvpSheet_(VISHAL_KARIR_RSVP_SHEET)
-            : joinSheet_()).appendRow(row);
-
-    try {
-      const to = inbox_();
-      if (to) {
-        MailApp.sendEmail({
-          to: to,
-          subject: isEventRsvp
-            ? "FOBC event RSVP: " + (p.name || "submission")
-            : "FOBC join: " + (p.name || "submission"),
-          body: isEventRsvp
-            ? "Name: " + row[1] + "\n" +
-              "Email: " + row[2] + "\n" +
-              "Event: " + row[3] + "\n"
-            : "Name: " + row[1] + "\n" +
-              "Email: " + row[2] + "\n" +
-              "Year: " + row[3] + "\n" +
-              "Major: " + row[4] + "\n" +
-              "Heard about: " + row[5] + "\n" +
-              "Full-time: " + row[6] + "\n" +
-              "Investment Committee: " + row[7] + "\n" +
-              "Mailing list: " + row[8] + "\n",
-        });
-      }
-    } catch (mailErr) {
-      // Row is already saved; do not fail the submit if mail is blocked.
-    }
-
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: true }))
-      .setMimeType(ContentService.MimeType.JSON);
+    if (p.kind === "partner") recordPartner_(p);
+    else if (!recordEventRsvp_(p)) recordJoin_(p);
+    return json_({ ok: true });
   } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return json_({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
   }
 }
 
+// Open the web app URL in a browser to see which version is deployed.
 function doGet() {
-  return ContentService
-    .createTextOutput(JSON.stringify({ ok: false, error: "POST only" }))
-    .setMimeType(ContentService.MimeType.JSON);
+  return json_({ ok: false, error: "POST only", version: VERSION });
 }
