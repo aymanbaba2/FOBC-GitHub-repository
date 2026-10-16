@@ -213,7 +213,7 @@ async function main() {
     colorsArePortfolio = false;
     buildTable();
   }
-  const setHoldings = list => { holdings = list; layoutPortfolio(); };
+  const setHoldings = list => { holdings = list; layoutPortfolio(); dirty = true; };
   const snap = window.FOBCBook?.snapshot;
   if (snap) {
     const vals = snap.positions.map(p => ({ ticker: p.ticker, value: p.tokens * p.sheetPrice, roi: p.entry ? p.sheetPrice / p.entry - 1 : null }));
@@ -318,6 +318,17 @@ async function main() {
 
   // ---------- Timeline ----------
   const v3 = new THREE.Vector3();
+  // Labels are placed every frame; write only what changed, and nothing for a label that is
+  // hidden or off the figure, so a settled frame costs no style recalculation.
+  function place(el, x, y, a) {
+    const show = a > 0.004 && x > -40 && x < W + 40 && y > -40 && y < H + 40;
+    const op = show ? a.toFixed(2) : "0";
+    if (el._op !== op) { el.style.opacity = op; el._op = op; }
+    if (!show) return;
+    const tf = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    if (el._tf !== tf) { el.style.transform = tf; el._tf = tf; }
+  }
+  const setStyle = (el, key, value) => { if (el["_" + key] !== value) { el.style.setProperty(key, value); el["_" + key] = value; } };
   function project(x, y, z, group) {
     v3.set(x, y, z).applyMatrix4(group.matrixWorld).project(camera);
     return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H, v3.z < 1];
@@ -435,25 +446,22 @@ async function main() {
 
     // Labels.
     mapLabels.forEach(l => {
-      const [x, y] = project(l.x, l.y, 0, map);
-      l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      l.el.style.opacity = (mapA * smooth(0.32, 0.38, p) * (l.home ? 1 : 1 - smooth(Math.log(S_MAP * 1.4), Math.log(S_MAP * 3), logS))).toFixed(2);
+      const a = mapA * smooth(0.32, 0.38, p) * (l.home ? 1 : 1 - smooth(Math.log(S_MAP * 1.4), Math.log(S_MAP * 3), logS));
+      if (a > 0.004) { const [x, y] = project(l.x, l.y, 0, map); place(l.el, x, y, a); } else place(l.el, 0, 0, 0);
     });
-    const [lx, ly] = project(gassonTop.x, gassonTop.y, gassonTop.z * rise + 2, campusGroup);
-    gassonLabel.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
-    gassonLabel.style.opacity = (smooth(0.6, 0.66, p) * (1 - smooth(0.76, 0.8, p))).toFixed(2);
+    const gassonA = smooth(0.6, 0.66, p) * (1 - smooth(0.76, 0.8, p));
+    if (gassonA > 0.004) { const [lx, ly] = project(gassonTop.x, gassonTop.y, gassonTop.z * rise + 2, campusGroup); place(gassonLabel, lx, ly, gassonA); } else place(gassonLabel, 0, 0, 0);
     topicTags.forEach(({ el, v }, i) => {
-      const [x, y] = project(v.x, v.y, v.h * rise + 1.5, campusGroup);
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       const a = smooth(0.6 + i * 0.016, 0.635 + i * 0.016, p) * (1 - smooth(0.76, 0.8, p));
-      el.style.opacity = x < 0 || x > W || y < 0 || y > H ? "0" : a.toFixed(2);
+      // Tags clamp to the figure: one whose building is off screen hides instead of hanging at the edge.
+      if (a > 0.004) { const [x, y] = project(v.x, v.y, v.h * rise + 1.5, campusGroup); place(el, x, y, x < 0 || x > W || y < 0 || y > H ? 0 : a); } else place(el, 0, 0, 0);
     });
     const labelA = smooth(0.91, 0.96, p);
     // Table cells follow their rows.
-    tableEl.style.opacity = labelA.toFixed(2);
-    tableEl.style.setProperty("--st-left", `${c.left}px`);
-    tableEl.style.setProperty("--st-right", `${c.right}px`);
-    tableEl.style.setProperty("--st-pad", `${c.pad}px`);
+    setStyle(tableEl, "opacity", labelA.toFixed(2));
+    setStyle(tableEl, "--st-left", `${c.left}px`);
+    setStyle(tableEl, "--st-right", `${c.right}px`);
+    setStyle(tableEl, "--st-pad", `${c.pad}px`);
     if (labelA > 0) {
       const at = y => project(-table.L / 2, y, 0.6, campusGroup)[1];
       rowEls.forEach((el, i) => { el.style.transform = `translateY(${at(rows[i].y).toFixed(1)}px)`; });
@@ -489,16 +497,25 @@ async function main() {
     section.style.setProperty("--rail", p > 0.06 && p < 0.84 ? "1" : "0");
   }
 
-  let dirty = true, pSmooth = 0, running = false, visible = true, raf = 0;
+  let dirty = true, pSmooth = 0, running = false, visible = true, raf = 0, tick = 0, drawnAt = -1;
   const t0 = performance.now();
+  // Once the reader stops scrolling, only slow ambient motion is left (the globe's spin, the pin's
+  // pulse, the campus drift), so idle frames draw at half rate. The finished portfolio has no ambient
+  // motion at all, so it draws once and then waits for the next scroll or resize.
+  const STATIC_FROM = 0.95;
   function frame(now) {
     if (!running) return;
+    raf = requestAnimationFrame(frame);
     const target = progress();
-    pSmooth += (target - pSmooth) * 0.2;
-    if (Math.abs(target - pSmooth) < 0.0002) pSmooth = target;
+    const settled = Math.abs(target - pSmooth) < 0.0002;
+    pSmooth = settled ? target : pSmooth + (target - pSmooth) * 0.2;
+    if (settled && !dirty) {
+      if (pSmooth >= STATIC_FROM && drawnAt === pSmooth) return;
+      if (++tick & 1) return;
+    }
+    dirty = false; drawnAt = pSmooth;
     syncChapters(pSmooth);
     draw(pSmooth, (now - t0) / 1000);
-    raf = requestAnimationFrame(frame);
   }
   function play() { if (!running && visible && !document.hidden) { running = true; raf = requestAnimationFrame(frame); } }
   function pause() { running = false; cancelAnimationFrame(raf); }
@@ -526,6 +543,7 @@ async function main() {
   section.classList.add("story-live");
   addEventListener("resize", resize);
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  document.fonts?.ready.then(() => { dirty = true; }); // the table's columns are measured from text
   resize();
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; visible ? play() : pause(); }).observe(section);
   document.addEventListener("visibilitychange", () => (document.hidden ? pause() : play()));
