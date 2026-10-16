@@ -31,10 +31,9 @@ confirmed upcoming event. Materials contains resources from completed meetings.*
   Teams"** (FOBC general meeting; moved from October 15 when OSI released the room) is the one
   upcoming event, on Events (`#event-pitch-teams-2026-10-19`, form `#pitch-teams-rsvp`) and in
   `site/site.json` → `next`, which stamps Home's Learn column and the Index overlay.
-- Its form sends `data-source` = the Vishal Karir route (so the current Apps Script deployment
-  files it in the **Vishal Karir RSVP** tab; tell meetings apart by timestamp) **and**
-  `data-event`. Once the updated `sheet/Code.gs` is deployed, every form with `data-event`
-  files into its own tab named after the event, with no further code changes.
+- Its form sends `data-event`, so the deployed Apps Script files its RSVPs in their own
+  **Pitch Teams — October 19, 2026** tab. (Its `data-source` still reads Vishal Karir; with
+  `data-event` present that only needs to start with `Event RSVP`.)
 - Meetings are a standing slot: Mondays, 5:30 PM, Devlin 026 (`site.json` → `meetings`).
 - October 5's **LLMs on Your Mac** slides remain the newest Materials entry.
 
@@ -166,23 +165,22 @@ The existing browser handler in `events.js` listens for
 `.event-rsvp-form`. It posts `name`, `email`, and the form’s `data-source` and `data-event`
 alongside the existing fixed payload fields. Preserve those names.
 
-**Each event gets its own Sheet tab automatically** (once the current `sheet/Code.gs` is deployed;
-see below). The backend files any submission whose `source` starts with `Event RSVP` into a tab
-named after the form's `data-event`, creating the tab on first use. Publishing an event needs no
-Apps Script change:
+**Each event gets its own Sheet tab automatically.** The backend files any submission whose
+`source` starts with `Event RSVP` and that carries an `event` into a tab named after the form's
+`data-event`, creating the tab on first use. The deployed script has done this since the
+October 15 form; publishing an event needs no Apps Script change:
 
 - `data-event="Event title — Month Day, Year"`: the tab name and the Event column of each row.
 - `data-source="Event RSVP — Event title — Month Day, Year"`: any text starting with `Event RSVP`.
 
-An `Event RSVP` source without `data-event` (an old form) still goes to the tab it always used
-(`LEGACY_EVENTS` in `Code.gs`), or to a tab named from the source, never to the Join sheet.
+Forms without `data-event` are the risky case. With the current `sheet/Code.gs` they go to the
+tab their old source always used (`LEGACY_EVENTS`), or to a tab named from the source. The
+deployment before it (no `version` in its response) sent an unknown source without `event`
+to the Join sheet. Always include `data-event`.
 
-**Is the generic route live?** Open the Apps Script web app URL (`SHEETS_WEBAPP_URL` in
-`public/events.js`) in a browser. It answers with JSON; `"version": "2026-10-16 generic RSVP routing"`
-(or later) means it is. A response with no `version` is the older deployment: there, only the
-Vishal Karir source is routed to an event tab, and any other `Event RSVP` source falls through to
-the Join sheet. Until the version shows, keep `data-source="Event RSVP — Vishal Karir — September 24, 2026"`
-on new forms (the form's `data-event` still reaches the new tab once the deployment updates).
+**Which version is deployed?** Open the Apps Script web app URL (`SHEETS_WEBAPP_URL` in
+`public/events.js`) in a browser. The current code answers with a `version` field; an
+answer without one is the older deployment.
 
 **Deploying `sheet/Code.gs`** (whenever it changes): open the FOBC Join spreadsheet → Extensions →
 Apps Script, replace the code with `sheet/Code.gs`, bump `VERSION`, then Deploy → Manage deployments →
