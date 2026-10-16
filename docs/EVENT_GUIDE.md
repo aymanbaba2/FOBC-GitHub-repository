@@ -222,6 +222,12 @@ Form markup after routing is confirmed:
 </form>
 ```
 
+After a successful RSVP the form is replaced by a confirmation with an
+**Add to calendar (.ics)** download, a Google Calendar link, and a link to the chat.
+Both calendar options come from `data-calendar-url`: its `text`, `dates`
+(`YYYYMMDDTHHMMSS/YYYYMMDDTHHMMSS`, wall-clock time in `ctz`), `ctz`, `details`, and
+`location` parameters. Keep that URL complete and the `.ics` is correct with no extra markup.
+
 Home should link to `events.html#event-REPLACE_UNIQUE_ID` for a club-run form.
 The form’s calendar URL opens a ready-to-save Google Calendar event; the
 attendee must save it. The website cannot silently create a calendar reminder.

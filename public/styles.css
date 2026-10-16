@@ -378,6 +378,10 @@ html:not(.index-ready) .header-nav a { display: inline-flex; align-items: center
 .program-details > p:not(.program-location) { max-width: 65ch; }
 .program-location { font-family: var(--mono); font-size: 13.5px; margin-block: 28px; padding: 14px 0; border-block: 1px solid var(--line); }
 .program-actions { margin-bottom: 20px; }
+.rsvp-done { max-width: 620px; margin-top: 24px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--up); }
+.rsvp-done p { margin: 0 0 8px; }
+.rsvp-done-title { font-family: var(--serif); font-size: 26px; line-height: 1.15; color: var(--fg); outline: none; }
+.rsvp-done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 18px; }
 .event-note { font-size: 13px; color: var(--fg-faint); margin: 16px 0 0; }
 .event-cancellation { font-size: 16px; line-height: 1.5; padding-block: 20px; margin: 0 0 24px; border-bottom: 1px solid var(--line); }
 .event-attendance { font-size: 16px; line-height: 1.5; margin-block: 24px; }
