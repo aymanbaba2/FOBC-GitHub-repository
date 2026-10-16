@@ -1,6 +1,7 @@
 # Deploy FOBC through GitHub and Vercel
 
-The root `vercel.json` serves only `public/`, with no installation or build step.
+The root `vercel.json` serves `public/` with no installation or build step, plus the
+serverless functions in `api/` (`/api/book`, the portfolio feed; no dependencies).
 Home is `/` (the old `/home/` URLs redirect there permanently); `cleanUrls` serves
 `/events` for `events.html` and redirects `.html` links to the clean path. It also sets
 the security headers (CSP, Permissions-Policy) and caches hashed CSS/JS as immutable.

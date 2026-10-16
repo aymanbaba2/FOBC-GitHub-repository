@@ -3,6 +3,7 @@
 //
 //   node scripts/serve.mjs [port]      default 4173
 import { createServer } from "node:http";
+import { createRequire } from "node:module";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,8 +12,14 @@ const pub = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "publi
 const port = Number(process.argv[2] || process.env.PORT) || 4173;
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".ics": "text/calendar" };
 
+// api/*.js run here too, so local previews get live portfolio data like production.
+const require = createRequire(import.meta.url);
+const api = name => { try { return require(path.join(pub, "..", "api", `${name}.js`)); } catch { return null; } };
+
 createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  const fn = p.startsWith("/api/") && /^[\w-]+$/.test(p.slice(5)) && api(p.slice(5));
+  if (fn) return fn(req, res);
   if (p.endsWith("/")) p += "index.html";
   let file = path.join(pub, p);
   if (!file.startsWith(pub)) { res.writeHead(403); return res.end(); }

@@ -1,141 +1,45 @@
 // FOBC live book.
-// Composition (tokens, entry prices, invested capital) comes from the DormDAO sheet,
-// which updates slowly. Prices, values, ROI, NAV, and the ETH benchmark are recomputed
-// live from CoinGecko. A snapshot in Home (#book-snapshot) is the fallback for both.
+// /api/book (api/book.js) reads the DormDAO sheet and CoinGecko server-side, merges lots
+// per ticker, and caches for a minute; this file only fetches it and renders. The snapshot
+// stamped into the page (#book-snapshot, refreshed by `node scripts/build-site.mjs
+// --refresh-snapshot`) paints first and stands in if the API is unreachable.
 // Publishes window.FOBCBook (a Promise) and dispatches "fobc:book" on window.
 (() => {
-  const SHEET = "1wA8KoPlhZ1YYv6auM5yYlzjYCBRnG9en9i_qLsrlVZs";
-  const BC_TAB = "1881531246";
-  const LEADERBOARD_TAB = "1652810239";
-  const COINGECKO = { ETH: "ethereum", GRASS: "grass", SOL: "solana", TAO: "bittensor", ENA: "ethena", HYPE: "hyperliquid", SN62: "ridges-ai" };
-  const NAMES = { ETH: "Ethereum", GRASS: "Grass", SOL: "Solana", TAO: "Bittensor", ENA: "Ethena", HYPE: "Hyperliquid", SN62: "Ridges AI" };
   const SHOW_RANK_AT_OR_ABOVE = 5;
-
   const snapshot = JSON.parse(document.getElementById("book-snapshot")?.textContent || "null");
 
-  // Google Visualization JSONP: works cross-origin without relying on CORS headers.
-  let jsonpId = 0;
-  function gviz(gid, range, timeout = 6000) {
-    return new Promise((resolve, reject) => {
-      const name = `__fobcSheet${++jsonpId}`;
-      const script = document.createElement("script");
-      const timer = setTimeout(() => done(new Error("sheet timeout")), timeout);
-      function done(error, value) {
-        clearTimeout(timer); window[name] = () => {}; script.remove(); // a late reply must not throw
-        error ? reject(error) : resolve(value);
-      }
-      window[name] = response => response?.status === "ok" ? done(null, response.table.rows.map(r => r.c.map(c => c?.v ?? null))) : done(new Error("sheet error"));
-      script.onerror = () => done(new Error("sheet unreachable"));
-      script.src = `https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:${name}&headers=0&gid=${gid}&range=${range}`;
-      document.head.append(script);
-    });
-  }
-
-  function parseComposition(rows) {
-    const find = label => rows.findIndex(r => String(r[1] || "").trim() === label);
-    const invested = Number(rows[find("Invested Capital (USD)")]?.[4]);
-    const openedSerial = Number(rows[find("Sub DAO Opening")]?.[4]);
-    const start = find("Liquid Positions") + 2;
-    const positions = [];
-    for (let i = start; i < rows.length; i++) {
-      const r = rows[i];
-      const ticker = String(r[1] || "").trim();
-      if (!ticker || /positions/i.test(ticker)) break;
-      positions.push({ ticker, tokens: Number(r[3]), sheetPrice: Number(r[2]), entry: Number(r[17]), opened: r[7] });
-    }
-    if (!positions.length || !(invested > 0)) throw new Error("unexpected sheet layout");
-    const opened = openedSerial ? new Date(Date.UTC(1899, 11, 30) + openedSerial * 864e5).toISOString().slice(0, 10) : snapshot?.opened;
-    return { invested, opened, positions };
-  }
-
-  function parseLeaderboard(rows) {
-    const start = rows.findIndex(r => /Leaderboard \(Since Inception\)/.test(String(r[1] || ""))) + 2;
-    const others = [];
-    for (let i = start; i < rows.length && rows[i][1]; i++) {
-      if (/boston college/i.test(rows[i][1])) continue;
-      const ret = Number(rows[i][4]);
-      if (Number.isFinite(ret) && rows[i][4] !== null) others.push(ret);
-    }
-    return others;
-  }
-
-  // The sheet can add positions at any time. Known tickers use the map above; new ones are
-  // resolved once through CoinGecko search (exact symbol, highest market-cap rank) and cached.
-  async function resolveIds(tickers) {
-    const unknown = tickers.filter(t => !COINGECKO[t]);
-    let cache = {};
-    try { cache = JSON.parse(localStorage.getItem("fobc:cg-ids") || "{}"); } catch { /* storage unavailable */ }
-    await Promise.all(unknown.map(async t => {
-      if (cache[t]) { COINGECKO[t] = cache[t].id; NAMES[t] = cache[t].name; return; }
-      try {
-        const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(t)}`, { signal: AbortSignal.timeout(5000) });
-        const coin = (await res.json()).coins?.filter(c => c.symbol?.toUpperCase() === t.toUpperCase())
-          .sort((a, b) => (a.market_cap_rank ?? 1e9) - (b.market_cap_rank ?? 1e9))[0];
-        if (coin) { COINGECKO[t] = coin.id; NAMES[t] = coin.name; cache[t] = { id: coin.id, name: coin.name }; }
-      } catch { /* falls back to the sheet's price */ }
-    }));
-    try { localStorage.setItem("fobc:cg-ids", JSON.stringify(cache)); } catch { /* storage unavailable */ }
-  }
-
-  async function prices(tickers) {
-    await resolveIds(tickers);
-    const ids = [...new Set(["ETH", ...tickers].map(t => COINGECKO[t]).filter(Boolean))].join(",");
-    const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`, { signal: AbortSignal.timeout(8000) });
-    if (!res.ok) throw new Error("price fetch failed");
-    return res.json();
-  }
-
-  // Pure computation, exposed for testing: FOBCBook.compute(composition, priceMap, otherReturns).
-  function compute(comp, live, others, ethEntry) {
-    const positions = comp.positions.map(p => {
-      const quote = live?.[COINGECKO[p.ticker]];
-      const price = typeof quote?.usd === "number" ? quote.usd : p.sheetPrice;
-      return { ...p, name: NAMES[p.ticker] || p.ticker, price, live: typeof quote?.usd === "number",
-        change24h: typeof quote?.usd_24h_change === "number" ? quote.usd_24h_change / 100 : null,
-        value: p.tokens * price, roi: p.entry > 0 ? price / p.entry - 1 : null };
-    });
+  // Pure, exposed for testing: FOBCBook.compute(book). Mirrors compute() in api/_lib/book-source.js.
+  function compute(book) {
+    const positions = book.positions.map(p => ({ ...p, value: p.tokens * p.price, roi: p.entry > 0 ? p.price / p.entry - 1 : null }));
     const nav = positions.reduce((sum, p) => sum + p.value, 0);
-    positions.forEach(p => { p.weight = p.value / nav; });
+    positions.forEach(p => { p.weight = nav > 0 ? p.value / nav : 0; });
     positions.sort((a, b) => b.value - a.value);
-    const ret = nav / comp.invested - 1;
-    const eth = positions.find(p => p.ticker === "ETH");
-    const ethNow = live?.ethereum?.usd ?? eth?.price;
-    const bench = ethEntry > 0 && ethNow ? ethNow / ethEntry - 1 : null;
+    const ret = nav / book.invested - 1;
+    const bench = book.ethEntry > 0 && book.ethNow ? book.ethNow / book.ethEntry - 1 : null;
     const outperformance = bench == null ? null : (1 + ret) / (1 + bench) - 1;
-    let rank = null, schools = null;
-    if (others?.length) {
-      rank = 1 + others.filter(r => r > ret).length;
-      schools = others.length + 1;
-    }
+    const others = book.others || [];
+    const rank = others.length ? 1 + others.filter(r => r > ret).length : null;
     return {
-      positions, nav, ret, bench, outperformance, invested: comp.invested, opened: comp.opened,
-      rank, schools,
+      positions, nav, ret, bench, outperformance, invested: book.invested, opened: book.opened,
+      rank, schools: rank ? others.length + 1 : null,
       showRank: rank != null && rank <= SHOW_RANK_AT_OR_ABOVE,
       showOutperformance: outperformance != null && outperformance > 0,
+      live: !!book.live, asOf: book.asOf,
     };
   }
 
   async function load() {
-    const [compR, boardR] = await Promise.allSettled([
-      gviz(BC_TAB, "A1:R40").then(parseComposition),
-      gviz(LEADERBOARD_TAB, "A1:H60").then(parseLeaderboard),
-    ]);
-    const comp = compR.status === "fulfilled" ? compR.value : snapshot;
-    const others = boardR.status === "fulfilled" ? boardR.value : snapshot?.others;
-    let live = null;
-    try { live = await prices(comp.positions.map(p => p.ticker)); } catch { /* snapshot prices stand */ }
-    const ethEntry = comp.positions.find(p => p.ticker === "ETH")?.entry || snapshot?.ethEntry;
-    const book = compute(comp, live, others, ethEntry);
-    book.live = !!live;
-    book.sheetLive = compR.status === "fulfilled";
-    book.asOf = book.live ? new Date() : snapshot?.asOf;
-    return book;
+    const res = await fetch("/api/book", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(9000) });
+    if (!res.ok) throw new Error(`book ${res.status}`);
+    const book = await res.json();
+    if (!Array.isArray(book.positions) || !(book.invested > 0)) throw new Error("book shape");
+    return compute(book);
   }
 
   const promise = load().then(book => { window.dispatchEvent(new CustomEvent("fobc:book", { detail: book })); return book; });
   window.FOBCBook = Object.assign(promise, { compute, snapshot });
 
-  // ---------- Rendering into Home ----------
+  // ---------- Rendering ----------
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
   const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
@@ -150,7 +54,7 @@
     set("[data-book=return]", pct.format(book.ret));
     set("[data-book=since]", month(book.opened));
     set("[data-book=count]", String(book.positions.length));
-    document.querySelectorAll("[data-book=return]").forEach(el => el.classList.add(sign(book.ret)));
+    document.querySelectorAll("[data-book=return]").forEach(el => { el.classList.remove("is-up", "is-down"); el.classList.add(sign(book.ret)); });
     document.querySelectorAll("[data-book-badge=rank]").forEach(el => {
       el.hidden = !book.showRank;
       if (book.showRank) el.querySelector("strong").textContent = `#${book.rank} of ${book.schools}`;
@@ -160,7 +64,7 @@
       if (book.showOutperformance) el.querySelector("strong").textContent = pct.format(book.outperformance);
     });
     set("[data-book=asof]", book.live
-      ? `Prices live from CoinGecko · ${new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`
+      ? `Prices live from CoinGecko · ${new Date(book.asOf).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`
       : `Prices as of ${new Date(book.asOf).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} (live prices unavailable)`);
 
     const alloc = document.querySelector("#book-allocation");
@@ -192,13 +96,11 @@
       tape.closest(".tape")?.classList.toggle("tape-moving", !matchMedia("(prefers-reduced-motion: reduce)").matches);
     }
   }
-  // Paint the saved snapshot immediately so every element is present on first load;
-  // live sheet and CoinGecko values replace it when they arrive.
+  // Paint the stamped snapshot at once so every element is present on first load; the
+  // live book replaces it when it arrives.
   if (snapshot) {
-    const first = compute(snapshot, null, snapshot.others, snapshot.ethEntry);
-    first.asOf = snapshot.asOf;
-    render(first);
+    render(compute({ ...snapshot, live: false }));
     set("[data-book=asof]", "Updating live prices…");
   }
-  promise.then(render).catch(() => { if (snapshot) { const b = compute(snapshot, null, snapshot.others, snapshot.ethEntry); b.asOf = snapshot.asOf; render(b); } });
+  promise.then(render).catch(() => { if (snapshot) render(compute({ ...snapshot, live: false })); });
 })();

@@ -346,11 +346,12 @@ top of the Materials tab on Events: one `<li><time datetime="YYYY-MM-DD">Mon D</
 Navigation is the Index in `site.js`, fed by the columns in `site.json`; there is no
 phone bottom bar to maintain.
 
-Portfolio updates itself: `book.js` reads the composition from the DormDAO sheet
-and prices from CoinGecko on every visit (see DESIGN.md, "Book data rules").
-Nothing in the HTML needs editing when positions change. Once or twice a semester,
-refresh the `#book-snapshot` JSON and the static table rows in Home so the
-no-JS and offline fallback stays close to reality.
+Portfolio updates itself: `/api/book` reads the DormDAO sheet and CoinGecko on the
+server and the pages fetch it (see DESIGN.md, "Book data rules"). Nothing in the HTML
+needs editing when positions change. After the Investment Committee adds or exits a
+position, run `node scripts/build-site.mjs --refresh-snapshot` so the stamped fallback
+(first paint, no-JS) matches; a new ticker also needs a row in `TICKERS` in
+`api/_lib/book-source.js`.
 
 ### No upcoming event
 

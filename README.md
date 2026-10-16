@@ -2,7 +2,7 @@
 
 ## The website is `public/`
 
-**Edit and upload this same folder.** It contains the complete, final website:
+**Edit and upload this same folder.** It contains the complete website:
 pages, fonts, images, styles, scripts, and redirects. Nothing is installed; the one
 script you run (`node scripts/build-site.mjs`) stamps the shared header, footer, and
 Index into the pages and is committed with them.
@@ -14,6 +14,7 @@ bcfintech.org/
 ├── scripts/         ← build-site.mjs (stamp), check-site.mjs (checks), serve.mjs (preview),
 │                       build-og.mjs (link preview), build_planet_data.py (story map data)
 ├── docs/            ← Deployment, event publishing, and maintenance guides.
+├── api/             ← Vercel serverless functions: book.js (portfolio feed) and its _lib/.
 ├── sheet/           ← Google Apps Script backend; not part of the website upload.
 ├── club-materials/  ← Private archive (ignored by Git): decks by event, templates, memos.
 └── README.md
@@ -25,7 +26,8 @@ bcfintech.org/
 node scripts/serve.mjs
 ```
 
-serves `public/` at http://localhost:4173 with production's clean URLs (`/events`).
+serves `public/` at http://localhost:4173 with production's clean URLs (`/events`) and runs
+`api/book.js` at `/api/book`, so the portfolio is live in previews too.
 After editing `site/site.json`, a shell partial, or any CSS/JS:
 
 ```bash
@@ -74,7 +76,11 @@ and 404 (all in `public/`). Links between pages use clean root URLs (`/events`).
 - Shared appearance: `public/styles.css` and `public/mobile.css`; the Index
   navigation: `public/site.js`.
 - Home scroll story: `public/story.js` (three.js; data in `public/assets/data/`, rebuilt by
-  `scripts/build_planet_data.py`); live portfolio: `public/portfolio.html` + `public/book.js` (DormDAO sheet + CoinGecko).
+  `scripts/build_planet_data.py`).
+- Live portfolio: `api/book.js` (a Vercel function; reads the DormDAO sheet and CoinGecko
+  server-side, cached a minute) and `public/book.js`, which renders it. `node scripts/serve.mjs`
+  runs the function locally. After positions change: `node scripts/build-site.mjs --refresh-snapshot`,
+  and add any new ticker to `TICKERS` in `api/_lib/book-source.js`.
 - [Design conventions](docs/DESIGN.md), [product context](docs/PRODUCT.md),
   and [validation notes](docs/VALIDATION.md).
 - Link previews: every page carries canonical, Open Graph, and Twitter tags pointing at
