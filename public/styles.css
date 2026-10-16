@@ -389,6 +389,13 @@ html:not(.index-ready) .header-nav a { display: inline-flex; align-items: center
 .pending-events h3 { font-size: 24px; }
 .pending-events p { color: var(--fg-muted); font-size: 16px; margin: 0; }
 .materials-intro { color: var(--fg-muted); margin-bottom: 36px; }
+.recent { margin: 56px 0 28px; }
+.recent > h3 { margin: 0 0 8px; font-family: var(--mono); }
+.recent-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.recent-item { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; gap: 16px; min-height: 52px; padding-block: 12px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.recent-date { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted); }
+.recent-title { font-family: var(--serif); font-size: 19px; line-height: 1.2; }
+.recent-item:hover .recent-title { color: var(--maroon); }
 .material-entry { display: grid; grid-template-columns: 1.2fr 1fr; grid-template-areas: "preview details"; gap: 56px; align-items: center; padding-bottom: 56px; }
 .material-entry.is-text { grid-template-columns: 1fr; grid-template-areas: "details"; }
 .material-details { grid-area: details; }

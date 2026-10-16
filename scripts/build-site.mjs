@@ -69,6 +69,29 @@ const indexHtml = `<ul class="index-grid">${columns.map(c => `
           <ul class="index-links">${c.links.map(([t, h]) => `<li><a href="${h}"><span>${esc(t)}</span>${ARROW}</a></li>`).join("")}</ul>
         </li>`).join("")}
       </ul>`;
+// ---------- structured data: the club on every page, the next meeting on Home and Events ----------
+// Offset of a wall-clock time in an IANA zone, e.g. "-04:00" for an October evening in Boston.
+function offsetIn(tz, date, time) {
+  const guess = new Date(`${date}T${time}:00Z`);
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(guess).map(x => [x.type, x.value]));
+  const mins = Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - guess) / 60000);
+  const a = Math.abs(mins);
+  return `${mins < 0 ? "-" : "+"}${String(Math.floor(a / 60)).padStart(2, "0")}:${String(a % 60).padStart(2, "0")}`;
+}
+const organization = {
+  "@type": "Organization", "@id": `${site.origin}/#org`, name: site.name, alternateName: site.short, url: site.origin + "/",
+  logo: `${site.origin}/assets/brand/logo.svg`, email: site.email, sameAs: [site.x, site.telegram],
+};
+const place = { "@type": "Place", name: `${site.next?.room || site.meetings.room}, Boston College`, address: { "@type": "PostalAddress", streetAddress: "140 Commonwealth Avenue", addressLocality: "Chestnut Hill", addressRegion: "MA", postalCode: "02467", addressCountry: "US" } };
+const eventLd = site.next && {
+  "@type": "Event", name: site.next.title, url: site.origin + site.next.href.replace(/#.*/, ""),
+  startDate: `${site.next.date}T${site.next.start}:00${offsetIn(site.meetings.timezone, site.next.date, site.next.start)}`,
+  endDate: `${site.next.date}T${site.next.end}:00${offsetIn(site.meetings.timezone, site.next.date, site.next.end)}`,
+  eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  isAccessibleForFree: true, location: place, organizer: { "@id": `${site.origin}/#org` }, image: site.origin + site.ogImage,
+};
+const ldFor = withEvent => JSON.stringify({ "@context": "https://schema.org", "@graph": withEvent && eventLd ? [organization, eventLd] : [organization] }).replace(/</g, "\\u003c");
+
 const navJson = JSON.stringify({ columns, telegram: site.telegram }).replace(/</g, "\\u003c");
 
 // ---------- tiny template: {{var}} escaped, {{{var}}} raw, {{asset f}}, {{#if v}}…{{/if}} ----------
@@ -119,6 +142,7 @@ function stamp(file, html) {
     canonical: attrs.canonical === "no" ? "" : site.origin + attrs.path,
     base: attrs.base || "",
     navJson,
+    jsonLd: ldFor(attrs.path === "/" || attrs.path === "/events"),
     scripts: scriptsFor(attrs),
     navLinks: site.nav.map(([t, h]) => `<li><a href="${h}"${h === attrs.path ? ' aria-current="page"' : ""}>${esc(t)}</a></li>`).join(""),
   };

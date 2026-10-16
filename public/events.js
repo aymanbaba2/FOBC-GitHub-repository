@@ -58,6 +58,43 @@ if (tabList && eventTabs.length) {
   window.addEventListener("popstate", viewFromHash);
   viewFromHash();
 }
+// Recent: the last three meetings with materials, under Upcoming, so the page is never just one card.
+// Built from the Materials list, so there is nothing extra to keep in step. Without JS, the line
+// pointing to Materials stays as it is.
+(function recent() {
+  const upcoming = document.getElementById("upcoming-panel");
+  const entries = [...document.querySelectorAll("#materials-panel .material-entry")].slice(0, 3);
+  const materialsTab = document.getElementById("materials-tab");
+  if (!upcoming || !entries.length || !materialsTab) return;
+  const wrap = document.createElement("section");
+  wrap.className = "recent";
+  wrap.setAttribute("aria-labelledby", "recent-heading");
+  wrap.innerHTML = '<h3 class="label" id="recent-heading">Recent</h3><ul class="recent-list"></ul>';
+  const list = wrap.querySelector("ul");
+  entries.forEach((entry, i) => {
+    const title = entry.querySelector("h3")?.textContent.trim();
+    const time = entry.querySelector("time");
+    if (!title || !time) return;
+    entry.id ||= `material-${time.dateTime}-${i}`;
+    const date = new Date(time.dateTime + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    const li = document.createElement("li");
+    li.innerHTML = `<a class="recent-item" href="#materials"><span class="recent-date"></span><span class="recent-title"></span><span class="material-format"></span></a>`;
+    li.querySelector(".recent-date").textContent = date;
+    li.querySelector(".recent-title").textContent = title;
+    li.querySelector(".material-format").textContent = entry.querySelector(".material-format")?.textContent || "";
+    li.querySelector("a").addEventListener("click", event => {
+      event.preventDefault();
+      selectEventsView(materialsTab, true);
+      entry.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const heading = entry.querySelector("h3");
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    });
+    list.append(li);
+  });
+  if (list.children.length) upcoming.querySelector(".materials-intro")?.before(wrap);
+})();
+
 function showRsvpStatus(status, message, state) {
   const rsvpStatus = status;
   if (!rsvpStatus) return;
