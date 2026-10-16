@@ -20,7 +20,7 @@ const TICKERS = {
   HYPE: ["hyperliquid", "Hyperliquid"],
   SN62: ["ridges-ai", "Ridges AI"],
   DRV: ["derive", "Derive"],
-  SOLO: ["solomon", "Solomon"], // sheet price matches CoinGecko's "solomon" (Oct 2026); Treasurer to confirm
+  SOLO: ["solomon", "Solomon"], // confirmed by the club, Oct 2026
 };
 
 async function gviz(gid, range, timeoutMs = 6000) {

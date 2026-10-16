@@ -163,55 +163,39 @@ partner event. Home must link to that same registration destination.
 ### FOBC registration into the club Sheet
 
 The existing browser handler in `events.js` listens for
-`.event-rsvp-form`. It posts `name`, `email`, and the form’s `data-source`
+`.event-rsvp-form`. It posts `name`, `email`, and the form’s `data-source` and `data-event`
 alongside the existing fixed payload fields. Preserve those names.
 
-**A new source string does not automatically create a new event tab.**
-The repository backend in `sheet/Code.gs` currently recognizes these prefixes:
+**Each event gets its own Sheet tab automatically** (once the current `sheet/Code.gs` is deployed;
+see below). The backend files any submission whose `source` starts with `Event RSVP` into a tab
+named after the form's `data-event`, creating the tab on first use. Publishing an event needs no
+Apps Script change:
 
-| Source prefix | Sheet tab |
-| --- | --- |
-| `Event RSVP — Kevin Johnson, Coinbase` | Kevin Johnson RSVP |
-| `Event RSVP — Solana Across Campuses` | Solana Across Campuses RSVP |
-| `Event RSVP — DeFi Yield Strategies` | DeFi Yield Strategies RSVP |
-| `Event RSVP — Vishal Karir — September 24, 2026` (exact match) | Vishal Karir RSVP |
+- `data-event="Event title — Month Day, Year"`: the tab name and the Event column of each row.
+- `data-source="Event RSVP — Event title — Month Day, Year"`: any text starting with `Event RSVP`.
 
-October 5 AI general meeting (and the October 1 pitch session): the organizer chose to reuse the existing Vishal
-Karir RSVP route and tab without redeploying Apps Script. The visible event and
-Google Calendar details now say “Getting Started with AI,” but every new
-Sheet row is labeled “From Wall Street to Digital Assets: Vishal Karir, CFA —
-September 24, 2026” by the backend. Use each row’s timestamp to identify
-each meeting’s RSVPs. The same limitation applies to notification emails.
-Correcting the row and email labels later requires an Apps Script update;
-changing only `data-source` on the website would send responses to Join.
+An `Event RSVP` source without `data-event` (an old form) still goes to the tab it always used
+(`LEGACY_EVENTS` in `Code.gs`), or to a tab named from the source, never to the Join sheet.
 
-**Generic route (in `sheet/Code.gs`, live after the next deployment):** a form with
-`data-event="Event title — Month Day, Year"` and a `data-source` starting with
-`Event RSVP` is filed in a tab named after `data-event`. Until that deployment, keep a
-known `data-source` (as the October 15 form does) so RSVPs are not lost.
+**Is the generic route live?** Open the Apps Script web app URL (`SHEETS_WEBAPP_URL` in
+`public/events.js`) in a browser. It answers with JSON; `"version": "2026-10-16 generic RSVP routing"`
+(or later) means it is. A response with no `version` is the older deployment: there, only the
+Vishal Karir source is routed to an event tab, and any other `Event RSVP` source falls through to
+the Join sheet. Until the version shows, keep `data-source="Event RSVP — Vishal Karir — September 24, 2026"`
+on new forms (the form's `data-event` still reaches the new tab once the deployment updates).
 
-An unrecognized source currently falls through to the Join sheet. Reusing an
-old prefix for a different date also routes to the old event and its old name.
-Solana’s legacy backend route exists, but its current public registration is Luma.
+**Deploying `sheet/Code.gs`** (whenever it changes): open the FOBC Join spreadsheet → Extensions →
+Apps Script, replace the code with `sheet/Code.gs`, bump `VERSION`, then Deploy → Manage deployments →
+pencil → Version: New version → Deploy. The web app URL stays the same. Editing the repository
+alone does not update it.
 
-Before enabling a new FOBC form, the developer maintaining Apps Script must:
-
-1. Assign a unique event-source prefix and an event-specific Sheet tab name.
-2. Add that prefix to `doPost` routing, including the correct event name,
-   event-row shape, and call to `eventRsvpSheet_(newTabName)`.
-3. Preserve existing Join and event routes.
-4. Update the actual Apps Script deployment: Manage deployments → edit →
-   New version → Deploy. Editing the repository alone does not update it.
-5. Confirm an authorized test reaches the intended tab. Until then, do not
-   publish the form as working.
-
-Website edits do not change the deployed backend.
-
-Form markup after routing is confirmed:
+Form markup:
 
 ```html
 <form class="event-rsvp-form"
-      data-source="REPLACE_EXACT_CONFIGURED_SOURCE"
+      id="REPLACE_UNIQUE_ID-rsvp"
+      data-event="REPLACE_EVENT_TITLE — Month Day, Year"
+      data-source="Event RSVP — REPLACE_EVENT_TITLE — Month Day, Year"
       data-calendar-url="REPLACE_CALENDAR_URL">
   <div class="form-panel">
     <label>Full name <input name="name" autocomplete="name" required></label>
