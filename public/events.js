@@ -66,6 +66,76 @@ function showRsvpStatus(status, message, state) {
   rsvpStatus.textContent = message;
 }
 
+// ---------- RSVP confirmation and calendar file ----------
+// The form's Google Calendar URL is the one source for the event's title, time, place, and details;
+// the .ics download is built from it, so a new event needs no extra markup.
+function eventFromCalendarUrl(url) {
+  try {
+    const q = new URL(url).searchParams;
+    const [start, end] = (q.get("dates") || "").split("/");
+    if (!/^\d{8}T\d{6}$/.test(start || "") || !/^\d{8}T\d{6}$/.test(end || "")) return null;
+    return { title: q.get("text") || "", start, end, tz: q.get("ctz") || "America/New_York", details: q.get("details") || "", location: q.get("location") || "" };
+  } catch { return null; }
+}
+// "20261019T173000" wall-clock time in `tz` → "20261019T213000Z".
+function toUtc(stamp, tz) {
+  const [y, mo, d, h, mi, s] = [0, 4, 6, 9, 11, 13].map((i, k) => Number(stamp.slice(i, i + (k ? 2 : 4))));
+  const guess = Date.UTC(y, mo - 1, d, h, mi, s);
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(guess).map(p => [p.type, p.value]));
+  const seen = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+  return new Date(guess - (seen - guess)).toISOString().replace(/[-:]|\.\d{3}/g, "");
+}
+function icsFor(ev, uid) {
+  const text = s => s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  // Lines over 75 octets fold onto continuation lines that start with a space (RFC 5545).
+  const fold = line => { const out = []; let rest = line; while (new TextEncoder().encode(rest).length > 74) { let n = 74; while (new TextEncoder().encode(rest.slice(0, n)).length > 74) n--; out.push(rest.slice(0, n)); rest = " " + rest.slice(n); } out.push(rest); return out.join("\r\n"); };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fintech of Boston College//Events//EN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${uid}@bcfintech.org`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART:${toUtc(ev.start, ev.tz)}`, `DTEND:${toUtc(ev.end, ev.tz)}`,
+    `SUMMARY:${text(ev.title)}`, `LOCATION:${text(ev.location)}`, `DESCRIPTION:${text(ev.details)}`, "URL:https://www.bcfintech.org/events",
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT1H", `DESCRIPTION:${text(ev.title)}`, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+const ICON = '<svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const OUT = '<svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6 6h12v12"/></svg>';
+// Swap the form for a confirmation: what you signed up for, a calendar file, Google Calendar, and the chat.
+function showRsvpDone(rsvpForm, name) {
+  const ev = eventFromCalendarUrl(rsvpForm.dataset.calendarUrl || "");
+  const panel = document.createElement("div");
+  panel.className = "rsvp-done";
+  const first = String(name || "").trim().split(/\s+/)[0];
+  const h = document.createElement("p");
+  h.className = "rsvp-done-title";
+  h.tabIndex = -1;
+  h.textContent = first ? `You’re on the list, ${first}.` : "You’re on the list.";
+  const what = document.createElement("p");
+  what.textContent = ev ? `${ev.title}. Save it so you get a reminder an hour before.` : "Save the event so you get a reminder.";
+  const actions = document.createElement("div");
+  actions.className = "rsvp-done-actions";
+  if (ev) {
+    const slug = (rsvpForm.id || "fobc-event").replace(/-rsvp$/, "");
+    const ics = document.createElement("a");
+    ics.className = "btn btn-primary";
+    ics.href = URL.createObjectURL(new Blob([icsFor(ev, `${slug}-${ev.start}`)], { type: "text/calendar;charset=utf-8" }));
+    ics.download = `${slug}.ics`;
+    ics.innerHTML = `<span class="link-label">Add to calendar (.ics)</span>${ICON}`;
+    actions.append(ics);
+    const g = document.createElement("a");
+    g.className = "text-link";
+    g.href = rsvpForm.dataset.calendarUrl; g.target = "_blank"; g.rel = "noopener noreferrer";
+    g.innerHTML = `<span class="link-label">Google Calendar</span>${OUT}`;
+    actions.append(g);
+  }
+  const chat = document.createElement("a");
+  chat.className = "text-link";
+  chat.href = "/chat";
+  chat.innerHTML = `<span class="link-label">Join the chat for updates</span>${ICON}`;
+  actions.append(chat);
+  panel.append(h, what, actions);
+  rsvpForm.replaceWith(panel);
+  h.focus();
+}
+
 document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
   rsvpForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -76,11 +146,9 @@ document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
       return;
     }
 
-    // Open during the click event so browsers do not block the calendar after the network request.
-    const calendarUrl = rsvpForm.dataset.calendarUrl;
-    const calendarWindow = calendarUrl ? window.open(calendarUrl, "_blank") : null;
     const submitButton = rsvpForm.querySelector('[type="submit"]');
     if (submitButton) submitButton.disabled = true;
+    showRsvpStatus(rsvpForm.querySelector(".form-status"), "Saving your RSVP…", "loading");
 
     const data = new FormData(rsvpForm);
     const payload = {
@@ -101,6 +169,7 @@ document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined,
       });
       const text = await response.text();
       let parsed = null;
@@ -114,14 +183,7 @@ document.querySelectorAll(".event-rsvp-form").forEach((rsvpForm) => {
         throw new Error("RSVP failed");
       }
 
-      rsvpForm.reset();
-      showRsvpStatus(
-        rsvpForm.querySelector(".form-status"),
-        calendarWindow
-          ? "You’re on the list. Google Calendar is open in a new tab—save the event to keep its reminder."
-          : "You’re on the list. Use the Google Calendar link above to save the event.",
-        "ok"
-      );
+      showRsvpDone(rsvpForm, payload.name);
     } catch (err) {
       if (submitButton) submitButton.disabled = false;
       showRsvpStatus(rsvpForm.querySelector(".form-status"), "We could not record your RSVP. Please try again in a moment.", "error");
