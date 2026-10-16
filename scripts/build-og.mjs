@@ -64,8 +64,8 @@ const marker = `<rect x="${(hx - u * .35).toFixed(1)}" y="${(hy - u * .35).toFix
 const logo = readFileSync(path.join(root, 'assets/brand/logo.svg'), 'utf8').replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
 const font = f => pathToFileURL(path.join(root, 'assets/fonts', f)).href;
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: "Geist"; src: url(${font('geist-latin.woff2')}); font-weight: 100 900; }
-@font-face { font-family: "Geist Mono"; src: url(${font('geist-mono-latin.woff2')}); font-weight: 100 900; }
+@font-face { font-family: "Geist"; src: url(${font('geist-latin.woff2')}); font-weight: 400 700; }
+@font-face { font-family: "Geist Mono"; src: url(${font('geist-mono-latin.woff2')}); font-weight: 400 700; }
 @font-face { font-family: "Source Serif 4"; src: url(${font('source-serif-4-latin.woff2')}); font-weight: 200 900; }
 html, body { margin: 0; background: ${C.paper}; }
 </style>

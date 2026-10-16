@@ -1,8 +1,8 @@
 /* FOBC brand system v4 — Boston College maroon and gold, set like a fund letter.
    Ivory paper and ink for reading; a dark scope (.dark) for the scroll story and the index overlay.
    Tokens mirror marketing-kit/palette.json; see docs/DESIGN.md. */
-@font-face { font-family: Geist; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
+@font-face { font-family: Geist; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/geist-latin.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/geist-mono-latin.woff2") format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2"); }
 /* Metric-matched fallbacks, so swapping in the web fonts doesn't reflow the hero (measured CLS 0.108 on slow 4G). */
 @font-face { font-family: "Source Serif Fallback"; src: local("Georgia"); size-adjust: 91.4%; ascent-override: 104%; descent-override: 34%; line-gap-override: 0%; }

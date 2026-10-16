@@ -93,10 +93,10 @@ function scriptsFor(attrs) {
   const out = [];
   for (const entry of list) {
     const [file, kind] = entry.split(":");
-    if (kind === "module") {
-      out.push(`  <script src="${asset(file)}" type="module"></script>`);
-      if (file === "story.js") out.push(`  <link rel="modulepreload" href="assets/vendor/three-0.169.0/three.module.min.js">`);
-    } else out.push(`  <script src="${asset(file)}" defer></script>`);
+    // No modulepreload for three.js: at high priority its 671 KB competed with the fonts and hero.
+    // story.js requests it as soon as it is parsed, and Home's static intro covers the wait.
+    if (kind === "module") out.push(`  <script src="${asset(file)}" type="module"></script>`);
+    else out.push(`  <script src="${asset(file)}" defer></script>`);
   }
   return out.join("\n");
 }
