@@ -133,7 +133,7 @@ function stamp(file, html) {
   const home = attrs.path === "/";
   const vars = {
     siteName: site.name, short: site.short, tagline: site.tagline, x: site.x, telegram: site.telegram, email: site.email,
-    twitter: site.twitter, themeColor: site.themeColor, ogImage: site.origin + site.ogImage, ogImageAlt: site.ogImageAlt,
+    twitter: site.twitter, themeColor: site.themeColor, ogImage: `${site.origin}/${asset(site.ogImage.slice(1))}`, ogImageAlt: site.ogImageAlt,
     year: String(new Date().getFullYear()), home, meetingLine: site.meetings.line,
     title: home ? attrs.title : `${attrs.title} | ${site.name}`,
     ogTitle: attrs.title,

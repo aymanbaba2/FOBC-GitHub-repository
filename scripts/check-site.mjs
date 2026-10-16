@@ -2,7 +2,7 @@
 //   node scripts/check-site.mjs
 // Fails on: a local link or asset that doesn't resolve, a page without exactly one h1,
 // an <img> without alt, a leftover placeholder ([bracket] or REPLACE_), or a ?v= tag
-// that doesn't match the file it points at.
+// that doesn't match the file it points at, or a page missing its link-preview tags.
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -39,8 +39,13 @@ for (const name of pages) {
     if (v && hashOf(target) !== v[1]) problems.push(`${name}: stale ?v= on ${url} (run node scripts/build-site.mjs)`);
     if (/\.(css|js)(\?|$)/.test(url) && !v && !url.includes("/vendor/")) problems.push(`${name}: ${url} has no content hash`);
   }
+  for (const tag of ["og:title", "og:description", "og:image", "twitter:card", "twitter:image"]) {
+    const m = html.match(new RegExp(`<meta (?:property|name)="${tag}" content="([^"]*)"`));
+    if (!m) problems.push(`${name}: no ${tag} (link previews)`);
+    else if (tag.endsWith("image") && !m[1].startsWith("https://")) problems.push(`${name}: ${tag} must be an absolute https URL`);
+  }
   if (/href="[^"]*\.html(#|")/.test(html) && name !== "404.html") problems.push(`${name}: link to a .html path; use the clean URL`);
 }
 
 if (problems.length) { console.error(problems.join("\n")); console.error(`\n${problems.length} problem(s).`); process.exit(1); }
-console.log(`${pages.length} pages checked: links, assets, h1, alt text, placeholders, cache tags.`);
+console.log(`${pages.length} pages checked: links, assets, h1, alt text, placeholders, cache tags, link previews.`);
