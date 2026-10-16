@@ -1,9 +1,11 @@
 # Deploy FOBC through GitHub and Vercel
 
 The root `vercel.json` serves only `public/`, with no installation or build step.
-It preserves `/home/`, extensionless page links, and existing `.html` links.
-The trailing slash on Home matters because its relative base resolves assets
-and navigation from that directory.
+Home is `/` (the old `/home/` URLs redirect there permanently); `cleanUrls` serves
+`/events` for `events.html` and redirects `.html` links to the clean path. It also sets
+the security headers (CSP, Permissions-Policy) and caches hashed CSS/JS as immutable.
+The stamp script (`node scripts/build-site.mjs`) runs locally before a push; CI
+(`.github/workflows/check.yml`) refuses a pull request whose pages are not stamped.
 
 ## Connect and deploy
 
@@ -14,7 +16,7 @@ and navigation from that directory.
    left unchanged. Configuration supplies output `public` and empty install/build
    commands. Select the branch actually pushed as the production branch.
 3. Verify the generated deployment before changing domain DNS. Check `/`,
-   `/home`, `/home/`, `/events`, `/events.html#materials`, `/join`, assets, and an
+   `/home/` (redirects to `/`), `/events`, `/events.html` (redirects to `/events`), `/join`, assets, and an
    unknown route. Confirm private paths such as `/sheet/Code.gs` return 404.
 4. Add `bcfintech.org` to the Vercel project's Domains settings. Use the exact
    DNS records Vercel shows for this project at the existing DNS provider.
@@ -84,7 +86,7 @@ preview protection and DNS were preserved.
 
 Verified on `https://www.bcfintech.org`:
 
-- `/`, `/home`, and `/home/index.html`: 307 to `/home/`.
+- `/home`, `/home/`, and `/home/index.html`: 308 to `/` (since October 15, 2026; before that `/` redirected to `/home/`).
 - Home, Events (extensionless and `.html`), Portfolio, Team, Join, Chat, and
   Thank-you: HTTP 200; Home displays the new WebGL story and live NAV.
 - `/about` and `/about.html`: 308 to `/join#membership`.

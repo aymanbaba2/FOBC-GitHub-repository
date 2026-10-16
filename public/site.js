@@ -4,25 +4,19 @@
 // Each column fills with maroon from its base on hover, like the bars at the end of Home's story.
 (() => {
   const ARROW = '<svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
-  const INDEX = [
-    { n: "I", title: "Learn", href: "events.html", label: "Workshops & speakers", detail: "Every meeting's slides, recordings, and transcripts",
-      links: [["Upcoming events", "events.html"], ["Meeting materials", "events.html#materials"]] },
-    { n: "II", title: "Invest", href: "portfolio.html", label: "DormDAO portfolio", detail: "Priced live. Voted by members.", live: true,
-      links: [["Portfolio", "portfolio.html"], ["How we vote", "join.html#membership"]] },
-    { n: "III", title: "People", href: "team.html", label: "Executive Board", detail: "Officers from Carroll and Morrissey",
-      links: [["Team", "team.html"], ["Alumni", "team.html#alumni"]] },
-    { n: "IV", title: "Join", href: "join.html", label: "Open to BC undergraduates", detail: "No background required.",
-      links: [["Join the roster", "join.html"], ["Telegram", "chat.html"], ["contact@bcfintech.org", "mailto:contact@bcfintech.org"]] },
-  ];
+  // The columns are stamped into every page from site/site.json (scripts/build-site.mjs),
+  // so the overlay and Home's "Where to next." always agree.
+  let INDEX = [];
+  try { INDEX = JSON.parse(document.getElementById("site-nav")?.textContent || "{}").columns || []; } catch { /* keep the plain header links */ }
   const header = document.querySelector(".site-header");
-  if (!header) return;
+  if (!header || !INDEX.length) return;
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
 
   // Header controls.
   const live = document.createElement("a");
   live.className = "header-live";
-  live.href = "portfolio.html";
+  live.href = "/portfolio";
   const toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "index-toggle";
@@ -32,7 +26,7 @@
   toggle.innerHTML = '<span class="index-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Index</span>';
   const join = document.createElement("a");
   join.className = "header-join";
-  join.href = "join.html";
+  join.href = "/join";
   join.innerHTML = `<span>Join</span>${ARROW}`;
   header.append(live, toggle, join);
 
@@ -43,21 +37,23 @@
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-label", "Site index");
-  const current = location.pathname.replace(/\/$/, "/index.html").split("/").pop();
+  // Clean URLs: /events, /events.html and /events/ all mean the Events page.
+  const current = "/" + location.pathname.replace(/\.html$/, "").replace(/^\/|\/$/g, "").replace(/^index$/, "");
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   overlay.innerHTML = `
     <div class="site-index-head">
-      <a class="brand" href="home/index.html" aria-label="FOBC, Fintech of Boston College, home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
+      <a class="brand" href="/" aria-label="FOBC, Fintech of Boston College, home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
       <button type="button" class="site-index-close"><span>Close</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <ul class="index-grid">${INDEX.map(c => `
       <li class="index-col">
         <span class="index-num">${c.n}.</span>
-        <h2><a href="${c.href}">${c.title}</a></h2>
-        <p class="index-detail"><span>${c.label}</span><strong${c.live ? ' data-index-live' : ""}>${c.detail}</strong></p>
-        <ul class="index-links">${c.links.map(([t, h]) => `<li><a href="${h}"${h.split("#")[0] === current ? ' aria-current="page"' : ""}><span>${t}</span>${ARROW}</a></li>`).join("")}</ul>
+        <h2><a href="${c.href}">${esc(c.title)}</a></h2>
+        <p class="index-detail"><span>${esc(c.label)}</span><strong${c.live ? ' data-index-live' : ""}>${esc(c.detail)}</strong></p>
+        <ul class="index-links">${c.links.map(([t, h]) => `<li><a href="${h}"${h.split("#")[0] === current ? ' aria-current="page"' : ""}><span>${esc(t)}</span>${ARROW}</a></li>`).join("")}</ul>
       </li>`).join("")}
     </ul>
-    <div class="site-index-foot"><a href="home/index.html">Home</a><span>Fintech of Boston College · Chestnut Hill, Massachusetts</span></div>`;
+    <div class="site-index-foot"><a href="/">Home</a><span>Fintech of Boston College · Chestnut Hill, Massachusetts</span></div>`;
   document.body.append(overlay);
   document.documentElement.classList.add("index-ready");
 

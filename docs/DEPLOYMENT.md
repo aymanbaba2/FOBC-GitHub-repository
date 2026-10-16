@@ -6,8 +6,9 @@ step is needed for manual upload.
 
 ## 1. Check the public folder
 
-Open `public/index.html` to preview the site. Edit files directly inside `public/`.
-It contains all website pages, assets, and scripts and redirects `/` to `/home/`.
+Preview with `node scripts/serve.mjs` (clean URLs, like production). Edit files directly
+inside `public/`; Home is `public/index.html`. After editing `site/site.json` or any CSS/JS,
+run `node scripts/build-site.mjs`, then `node scripts/check-site.mjs`.
 
 `sheet/`, `docs/`, and `club-materials/` are outside the website and must stay out
 of the upload. **Do not deploy the repository root.**
@@ -20,7 +21,7 @@ of the upload. **Do not deploy the repository root.**
 2. For a new project, choose **Create application → Pages → Upload assets**.
    For an existing Direct Upload project, open it and create a new deployment.
 3. Select the `public/` folder. Its contents must be at the deployment
-   root: `index.html`, `home/`, `assets/`, and the remaining public files.
+   root: `index.html`, `assets/`, and the remaining public files.
 4. Deploy and test the supplied `pages.dev` URL before attaching your domain.
 
 Direct Upload does not automatically deploy Git changes. A Direct Upload project
@@ -75,7 +76,7 @@ and [static HTML build settings](https://developers.cloudflare.com/pages/framewo
 
 ## 3. Check the deployed site
 
-- `/` redirects to `/home/`; Home navigation works from every page.
+- `/` serves Home; `/home/` redirects to `/`; Home navigation works from every page.
 - `/events` and `/events.html#materials` work, including tab changes and slides.
 - Fonts, FOBC artwork, speaker/team imagery, and alumni marks load.
 - Check Home at desktop and phone widths; test scrolling and reduced motion.
@@ -87,8 +88,8 @@ and [static HTML build settings](https://developers.cloudflare.com/pages/framewo
   live Sheet, then verify the intended destination. Do not blast test submissions.
 - Check production load performance on a throttled mobile connection.
 
-Cloudflare provides extensionless HTML routes. `_redirects` retains the
-root-to-Home redirect; `404.html` prevents a catch-all single-page-app fallback.
+Cloudflare provides extensionless HTML routes. `_redirects` maps the old `/home/` URLs
+to `/`; `404.html` prevents a catch-all single-page-app fallback.
 No Worker, Pages Function, API key, or server is needed for the website.
 
 ## 4. Connect the domain

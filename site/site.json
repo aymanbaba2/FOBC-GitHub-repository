@@ -1,0 +1,65 @@
+{
+  "name": "Fintech of Boston College",
+  "short": "FOBC",
+  "origin": "https://www.bcfintech.org",
+  "description": "Fintech of Boston College: a student organization for digital assets, AI, payments, and capital markets, with a live, member-voted portfolio.",
+  "tagline": "A recognized undergraduate organization at Boston College. Finance, technology, and a place to start.",
+  "twitter": "@Fintech_BC",
+  "x": "https://x.com/Fintech_BC",
+  "telegram": "https://t.me/+3tS8RvDOLqIyODAx",
+  "email": "contact@bcfintech.org",
+  "ogImage": "/assets/brand/og.png",
+  "ogImageAlt": "Fintech of Boston College: a pixel Earth turned toward Boston, with Chestnut Hill marked in gold.",
+  "themeColor": "#f6f2ea",
+
+  "meetings": {
+    "line": "Mondays · 5:30 PM · Devlin 026",
+    "weekday": "MO",
+    "start": "17:30",
+    "end": "18:30",
+    "room": "Devlin 026",
+    "building": "Devlin Hall",
+    "timezone": "America/New_York"
+  },
+
+  "next": {
+    "title": "Your Chance to Invest $100K+: Pitch Teams",
+    "date": "2026-10-19",
+    "start": "17:30",
+    "end": "18:30",
+    "room": "Devlin 026",
+    "href": "/events#pitch-teams-rsvp",
+    "cta": "RSVP for Monday"
+  },
+
+  "index": [
+    {
+      "n": "I", "title": "Learn", "href": "/events",
+      "label": "Workshops & speakers",
+      "detail": "Every meeting's slides, recordings, and transcripts",
+      "next": true,
+      "links": [["Upcoming events", "/events"], ["Meeting materials", "/events#materials"]]
+    },
+    {
+      "n": "II", "title": "Invest", "href": "/portfolio",
+      "label": "DormDAO portfolio",
+      "detail": "Priced live. Voted by members.",
+      "live": true,
+      "links": [["Portfolio", "/portfolio"], ["How we vote", "/join#membership"]]
+    },
+    {
+      "n": "III", "title": "People", "href": "/team",
+      "label": "Executive Board",
+      "detail": "Officers from Carroll and Morrissey",
+      "links": [["Team", "/team"], ["Alumni", "/team#alumni"]]
+    },
+    {
+      "n": "IV", "title": "Join", "href": "/join",
+      "label": "Open to BC undergraduates",
+      "detail": "No background required.",
+      "links": [["Join the roster", "/join"], ["Telegram", "/chat"], ["contact@bcfintech.org", "mailto:contact@bcfintech.org"]]
+    }
+  ],
+
+  "nav": [["Home", "/"], ["Events", "/events"], ["Portfolio", "/portfolio"], ["Team", "/team"], ["Chat", "/chat"], ["Join", "/join"]]
+}

@@ -1,7 +1,9 @@
 # Publishing an FOBC event
 
-Use this guide when adding, changing, or finishing an event. This site is static:
-edit the HTML, preview it, and publish the folder. No generator or build is required.
+Use this guide when adding, changing, or finishing an event. The site is static HTML in
+`public/`. The shared parts of every page (head, header, footer, the Index columns, and
+Home's next-event line) are stamped from `site/site.json` by `node scripts/build-site.mjs`;
+run it after editing `site.json` or any CSS/JS, then preview with `node scripts/serve.mjs`.
 
 The only website directory is `public/`. Website filenames and asset paths in
 this guide are relative to that folder; for example, `events.html` means
@@ -23,17 +25,17 @@ external sites; never paste a Unicode arrow or emoji.
 **Events is the complete upcoming list. Home highlights only the earliest
 confirmed upcoming event. Materials contains resources from completed meetings.**
 
-### Current publishing state (October 13, 2026)
+### Current publishing state (October 15, 2026)
 
-- **Thursday, October 15, 5:30–6:30 PM ET: "AI and Blockchain: Markets, Overlap, and
-  Careers"** (FOBC general meeting) is the one upcoming event, on Events
-  (`#event-ai-blockchain-2026-10-15`, form `#ai-blockchain-rsvp`) and in Home's Learn column.
-  **The room is pending:** when it is booked, replace "Room pending" in `events.html`, the
-  calendar `location` in both Google Calendar URLs.
-- Its form sends `data-source` = the Vishal Karir route (so the current deployment files it in
-  the **Vishal Karir RSVP** tab; tell meetings apart by timestamp) **and** `data-event`.
-  Once the updated `sheet/Code.gs` is deployed, every form with `data-event` files into its own
-  tab named after the event, with no further code changes.
+- **Monday, October 19, 5:30–6:30 PM ET, Devlin 026: "Your Chance to Invest $100K+: Pitch
+  Teams"** (FOBC general meeting; moved from October 15 when OSI released the room) is the one
+  upcoming event, on Events (`#event-pitch-teams-2026-10-19`, form `#pitch-teams-rsvp`) and in
+  `site/site.json` → `next`, which stamps Home's Learn column and the Index overlay.
+- Its form sends `data-source` = the Vishal Karir route (so the current Apps Script deployment
+  files it in the **Vishal Karir RSVP** tab; tell meetings apart by timestamp) **and**
+  `data-event`. Once the updated `sheet/Code.gs` is deployed, every form with `data-event`
+  files into its own tab named after the event, with no further code changes.
+- Meetings are a standing slot: Mondays, 5:30 PM, Devlin 026 (`site.json` → `meetings`).
 - October 5's **LLMs on Your Mac** slides remain the newest Materials entry.
 
 ## 1. Collect the information
@@ -244,47 +246,30 @@ write separators as `&amp;`. Check the opened Calendar page displays the intende
 date, time, and location. A changed room or rescheduled event requires updating
 the visible copy, calendar URL, and registration service together.
 
-## 4. Update the Home feature
+## 4. Update Home and the Index
 
-If this is the earliest confirmed upcoming event, replace the entire
-`#next-up` section in `home/index.html` using this structure. Keep this section directly
-(Home no longer hosts a Next up card; see “Keep Home current” below.)
-Keep `.next-event-inner` (with its `data-reveal` attribute) around all event
-content, including its heading; it is the card surface. Edit the copy and links,
-not its padding or styling.
+Home's Learn column and the Index overlay show the earliest confirmed upcoming event.
+Both come from one place: `site/site.json` → `next`.
 
-```html
-<section class="next-event" id="next-up" aria-labelledby="next-event-heading" tabindex="-1">
-  <div class="next-event-inner">
-  <h2 id="next-event-heading">Next up</h2>
-  <div class="next-event-layout">
-    <h3 class="next-event-title">REPLACE_EVENT_TITLE</h3>
-    <div class="next-event-details">
-      <p class="next-event-date"><time datetime="REPLACE_YYYY-MM-DD">REPLACE_WEEKDAY_MONTH_DAY</time></p>
-      <p class="next-event-time">REPLACE_START–REPLACE_END PM ET</p>
-      <p class="next-event-place">REPLACE_BUILDING · REPLACE_ROOM</p>
-    </div>
-    <div class="next-event-summary">
-      <p>REPLACE_ONE_SENTENCE_DESCRIPTION</p>
-      <p class="next-event-host">REPLACE_APPROVED_HOST_ATTRIBUTION</p>
-    </div>
-    <div class="next-event-actions">
-      <a class="btn btn-light" href="REPLACE_RSVP_DESTINATION"><span class="link-label">REPLACE_RSVP_LABEL</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-      <a class="text-link" href="events.html"><span class="link-label">Events &amp; materials</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    </div>
-  </div>
-  </div>
-</section>
+```json
+"next": {
+  "title": "REPLACE_EVENT_TITLE",
+  "date": "YYYY-MM-DD",
+  "start": "17:30",
+  "end": "18:30",
+  "room": "Devlin 026",
+  "href": "/events#REPLACE_FORM_ID",
+  "cta": "RSVP for Monday"
+}
 ```
 
-For external registration, add `target="_blank" rel="noopener noreferrer"`
-to the RSVP link and use the external icon path `M6 18 18 6M6 6h12v12`.
-Use the same title, date, timezone, time, location,
-attribution, and RSVP owner on both pages. The Home description may be shorter,
-but must not omit an important qualifier or promise something different.
+Then run `node scripts/build-site.mjs`. It writes `Next · Mon, Oct 19 · 5:30 PM · Devlin 026`
+and the title into Home and into every page's Index data, with the RSVP link first.
+Use the same title, date, time, and room as the Events entry. For external registration,
+point `href` at the organizer's page.
 
-Home has one featured event. Other confirmed events remain in Events.
-There is no automatic date-based rollover: the publisher changes Home manually.
+Home has one featured event. Other confirmed events remain in Events. There is no
+automatic date-based rollover: the publisher changes `next` and re-stamps.
 
 ## 5. Finish a meeting and publish its materials
 
@@ -351,23 +336,15 @@ The folder link is the fallback for extra resources and preview failures.
 
 ### Keep Home current
 
-Home and Events have one shared version of each event's markup across screen
-sizes. Update the Home feature as above; do not create a separate mobile event.
-The mobile date stamp is derived from `.next-event-date time[datetime]`; use a
-complete `YYYY-MM-DD` date, and keep its visible date text synchronized.
-The hero canvas and scroll reveals never depend on event content.
-
-After adding meeting materials, update Home's **Learn** column by hand: in
-`home/index.html`, the first `li.index-col` has a `p.index-detail` whose `<span>`
-reads `Latest · Mon D, YYYY` and whose `<strong>` holds the meeting title. When an
-event is confirmed, use `Next · Mon D` and the event title instead. Nothing else on
+Home's Learn column is stamped from `site.json` → `next` (section 4). Nothing else on
 Home lists events; Events is the full program.
 
 When a meeting's materials are published, also add it to the semester calendar at the
 top of the Materials tab on Events: one `<li><time datetime="YYYY-MM-DD">Mon D</time> Title</li>` in
 `ol.semester-log`. Set `data-from`/`data-to` on `figure.semester` each semester.
 
-Navigation is the Index in `site.js`; there is no phone bottom bar to maintain.
+Navigation is the Index in `site.js`, fed by the columns in `site.json`; there is no
+phone bottom bar to maintain.
 
 Portfolio updates itself: `book.js` reads the composition from the DormDAO sheet
 and prices from CoinGecko on every visit (see DESIGN.md, "Book data rules").
@@ -377,23 +354,9 @@ no-JS and offline fallback stays close to reality.
 
 ### No upcoming event
 
-Keep the Home `#next-up` card, but use:
-
-```html
-<section class="next-event" id="next-up" aria-labelledby="next-event-heading" tabindex="-1">
-  <div class="next-event-inner">
-  <h2 id="next-event-heading">More dates soon.</h2>
-  <p>Explore meeting materials and join the chat for the next announcement.</p>
-  <div class="next-event-actions">
-    <a class="btn btn-light" href="events.html#materials"><span class="link-label">Events &amp; materials</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-    <a class="text-link" href="chat.html"><span class="link-label">Join the Telegram chat</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-  </div>
-  </div>
-</section>
-```
-
-Remove RSVP, date/location, and calendar controls. Leave Events’ existing
-“More dates soon” state and Materials tab available.
+Set `site.json` → `next` to `null` and re-stamp. The Learn column falls back to
+"Workshops & speakers" with the Upcoming events and Meeting materials links. Leave
+Events' "More dates soon" state and the Materials tab available.
 
 ## 6. Preview and publish
 
@@ -415,5 +378,5 @@ materials, or local drafts. No packaging or build command is required.
 ### Topics on Home
 
 The seven topics shown as tags on the campus in Home's scroll story come from the
-hidden `ul.topic-source` list in chapter IV of `home/index.html`. Edit that list to
+hidden `ul.topic-source` list in chapter IV of `index.html`. Edit that list to
 change them; keep it to seven short labels.

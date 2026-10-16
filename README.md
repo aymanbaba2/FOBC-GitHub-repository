@@ -3,18 +3,39 @@
 ## The website is `public/`
 
 **Edit and upload this same folder.** It contains the complete, final website:
-pages, fonts, images, styles, scripts, and redirects. No build, install, or copy
-step is required. Open [public/index.html](public/index.html) to preview it.
+pages, fonts, images, styles, scripts, and redirects. Nothing is installed; the one
+script you run (`node scripts/build-site.mjs`) stamps the shared header, footer, and
+Index into the pages and is committed with them.
 
 ```text
 bcfintech.org/
-├── public/          ← The only website. Upload this folder.
+├── public/          ← The only website. Upload this folder. Home is index.html.
+├── site/            ← One source for the shared shell: site.json + shell/{head,header,footer}.html
+├── scripts/         ← build-site.mjs (stamp), check-site.mjs (checks), serve.mjs (preview),
+│                       build-og.mjs (link preview), build_planet_data.py (story map data)
 ├── docs/            ← Deployment, event publishing, and maintenance guides.
 ├── sheet/           ← Google Apps Script backend; not part of the website upload.
 ├── club-materials/  ← Private archive (ignored by Git): decks by event, templates, memos.
-├── scripts/         ← build_planet_data.py (story map data), build-og.mjs (link preview).
 └── README.md
 ```
+
+## Preview, stamp, check
+
+```bash
+node scripts/serve.mjs
+```
+
+serves `public/` at http://localhost:4173 with production's clean URLs (`/events`).
+After editing `site/site.json`, a shell partial, or any CSS/JS:
+
+```bash
+node scripts/build-site.mjs && node scripts/check-site.mjs
+```
+
+The stamp rewrites the blocks between `<!-- @shell:… -->` markers in every page and
+gives each CSS/JS reference a content hash. The check fails on a broken local link,
+a missing `alt`, a page without one h1, a leftover placeholder, or a stale hash. CI runs
+both on every pull request.
 
 ## Deploy to Vercel with GitHub
 
@@ -39,10 +60,13 @@ The folder is ready to upload, but nothing is automatically published.
 
 ## Make changes
 
-Pages: Home (`home/index.html`), Events, Portfolio, Team, Join, Chat, plus Thank-you
-and 404 (all in `public/`). `/about` permanently redirects to `/join#membership`.
+Pages: Home (`index.html`), Events, Portfolio, Team, Join, Chat, plus Thank-you
+and 404 (all in `public/`). Links between pages use clean root URLs (`/events`).
+`/about` permanently redirects to `/join#membership`; so do the old `/home/` URLs, to `/`.
 
-- Home: `public/home/index.html` (scroll story + the four-column Index).
+- Shared shell and the Index columns: `site/site.json` and `site/shell/`. The next
+  event (Home's Learn column and the Index overlay) is `site.json` → `next`.
+- Home: `public/index.html` (scroll story + the four-column Index).
 - Events and materials: `public/events.html` and `public/events.js`. Follow the
   [event publishing guide](docs/EVENT_GUIDE.md) to keep Home's Learn column,
   the Events list, and the semester calendar aligned.
@@ -55,8 +79,8 @@ and 404 (all in `public/`). `/about` permanently redirects to `/join#membership`
   and [validation notes](docs/VALIDATION.md).
 - Link previews: every page carries canonical, Open Graph, and Twitter tags pointing at
   `public/assets/brand/og.png`. Regenerate it after changing the hero headline or brand:
-  `npm i --no-save playwright-core && node scripts/build-og.mjs`. `public/robots.txt` and
-  `public/sitemap.xml` list the six public pages; bump `lastmod` when they change.
+  `npm i --no-save playwright-core && node scripts/build-og.mjs`. `public/sitemap.xml` is
+  written by the stamp from each page's `@page` comment.
 - Brand guides, slide and social templates, and caption starters live in the separate
   **fobc-brand-kit** repository. Keep its `brand/palette.json` in step with `styles.css`.
 
