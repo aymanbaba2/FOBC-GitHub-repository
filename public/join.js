@@ -71,7 +71,7 @@ if (form) {
       }
 
       form.reset();
-      window.location.assign("thank-you.html");
+      window.location.assign("/thank-you");
     } catch (err) {
       if (submitBtn) { submitBtn.disabled = false; submitBtn.querySelector(".link-label").textContent = "Submit interest"; }
       form.removeAttribute("aria-busy");

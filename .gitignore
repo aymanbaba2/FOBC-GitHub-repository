@@ -14,3 +14,6 @@ club-materials/
 **/.build/
 **/.codex-finalizer/
 *.textClipping
+
+# Editor and preview config
+.claude/

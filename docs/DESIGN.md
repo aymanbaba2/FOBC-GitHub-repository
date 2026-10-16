@@ -76,8 +76,9 @@ The header carries the brand, a live NAV readout (on Home and Portfolio), an
 Index opens a full-screen dialog (focus moves in, Tab is trapped, Escape closes) with
 four columns: **I. Learn**, **II. Invest**, **III. People**, **IV. Join**. Each has one
 detail line and its links. Each column is a bar: hover or keyboard focus fills it with
-maroon from the base, like a bar filling. Columns live in
-`site.js` (`INDEX`).
+maroon from the base, like a bar filling. Columns live in `site/site.json` (`index`); the
+stamp script writes them into Home and into each page's `#site-nav` JSON, which `site.js`
+reads for the overlay. The Learn column carries the next event (`site.json` → `next`).
 
 Home is the story followed by the same four columns ("Where to next."), then the
 footer. Book details live on `portfolio.html`, alumni on `team.html#alumni`, materials on Events.
@@ -98,7 +99,8 @@ It has no navigation columns, since the Index overlay and Home's "Where to next.
 
 Without `site.js` the header shows its plain link list: on one row on desktop; on phones it wraps
 and scrolls away (not sticky), and the story stage pins to the top instead of under it.
-Local CSS/JS references carry a `?v=` date; bump it on every page when those files change.
+Local CSS/JS references carry a `?v=` content hash written by `scripts/build-site.mjs`; run it after
+changing any CSS or JS (Vercel then caches those files as immutable). Home is served at `/`.
 
 Home (v3, "Pixel Planet"), in order:
 1. **Scroll story** (`section.story`, `story.js`, three.js 0.169 vendored). 360vh tall
@@ -118,8 +120,8 @@ Home (v3, "Pixel Planet"), in order:
    phones) and a chapter rail. Reduced motion: no scrubbing; four stills are rendered
    once and stacked with their captions. No WebGL or JS: stacked captions plus the
    static SVG cluster.
-2. **The index** (`section.home-index`): four columns, as described above.
-   The Learn column's "Latest" line is edited by hand (see EVENT_GUIDE).
+2. **The index** (`section.home-index`): four columns, as described above, stamped from
+   `site.json` (see EVENT_GUIDE).
 
 Portfolio page (`portfolio.html`, `book.js`): NAV, return since inception, and two
 conditional figures, the price tape, and a table with units, price and 24h change,

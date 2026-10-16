@@ -4,94 +4,36 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "public",
+  "cleanUrls": true,
   "redirects": [
-    {
-      "source": "/",
-      "destination": "/home/",
-      "permanent": false
-    },
-    {
-      "source": "/home",
-      "destination": "/home/",
-      "permanent": false
-    },
-    {
-      "source": "/home/index.html",
-      "destination": "/home/",
-      "permanent": false
-    },
-    {
-      "source": "/about",
-      "destination": "/join#membership",
-      "permanent": true
-    },
-    {
-      "source": "/about.html",
-      "destination": "/join#membership",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/home/",
-      "destination": "/home/index.html"
-    },
-    {
-      "source": "/team",
-      "destination": "/team.html"
-    },
-    {
-      "source": "/events",
-      "destination": "/events.html"
-    },
-    {
-      "source": "/chat",
-      "destination": "/chat.html"
-    },
-    {
-      "source": "/join",
-      "destination": "/join.html"
-    },
-    {
-      "source": "/portfolio",
-      "destination": "/portfolio.html"
-    }
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/home/index.html", "destination": "/", "permanent": true },
+    { "source": "/about", "destination": "/join#membership", "permanent": true },
+    { "source": "/about.html", "destination": "/join#membership", "permanent": true }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://docs.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.coingecko.com; frame-src https://docs.google.com; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'" }
       ]
+    },
+    {
+      "source": "/(.*)\\.(css|js)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/assets/(fonts|vendor)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/assets/(data|brand|logos|team)/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
     }
   ]
 }
