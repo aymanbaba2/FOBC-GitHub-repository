@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const pub = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
 const port = Number(process.argv[2] || process.env.PORT) || 4173;
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".ics": "text/calendar" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".ics": "text/calendar", ".pdf": "application/pdf" };
 
 // api/*.js run here too, so local previews get live portfolio data like production.
 const require = createRequire(import.meta.url);
