@@ -58,6 +58,19 @@ if (tabList && eventTabs.length) {
   window.addEventListener("popstate", viewFromHash);
   viewFromHash();
 }
+// RSVP links (e.g. /events#privacy-session-rsvp) target the form, which sits at the bottom of
+// its event card, so the browser would land past the title and details. Show the whole card
+// from the top instead; the form is just below the details.
+function showEventFromHash() {
+  let target = null;
+  try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+  const entry = target?.closest?.(".program-entry");
+  if (!entry || entry === target) return;
+  entry.scrollIntoView({ block: "start", behavior: "auto" });
+}
+showEventFromHash();
+if (document.readyState !== "complete") window.addEventListener("load", showEventFromHash, { once: true });
+window.addEventListener("hashchange", showEventFromHash);
 // Recent: the last three meetings with materials, under Upcoming, so the page is never just one card.
 // Built from the Materials list, so there is nothing extra to keep in step. Without JS, the line
 // pointing to Materials stays as it is.
