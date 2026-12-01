@@ -82,7 +82,7 @@ const organization = {
   "@type": "Organization", "@id": `${site.origin}/#org`, name: site.name, alternateName: site.short, url: site.origin + "/",
   logo: `${site.origin}/assets/brand/logo.svg`, email: site.email, sameAs: [site.x, site.telegram],
 };
-const place = { "@type": "Place", name: `${site.next?.room || site.meetings.room}, Boston College`, address: { "@type": "PostalAddress", streetAddress: "140 Commonwealth Avenue", addressLocality: "Chestnut Hill", addressRegion: "MA", postalCode: "02467", addressCountry: "US" } };
+const place = { "@type": "Place", name: /TBA/i.test(site.next?.room || "") ? "Boston College" : `${site.next?.room || site.meetings.room}, Boston College`, address: { "@type": "PostalAddress", streetAddress: "140 Commonwealth Avenue", addressLocality: "Chestnut Hill", addressRegion: "MA", postalCode: "02467", addressCountry: "US" } };
 const eventLd = site.next && {
   "@type": "Event", name: site.next.title, url: site.origin + site.next.href.replace(/#.*/, ""),
   startDate: `${site.next.date}T${site.next.start}:00${offsetIn(site.meetings.timezone, site.next.date, site.next.start)}`,

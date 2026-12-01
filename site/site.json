@@ -23,13 +23,13 @@
   },
 
   "next": {
-    "title": "Last Meeting Before the University Blockchain Conference",
-    "date": "2026-11-16",
+    "title": "Can AI Break Cryptography?",
+    "date": "2026-12-03",
     "start": "17:30",
     "end": "18:30",
-    "room": "Devlin 026",
-    "href": "/events#pre-ubc-meeting-rsvp",
-    "cta": "RSVP for tonight"
+    "room": "Fulton 115",
+    "href": "/events#ai-cryptography-rsvp",
+    "cta": "RSVP for Thursday"
   },
 
   "index": [
