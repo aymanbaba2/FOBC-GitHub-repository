@@ -252,6 +252,7 @@ html:not(.index-ready) .header-nav a { display: inline-flex; align-items: center
 .book-figures dt { font-size: 13.5px; color: var(--fg-muted); margin-bottom: 10px; }
 .book-figures dd { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 400; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
 .book-figures dd strong { font-weight: 400; color: var(--maroon); }
+.book-figures dd small { display: block; margin-top: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
 .tape { position: relative; overflow: hidden; margin-bottom: 8px; border-block: 1px solid var(--line); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .tape-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; }
 .tape-moving .tape-track { animation: tape 52s linear infinite; }
