@@ -42,6 +42,7 @@
   // ---------- Rendering ----------
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  const usdSigned = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, signDisplay: "always" });
   const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
   const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
   const price = p => p < 1 ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(p) : usd2.format(p);
@@ -54,7 +55,13 @@
     set("[data-book=return]", pct.format(book.ret));
     set("[data-book=since]", month(book.opened));
     set("[data-book=count]", String(book.positions.length));
-    document.querySelectorAll("[data-book=return]").forEach(el => { el.classList.remove("is-up", "is-down"); el.classList.add(sign(book.ret)); });
+    set("[data-book=pnl]", usdSigned.format(book.nav - book.invested));
+    // Return measured in ETH: how the book did against simply holding ETH. The mandate is to beat it.
+    set("[data-book=eth-return]", book.outperformance == null ? "—" : pct.format(book.outperformance));
+    const tint = (sel, n) => document.querySelectorAll(sel).forEach(el => { el.classList.remove("is-up", "is-down"); if (n != null) el.classList.add(sign(n)); });
+    tint("[data-book=return]", book.ret);
+    tint("[data-book=pnl]", book.nav - book.invested);
+    tint("[data-book=eth-return]", book.outperformance);
     document.querySelectorAll("[data-book-badge=rank]").forEach(el => {
       el.hidden = !book.showRank;
       if (book.showRank) el.querySelector("strong").textContent = `#${book.rank} of ${book.schools}`;

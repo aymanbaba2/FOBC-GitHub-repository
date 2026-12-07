@@ -170,6 +170,7 @@ async function snapshotHtml() {
   const book = compute(snap);
   const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+  const usdSigned = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, signDisplay: "always" });
   const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
   const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
   const price = p => p < 1 ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(p) : usd2.format(p);
@@ -188,6 +189,8 @@ async function snapshotHtml() {
     html = html.replace(/(<ul class="tape-track" id="tape-track">)[\s\S]*?(<\/ul>)/, () => `<ul class="tape-track" id="tape-track">${tape}</ul>`);
     html = text(html, 'data-book="nav"', usd.format(book.nav));
     html = text(html, 'data-book="return"', pct.format(book.ret));
+    html = text(html, 'data-book="pnl"', usdSigned.format(book.nav - snap.invested));
+    html = text(html, 'data-book="eth-return"', book.outperformance == null ? "—" : pct.format(book.outperformance));
     html = text(html, 'data-book="count"', String(book.positions.length));
     html = text(html, 'data-book="since"', new Date(snap.opened + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }));
     html = text(html, 'data-book="asof"', `Prices as of ${asOf}`);
