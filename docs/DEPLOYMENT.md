@@ -1,8 +1,12 @@
 # Deployment
 
-The site runs on Vercel, from the private GitHub repository `aymanbaba2/FOBC-GitHub-repository`.
+The site runs on Vercel, from the GitHub repository `aymanbaba2/FOBC-GitHub-repository`.
 Vercel publishes `main` to [www.bcfintech.org](https://www.bcfintech.org) and builds a preview for every
 other branch.
+
+**The repository is public** (since December 23, 2026). On its free plan, Vercel builds a private
+repository only for the owner of the Vercel team, and it refused both of ours. So never commit anything
+the club wouldn't publish: member lists, investment memos, contact details, passwords, or keys.
 
 ## Publish a change
 
