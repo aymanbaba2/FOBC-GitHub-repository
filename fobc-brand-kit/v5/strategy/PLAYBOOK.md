@@ -127,11 +127,13 @@ So these posts all open the same way: "[Name] ([TICKER]): [return] in ETH since 
 
 ## 6. The next weeks
 
+**December 23.** Instagram's five highlights are filled: 26 stories, in [`posts/`](../posts/2026-12-23-highlights/README.md).
+
 **December 24 to January 6.** Nothing is scheduled, so say little: four posts, and nothing on any other day. The first two are made by hand and have their own captions.
 
 | Date | Post | Only if |
 | --- | --- | --- |
-| Thu Dec 24 | This fall’s speakers (feed, LinkedIn, X), in [`posts/`](../posts/2026-12-24-guest-speakers/captions.md) | |
+| Thu Dec 24 | This fall’s speakers (feed, Story, LinkedIn, X), in [`posts/`](../posts/2026-12-24-guest-speakers/captions.md) | |
 | Mon Dec 28 | Winter break, and next semester (feed, Story, LinkedIn, X), in [`posts/`](../posts/2026-12-28-winter-break/captions.md) | |
 | Thu Dec 31 | The book, at year-end (feed, X) | The live Portfolio page is up to date (section 5) |
 | Wed Jan 6 | How it works, "How a pitch becomes a position" (feed, X) | The Portfolio page is up to date, because the post links to it |

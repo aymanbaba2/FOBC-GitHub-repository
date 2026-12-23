@@ -16,7 +16,8 @@
 **The morning program makes the posts.** It draws them in the club's look, writes the captions, and
 checks both: see [`cmo/README.md`](../cmo/README.md). For something that isn't in the plan, use
 **Make one now** on its page. Posts made by hand for one occasion are in [`v5/posts/`](../v5/posts/).
-Headers, highlight covers, and profile pictures are in [`v5/design/`](../v5/design/README.md).
+Headers, highlight covers, and profile pictures are in [`v5/design/`](../v5/design/README.md). The stories
+inside Instagram's highlights are in [`v5/posts/2026-12-23-highlights/`](../v5/posts/2026-12-23-highlights/README.md).
 
 **If you can't run the program,** edit one of these six templates in Figma, Canva, or Illustrator. They
 carry the club's logo and colors in a plainer layout.
