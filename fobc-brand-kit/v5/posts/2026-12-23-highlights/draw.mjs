@@ -22,7 +22,7 @@ const story = data => render(data, { format: 'story', base: BASE }), sheet = (ti
 
 // ---- What the stories say ------------------------------------------------------------------
 const KINDS = [['SPEAKERS', 'People who work in finance and technology.'], ['WORKSHOPS', 'Hands-on, like running an AI model on a Mac.'], ['PITCHES', 'Teams bring an idea to the Executive Board.']];
-// Newest first. The names are the ones on the Events page.
+// Newest first. The names are from the Events page, with the two pitch nights cut short.
 const PAST = [['OCT 26', 'Pitch Review'], ['OCT 19', 'Pitch Teams'], ['OCT 5', 'LLMs on Your Mac'], ['SEP 17', 'Blockchain as Financial Infrastructure'], ['SEP 14', 'Opening the semester with Coinbase']];
 const TOPICS = [[1, 'DIGITAL ASSETS'], [1.35, 'AI', 'PAYMENTS'], [1, 'CAPITAL MARKETS']];
 // From the Team page. Ask an officer before posting their portrait.

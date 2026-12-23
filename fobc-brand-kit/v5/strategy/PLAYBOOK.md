@@ -127,7 +127,7 @@ So these posts all open the same way: "[Name] ([TICKER]): [return] in ETH since 
 
 ## 6. The next weeks
 
-**December 23.** Instagram's five highlights are filled: 26 stories, in [`posts/`](../posts/2026-12-23-highlights/README.md).
+**December 23.** The stories for Instagram’s five highlights are ready to post: 26 of them, in [`posts/`](../posts/2026-12-23-highlights/README.md).
 
 **December 24 to January 6.** Nothing is scheduled, so say little: four posts, and nothing on any other day. The first two are made by hand and have their own captions.
 

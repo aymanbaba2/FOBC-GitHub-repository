@@ -37,3 +37,5 @@ question. `draw.mjs` draws them, and `book.json` holds the portfolio figures the
   `node v5/posts/2026-12-23-highlights/draw.mjs --live --only book`
 - **Who:** add the guest speakers' story from [`../2026-12-24-guest-speakers/`](../2026-12-24-guest-speakers/).
   When a seat is filled, edit the lists at the top of `draw.mjs`.
+- **Order:** Instagram puts the highlight you changed last on the left. So the speakers' story moves Who to the
+  front on December 24. On December 28, add the winter-break story to Next, and Next is first again.
