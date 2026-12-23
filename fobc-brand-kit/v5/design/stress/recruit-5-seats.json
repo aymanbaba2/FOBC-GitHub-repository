@@ -1,0 +1,22 @@
+{
+ "type": "recruit",
+ "series": "Join",
+ "title": "What the Next Decade of Payments Means for Every Bank, Startup, and Student",
+ "line": "Workshops, speakers, research, and a member-voted educational portfolio.",
+ "points": [
+  "Open to full-time BC undergraduates",
+  "No background required",
+  "Every event is open"
+ ],
+ "seats": [
+  "Head of Education",
+  "Head of Marketing & Community",
+  "Director of Research",
+  "Treasurer",
+  "Investment Committee analyst"
+ ],
+ "cta": {
+  "text": "Join the roster",
+  "url": "bcfintech.org/join"
+ }
+}

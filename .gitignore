@@ -10,9 +10,6 @@ outputs/
 # Private working archive: finished decks, deck sources, investment memos, member data.
 club-materials/
 
-# The brand kit is its own repository, kept in this folder for convenience.
-fobc-brand-kit/
-
 # Build caches and scratch output from deck/document builders
 **/.build/
 **/.codex-finalizer/

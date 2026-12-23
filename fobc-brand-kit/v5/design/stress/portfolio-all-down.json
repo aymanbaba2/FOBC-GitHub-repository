@@ -1,0 +1,279 @@
+{
+  "type": "portfolio",
+  "series": "The book",
+  "asOf": {
+    "iso": "2026-12-23T12:55:00-05:00",
+    "text": "December 23, 2026",
+    "short": "Dec 23, 2026",
+    "time": "12:55 PM ET"
+  },
+  "nav": {
+    "value": 30,
+    "text": "30.00 ETH",
+    "usd": {
+      "value": 45369.6,
+      "text": "$45,370"
+    }
+  },
+  "start": {
+    "value": 40,
+    "text": "40 ETH",
+    "usd": {
+      "value": 103893.65,
+      "text": "$103,894"
+    },
+    "label": "October 2024"
+  },
+  "since": {
+    "value": -0.25,
+    "text": "−25.0%",
+    "label": "since October 2024"
+  },
+  "week": {
+    "value": -0.104,
+    "text": "−10.4%",
+    "label": "past 7 days"
+  },
+  "month": {
+    "value": -0.1711,
+    "text": "−17.1%",
+    "label": "past 30 days"
+  },
+  "rank": null,
+  "count": 7,
+  "positions": [
+    {
+      "ticker": "HYPE",
+      "name": "Hyperliquid",
+      "weight": {
+        "value": 0.306667,
+        "text": "30.7%"
+      },
+      "price": {
+        "value": 67.8,
+        "text": "$67.80"
+      },
+      "cost": {
+        "value": 14,
+        "text": "14.00 ETH"
+      },
+      "worth": {
+        "value": 9.2,
+        "text": "9.20 ETH"
+      },
+      "week": {
+        "value": -0.09,
+        "text": "−9.0%"
+      },
+      "month": {
+        "value": -0.2,
+        "text": "−20.0%"
+      },
+      "sinceEntry": {
+        "value": -0.342857,
+        "text": "−34.3%"
+      },
+      "opened": "March 2025"
+    },
+    {
+      "ticker": "DRV",
+      "name": "Derive",
+      "weight": {
+        "value": 0.176667,
+        "text": "17.7%"
+      },
+      "price": {
+        "value": 0.338045,
+        "text": "$0.3380"
+      },
+      "cost": {
+        "value": 7,
+        "text": "7.00 ETH"
+      },
+      "worth": {
+        "value": 5.3,
+        "text": "5.30 ETH"
+      },
+      "week": {
+        "value": -0.12,
+        "text": "−12.0%"
+      },
+      "month": {
+        "value": -0.06,
+        "text": "−6.0%"
+      },
+      "sinceEntry": {
+        "value": -0.242857,
+        "text": "−24.3%"
+      },
+      "opened": "October 2026"
+    },
+    {
+      "ticker": "ENA",
+      "name": "Ethena",
+      "weight": {
+        "value": 0.16,
+        "text": "16.0%"
+      },
+      "price": {
+        "value": 0.126605,
+        "text": "$0.1266"
+      },
+      "cost": {
+        "value": 8,
+        "text": "8.00 ETH"
+      },
+      "worth": {
+        "value": 4.8,
+        "text": "4.80 ETH"
+      },
+      "week": {
+        "value": -0.3,
+        "text": "−30.0%"
+      },
+      "month": {
+        "value": -0.41,
+        "text": "−41.0%"
+      },
+      "sinceEntry": {
+        "value": -0.4,
+        "text": "−40.0%"
+      },
+      "opened": "February 2025"
+    },
+    {
+      "ticker": "TAO",
+      "name": "Bittensor",
+      "weight": {
+        "value": 0.13,
+        "text": "13.0%"
+      },
+      "price": {
+        "value": 165.89,
+        "text": "$165.89"
+      },
+      "cost": {
+        "value": 4.75,
+        "text": "4.75 ETH"
+      },
+      "worth": {
+        "value": 3.9,
+        "text": "3.90 ETH"
+      },
+      "week": {
+        "value": -0.03,
+        "text": "−3.0%"
+      },
+      "month": {
+        "value": -0.16,
+        "text": "−16.0%"
+      },
+      "sinceEntry": {
+        "value": -0.178947,
+        "text": "−17.9%"
+      },
+      "opened": "February 2025"
+    },
+    {
+      "ticker": "SOLO",
+      "name": "Solomon",
+      "weight": {
+        "value": 0.096667,
+        "text": "9.7%"
+      },
+      "price": {
+        "value": 0.426406,
+        "text": "$0.4264"
+      },
+      "cost": {
+        "value": 3,
+        "text": "3.00 ETH"
+      },
+      "worth": {
+        "value": 2.9,
+        "text": "2.90 ETH"
+      },
+      "week": {
+        "value": -0.13,
+        "text": "−13.0%"
+      },
+      "month": {
+        "value": -0.02,
+        "text": "−2.0%"
+      },
+      "sinceEntry": {
+        "value": -0.033333,
+        "text": "−3.3%"
+      },
+      "opened": "October 2026"
+    },
+    {
+      "ticker": "SOL",
+      "name": "Solana",
+      "weight": {
+        "value": 0.093333,
+        "text": "9.3%"
+      },
+      "price": {
+        "value": 59,
+        "text": "$59.00"
+      },
+      "cost": {
+        "value": 5,
+        "text": "5.00 ETH"
+      },
+      "worth": {
+        "value": 2.8,
+        "text": "2.80 ETH"
+      },
+      "week": {
+        "value": -0.05,
+        "text": "−5.0%"
+      },
+      "month": {
+        "value": -0.07,
+        "text": "−7.0%"
+      },
+      "sinceEntry": {
+        "value": -0.44,
+        "text": "−44.0%"
+      },
+      "opened": "October 2024"
+    },
+    {
+      "ticker": "GRASS",
+      "name": "Grass",
+      "weight": {
+        "value": 0.036667,
+        "text": "3.7%"
+      },
+      "price": {
+        "value": 0.307319,
+        "text": "$0.3073"
+      },
+      "cost": {
+        "value": 5,
+        "text": "5.00 ETH"
+      },
+      "worth": {
+        "value": 1.1,
+        "text": "1.10 ETH"
+      },
+      "week": {
+        "value": -0.03,
+        "text": "−3.0%"
+      },
+      "month": {
+        "value": -0.12,
+        "text": "−12.0%"
+      },
+      "sinceEntry": {
+        "value": -0.78,
+        "text": "−78.0%"
+      },
+      "opened": "November 2024"
+    }
+  ],
+  "url": "bcfintech.org/portfolio",
+  "disclaimer": "Educational portfolio. Not investment advice."
+}

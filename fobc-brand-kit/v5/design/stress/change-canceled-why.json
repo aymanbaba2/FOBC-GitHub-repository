@@ -1,0 +1,30 @@
+{
+ "type": "change",
+ "series": "Schedule change",
+ "kind": "canceled",
+ "title": "Your Chance to Invest $100K+: Pitch Teams",
+ "was": {
+  "date": {
+   "iso": "2026-10-15",
+   "weekday": "Thursday",
+   "month": "October",
+   "day": "15",
+   "year": "2026",
+   "short": "Thu, Oct 15",
+   "long": "Thursday, October 15"
+  },
+  "time": {
+   "start": "5:30 PM",
+   "end": "6:30 PM",
+   "text": "5:30–6:30 PM ET"
+  },
+  "place": null
+ },
+ "now": null,
+ "line": "The speaker’s flight was canceled. We are looking for a new date.",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ },
+ "disclaimer": "Educational portfolio. Not investment advice."
+}

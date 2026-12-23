@@ -1,0 +1,30 @@
+{
+ "type": "reminder",
+ "series": "Tonight",
+ "when": "tonight",
+ "kind": "General meeting",
+ "title": "Last Meeting of the Semester",
+ "accent": null,
+ "date": {
+  "iso": "2026-12-07",
+  "weekday": "Monday",
+  "month": "December",
+  "day": "7",
+  "year": "2026",
+  "short": "Mon, Dec 7",
+  "long": "Monday, December 7"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": null,
+ "line": null,
+ "speaker": null,
+ "open": null,
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

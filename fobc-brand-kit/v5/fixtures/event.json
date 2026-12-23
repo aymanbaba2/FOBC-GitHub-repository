@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "series": "Upcoming event",
+  "kind": "Workshop",
+  "title": "Can AI Break Cryptography?",
+  "accent": null,
+  "date": {
+    "iso": "2026-12-03",
+    "weekday": "Thursday",
+    "month": "December",
+    "day": "3",
+    "year": "2026",
+    "short": "Thu, Dec 3",
+    "long": "Thursday, December 3"
+  },
+  "time": {
+    "start": "5:30 PM",
+    "end": "6:30 PM",
+    "text": "5:30–6:30 PM ET"
+  },
+  "place": {
+    "room": "Fulton 115",
+    "building": "Fulton Hall",
+    "text": "Fulton 115"
+  },
+  "line": "The threats AI poses to the cryptography that secures wallets, banks, and the internet, and what P vs NP actually asks.",
+  "speaker": null,
+  "open": "Open to every BC student",
+  "cta": {
+    "text": "RSVP",
+    "url": "bcfintech.org/events"
+  }
+}

@@ -1,0 +1,34 @@
+{
+ "type": "event",
+ "series": "Upcoming event",
+ "kind": "General meeting",
+ "title": "Last Meeting Before the University Blockchain Conference",
+ "accent": null,
+ "date": {
+  "iso": "2026-11-16",
+  "weekday": "Monday",
+  "month": "November",
+  "day": "16",
+  "year": "2026",
+  "short": "Mon, Nov 16",
+  "long": "Monday, November 16"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": {
+  "room": "Devlin 026",
+  "building": "Devlin Hall",
+  "text": "Devlin 026"
+ },
+ "line": "State of the market, the Anthropic IPO, and plans for anyone going to UT Austin on November 20.",
+ "speaker": null,
+ "open": "Open to undergraduates and graduate students from every school at Boston College",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ },
+ "disclaimer": "Educational portfolio. Not investment advice."
+}

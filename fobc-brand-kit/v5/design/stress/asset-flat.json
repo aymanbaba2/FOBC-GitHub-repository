@@ -1,0 +1,54 @@
+{
+  "type": "asset",
+  "series": "One position",
+  "asOf": {
+    "iso": "2026-12-23T12:55:00-05:00",
+    "text": "December 23, 2026",
+    "short": "Dec 23, 2026",
+    "time": "12:55 PM ET"
+  },
+  "ticker": "HYPE",
+  "name": "Hyperliquid",
+  "weight": {
+    "value": 0.476748,
+    "text": "47.7%"
+  },
+  "price": {
+    "value": 67.8,
+    "text": "$67.80",
+    "eth": {
+      "value": 0.0448318,
+      "text": "0.0448 ETH"
+    }
+  },
+  "cost": {
+    "value": 4.25,
+    "text": "4.25 ETH"
+  },
+  "worth": {
+    "value": 4.25,
+    "text": "4.25 ETH"
+  },
+  "week": null,
+  "month": null,
+  "sinceEntry": {
+    "value": 0.0002,
+    "text": "0.0%",
+    "label": "since our entry"
+  },
+  "opened": null,
+  "what": null,
+  "span": null,
+  "line": null,
+  "book": {
+    "since": {
+      "value": 0.38135,
+      "text": "+38.1%",
+      "label": "since October 2024"
+    },
+    "week": null,
+    "count": 8
+  },
+  "url": "bcfintech.org/portfolio",
+  "disclaimer": "Educational portfolio. Not investment advice."
+}

@@ -1,0 +1,29 @@
+{
+ "type": "event",
+ "series": "Upcoming event",
+ "kind": null,
+ "title": "Pitch Night",
+ "accent": null,
+ "date": {
+  "iso": "2026-12-03",
+  "weekday": "Thursday",
+  "month": "December",
+  "day": "3",
+  "year": "2026",
+  "short": "Thu, Dec 3",
+  "long": "Thursday, December 3"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": null,
+ "line": null,
+ "speaker": null,
+ "open": null,
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

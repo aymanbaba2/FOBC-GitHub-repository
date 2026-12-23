@@ -1,0 +1,162 @@
+{
+  "type": "portfolio",
+  "series": "The book",
+  "asOf": {
+    "iso": "2026-12-23T12:55:00-05:00",
+    "text": "December 23, 2026",
+    "short": "Dec 23, 2026",
+    "time": "12:55 PM ET"
+  },
+  "nav": null,
+  "start": null,
+  "since": {
+    "value": 0,
+    "text": "0.0%",
+    "label": "since October 2024"
+  },
+  "week": {
+    "value": 0.021,
+    "text": "+2.1%",
+    "label": "past 7 days"
+  },
+  "month": null,
+  "rank": null,
+  "count": 4,
+  "positions": [
+    {
+      "ticker": "HYPE",
+      "name": "Hyperliquid",
+      "weight": {
+        "value": 0.55,
+        "text": "55.0%"
+      },
+      "price": {
+        "value": 67.8,
+        "text": "$67.80"
+      },
+      "cost": {
+        "value": 9,
+        "text": "9.00 ETH"
+      },
+      "worth": {
+        "value": 22,
+        "text": "22.00 ETH"
+      },
+      "week": {
+        "value": 0.05,
+        "text": "+5.0%"
+      },
+      "month": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "sinceEntry": {
+        "value": 1.444444,
+        "text": "+144.4%"
+      },
+      "opened": "March 2025"
+    },
+    {
+      "ticker": "ETH",
+      "name": "Ethereum",
+      "benchmark": true,
+      "weight": {
+        "value": 0.25,
+        "text": "25.0%"
+      },
+      "price": {
+        "value": 1512.32,
+        "text": "$1,512.32"
+      },
+      "cost": {
+        "value": 10,
+        "text": "10.00 ETH"
+      },
+      "worth": {
+        "value": 10,
+        "text": "10.00 ETH"
+      },
+      "week": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "month": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "sinceEntry": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "opened": "October 2024"
+    },
+    {
+      "ticker": "DRV",
+      "name": "Derive",
+      "weight": {
+        "value": 0.15,
+        "text": "15.0%"
+      },
+      "price": {
+        "value": 0.338045,
+        "text": "$0.3380"
+      },
+      "cost": {
+        "value": 7,
+        "text": "7.00 ETH"
+      },
+      "worth": {
+        "value": 6,
+        "text": "6.00 ETH"
+      },
+      "week": {
+        "value": -0.03,
+        "text": "−3.0%"
+      },
+      "month": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "sinceEntry": {
+        "value": -0.142857,
+        "text": "−14.3%"
+      },
+      "opened": "October 2026"
+    },
+    {
+      "ticker": "ENA",
+      "name": "Ethena",
+      "weight": {
+        "value": 0.05,
+        "text": "5.0%"
+      },
+      "price": {
+        "value": 0.126605,
+        "text": "$0.1266"
+      },
+      "cost": {
+        "value": 5,
+        "text": "5.00 ETH"
+      },
+      "worth": {
+        "value": 2,
+        "text": "2.00 ETH"
+      },
+      "week": {
+        "value": 0.12,
+        "text": "+12.0%"
+      },
+      "month": {
+        "value": 0,
+        "text": "0.0%"
+      },
+      "sinceEntry": {
+        "value": -0.6,
+        "text": "−60.0%"
+      },
+      "opened": "February 2025"
+    }
+  ],
+  "url": "bcfintech.org/portfolio",
+  "disclaimer": "Educational portfolio. Not investment advice."
+}

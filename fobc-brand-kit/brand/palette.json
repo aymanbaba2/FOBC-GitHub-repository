@@ -1,0 +1,35 @@
+{
+  "version": "5.0",
+  "name": "FOBC — Boston College maroon and gold, fund-letter register",
+  "colors": {
+    "paper": "#f6f2ea",
+    "surface": "#fffdf8",
+    "raised": "#eee7da",
+    "ink": "#1a1416",
+    "inkMuted": "#5e5457",
+    "inkFaint": "#8a7f81",
+    "line": "#ddd4c6",
+    "lineStrong": "#c4b8a6",
+    "maroon": "#8c2232",
+    "maroonDeep": "#5e1420",
+    "maroonHover": "#74192a",
+    "gold": "#b29d6c",
+    "lit": "#e3c47a",
+    "stone": "#cdc2b0",
+    "oxblood": "#3d0c15",
+    "goldInk": "#7a6232",
+    "up": "#2f7a52",
+    "down": "#b0353f",
+    "night": "#120a0c",
+    "nightSurface": "#1b1013",
+    "nightText": "#f3eee6",
+    "nightMuted": "#b2a7a2",
+    "nightGold": "#c9ae78"
+  },
+  "fonts": {
+    "serif": { "family": "Source Serif 4", "fallback": "Georgia", "use": "Headlines, section titles, large figures" },
+    "sans": { "family": "Geist", "fallback": "Arial", "use": "Body, UI, captions" },
+    "mono": { "family": "Geist Mono", "fallback": "Courier New", "use": "Labels, dates, tickers, table figures" }
+  },
+  "logo": "The FOBC symbol in v5/design/logo: maroon on paper or white, light gold (lit) on maroon or night. Rules in v5/design/logo/README.md."
+}

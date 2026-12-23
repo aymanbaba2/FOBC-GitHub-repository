@@ -1,0 +1,39 @@
+{
+ "type": "event",
+ "series": "Upcoming event",
+ "kind": "Speaker",
+ "title": "Privacy in the AI Era",
+ "accent": null,
+ "date": {
+  "iso": "2026-11-05",
+  "weekday": "Thursday",
+  "month": "November",
+  "day": "5",
+  "year": "2026",
+  "short": "Thu, Nov 5",
+  "long": "Thursday, November 5"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": {
+  "room": "Fulton 115",
+  "building": "Fulton Hall",
+  "text": "Fulton 115"
+ },
+ "line": "What employers and clients can already learn about you, and how to keep your accounts and keys safe.",
+ "speaker": {
+  "name": "Alec Harris",
+  "role": "CEO, havenX",
+  "org": "Managing Director, Halo Privacy",
+  "note": "BC ’04",
+  "photo": "stress/test-portrait.png"
+ },
+ "open": "Open to every student",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "fixture": "event",
+    "series": "upcoming-event",
+    "instagram": {
+      "caption": "Can AI Break Cryptography? · Thursday, December 3\n\nA workshop on the threats AI poses to the cryptography that secures wallets, banks, and the internet. We’ll go through what the P vs NP question actually asks, and what any of it means for most people.\n\n5:30–6:30 PM ET · Fulton 115\nOpen to every BC student. No background needed; bring your questions.\nRSVP: bcfintech.org/events (link in bio)\n\n#BostonCollege #Fintech #Cryptography",
+      "alt": "FOBC event graphic. “Can AI Break Cryptography?”, a workshop on Thursday, December 3, 5:30–6:30 PM ET, in Fulton 115. Open to every BC student. RSVP at bcfintech.org/events."
+    },
+    "x": {
+      "text": "Can AI Break Cryptography? Thursday, December 3, 5:30–6:30 PM ET, Fulton 115.\n\nThe threats AI poses to the cryptography behind wallets, banks, and the internet, and what P vs NP actually asks. No background needed.\n\nRSVP: bcfintech.org/events"
+    },
+    "why": "The title is already a question a newcomer would ask, so it leads and nothing is added to it. The promise in plain words, “what any of it means for most people”, comes from the Events listing."
+  },
+  {
+    "fixture": "event-long",
+    "series": "upcoming-event",
+    "instagram": {
+      "caption": "Last Meeting Before the University Blockchain Conference · Monday, November 16\n\nThe state of the market, the Anthropic IPO, and plans for anyone going to UT Austin on November 20. Not going to Austin? The meeting is for you too: it’s open to every BC student.\n\n5:30–6:30 PM ET · Devlin 026\nRSVP: bcfintech.org/events (link in bio)\n\n#BostonCollege #Fintech #Blockchain",
+      "alt": "FOBC event graphic. “Last Meeting Before the University Blockchain Conference”, a general meeting on Monday, November 16, 5:30–6:30 PM ET, in Devlin 026. Topics: the state of the market, the Anthropic IPO, and plans for anyone going to UT Austin on November 20. Open to every BC student."
+    },
+    "x": {
+      "text": "Last Meeting Before the University Blockchain Conference: Monday, November 16, 5:30–6:30 PM ET, Devlin 026.\n\nState of the market, the Anthropic IPO, and plans for anyone going to UT Austin on November 20. Open to every BC student, going or not.\n\nRSVP: bcfintech.org/events"
+    },
+    "why": "The title sounds like it is only for people going to the conference, so the text says who else is welcome. The Anthropic IPO is named as a topic, with no view on it."
+  },
+  {
+    "fixture": "event-speaker",
+    "series": "upcoming-event",
+    "instagram": {
+      "caption": "Privacy in the AI Era, with Alec Harris · Thursday, November 5\n\nWhat employers and clients can already learn about you, and how to keep your accounts and keys safe. Alec Harris (BC ’04) is CEO of havenX and Managing Director of Halo Privacy. Stay after to meet him.\n\n5:30–6:30 PM ET · Fulton 115\nOpen to every student, including other Boston clubs.\nRSVP: bcfintech.org/events (link in bio)\n\n#BostonCollege #Fintech #Privacy",
+      "alt": "FOBC speaker graphic. “Privacy in the AI Era” with Alec Harris (BC ’04), CEO of havenX and Managing Director of Halo Privacy. Thursday, November 5, 5:30–6:30 PM ET, in Fulton 115. Open to every student."
+    },
+    "x": {
+      "text": "Privacy in the AI Era, with Alec Harris (BC ’04), CEO of havenX. Thursday, November 5, 5:30–6:30 PM ET, Fulton 115.\n\nWhat employers and clients can already learn about you, and how to keep your accounts and keys safe. Open to every student.\n\nRSVP: bcfintech.org/events"
+    },
+    "why": "What a student gets comes before the speaker’s credentials, and the name, roles, and organizations are exactly as approved, with no adjectives. His class year stays because it is part of the billing we were given; the ban on class years protects members. “Stay after to meet him” and “other Boston clubs” come from the Events listing."
+  },
+  {
+    "fixture": "reminder",
+    "series": "tonight",
+    "instagram": {
+      "caption": "Tonight, 5:30 PM, Devlin 026: Last Meeting of the Semester\n\nThe markets, and $400 of Chipotle catering before finals. Open to every BC student, even if it’s your first meeting.\n\nMonday, December 7 · 5:30–6:30 PM ET · Devlin 026\nRSVP: bcfintech.org/events (link in bio)",
+      "alt": "FOBC graphic. Tonight: “Last Meeting of the Semester”, Monday, December 7, 5:30–6:30 PM ET, in Devlin 026. The markets, and $400 of Chipotle catering before finals. Open to every BC student."
+    },
+    "x": {
+      "text": "Tonight: Last Meeting of the Semester, 5:30–6:30 PM ET, Devlin 026.\n\nThe markets, and $400 of Chipotle catering before finals. Open to every BC student, even if it’s your first meeting.\n\nRSVP: bcfintech.org/events"
+    },
+    "why": "On the day, when and where are the only questions left, so they come first. This runs as a Story and on X, never in the feed, where it would still be showing after the meeting. A Story shows no caption; this one can go to the members’ Telegram chat."
+  },
+  {
+    "fixture": "change",
+    "series": "schedule-change",
+    "instagram": {
+      "caption": "Update: “Your Chance to Invest $100K+: Pitch Teams” has moved to Monday, October 19.\n\nNew time and place: 5:30–6:30 PM ET · Devlin 026\nIt was Thursday, October 15.\n\nRSVP: bcfintech.org/events (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "FOBC schedule change. “Your Chance to Invest $100K+: Pitch Teams” has moved from Thursday, October 15 to Monday, October 19, 5:30–6:30 PM ET, in Devlin 026. RSVP at bcfintech.org/events."
+    },
+    "x": {
+      "text": "Update: “Your Chance to Invest $100K+: Pitch Teams” has moved to Monday, October 19, 5:30–6:30 PM ET, Devlin 026. It was Thursday, October 15.\n\nRSVP: bcfintech.org/events\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "The new date is in the first line and the old one appears once, so nobody saves the wrong day. The facts give no reason for the move, so the post gives none. The title mentions investing, so the disclaimer is the last line, as it was on the Events page."
+  },
+  {
+    "fixture": "recap",
+    "series": "what-we-covered",
+    "instagram": {
+      "caption": "The five parts of a pitch, from our Pitch Review on Monday, October 26\n\n1. The thesis, in one sentence.\n2. The position, and what it entitles you to.\n3. Why now.\n4. What breaks it. Name the biggest risk.\n5. Size and exit.\n\nWe also covered the questions to have answers for, and how a practice pitch works: two minutes to pitch, two minutes of questions, one minute of feedback.\n\nSlides: bcfintech.org/events, under Materials (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "FOBC recap graphic. “Pitch Review: Bring Your Team’s Idea”, Monday, October 26. What we covered: the five parts of a pitch, the questions to have answers for, and how the practice-pitch format works. Slides at bcfintech.org/events."
+    },
+    "x": {
+      "text": "The five parts of a pitch, from our October 26 Pitch Review: the thesis, the position, why now, what breaks it, and size and exit. The slides add the questions to have answers for.\n\nSlides: bcfintech.org/events\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "The facts only name the topics, so the five parts come from the published slides: a recap has to be useful to someone who wasn’t there. No next meeting is given, so none is mentioned. Pitches are for the portfolio and the Events page carried the disclaimer for this meeting, so the post does too. A recap of an AI workshop would end with hashtags instead."
+  },
+  {
+    "fixture": "portfolio",
+    "series": "the-book",
+    "instagram": {
+      "caption": "Since October 2024, our educational portfolio has returned +38.1% in ETH.\n\nOur mandate is to outperform ETH (Ethereum), so ETH is what we measure in. We began with 40 ETH, worth $103,894 then. The portfolio is now worth 55.25 ETH, or $83,562.\n\nFive of our eight positions are worth less ETH than we paid for them, and two are worth more. The last one is ETH itself. We rank #2 of 17 DormDAO schools by return in ETH.\n\nPast 7 days: −3.2% in ETH. Past 30 days: +12.0% in ETH. The largest position is HYPE, at 47.7% of the portfolio.\n\nAs of December 23, 2026. Every position, priced live: bcfintech.org/portfolio (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "Chart of FOBC’s educational portfolio as of December 23, 2026. Return in ETH since October 2024: +38.1%, from 40 ETH ($103,894) to 55.25 ETH ($83,562). Eight positions by weight: HYPE 47.7%, ETH 12.5%, DRV 11.7%, ENA 8.7%, TAO 7.1%, SOLO 5.3%, SOL 5.1%, GRASS 1.9%."
+    },
+    "x": {
+      "text": "Since October 2024, our educational portfolio has returned +38.1% in ETH.\n\nWe began with 40 ETH, worth $103,894 then. The portfolio is now worth 55.25 ETH, or $83,562.\n\nAs of December 23, 2026: bcfintech.org/portfolio\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "Up or down, the return in ETH since October 2024 is the first line, because ETH is what the club set out to outperform. The two dollar values come straight after it. ETH is worth less than it was in October 2024, so a reader who saw only +38.1% would take it for a gain in dollars. The positions that lost are counted before the ones that gained, and the rank comes after both."
+  },
+  {
+    "fixture": "asset",
+    "series": "one-position",
+    "instagram": {
+      "caption": "Hyperliquid (HYPE): +519.8% in ETH since our entry. Our whole portfolio: +38.1% in ETH since October 2024.\n\nWe paid 4.25 ETH for this position, and it is now worth 26.34 ETH. That is 47.7% of the portfolio, so this one position moves the whole result, up or down. That is what concentration means.\n\nHyperliquid is a blockchain built for on-chain trading, and HYPE is its token. We opened the position in March 2025.\n\nAs of December 23, 2026. All 8 positions, priced live: bcfintech.org/portfolio (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "Chart of HYPE’s price in ETH over the 30 days to December 23, 2026: between 0.0357 ETH and 0.0468 ETH, latest 0.0448 ETH. FOBC’s position is 47.7% of its portfolio. Its return in ETH since our entry: +519.8%. The whole portfolio: +38.1% in ETH since October 2024."
+    },
+    "x": {
+      "text": "Hyperliquid (HYPE): +519.8% in ETH since our entry. Our whole portfolio: +38.1% in ETH since October 2024.\n\nWe paid 4.25 ETH. It is now worth 26.34 ETH, 47.7% of the portfolio.\n\nAs of December 23, 2026: bcfintech.org/portfolio\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "The position and the whole portfolio share the first line, so nobody sees one without the other. What we paid and what it is worth now say the same thing as the percentage, in amounts anyone can check. The lesson is about concentration, not about whether HYPE is a good thing to own. The caption leaves out the price and gives no reason for the gain, because the facts give none."
+  },
+  {
+    "fixture": "asset-down",
+    "series": "one-position",
+    "instagram": {
+      "caption": "Grass (GRASS): −78.5% in ETH since our entry. Our whole portfolio: +38.1% in ETH since October 2024.\n\nWe paid 5.00 ETH for this position, and it is now worth 1.07 ETH. That is 1.9% of the portfolio today. A weight is not fixed: it shrinks when a position does worse than the rest of the portfolio, and grows when it does better.\n\nGrass is a network that pays people for unused internet bandwidth, and GRASS is its token. We opened the position in November 2024.\n\nAs of December 23, 2026. All 8 positions, priced live: bcfintech.org/portfolio (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "Chart of GRASS’s price in ETH over the 30 days to December 23, 2026: between 0.000173 ETH and 0.000228 ETH, latest 0.000203 ETH. FOBC’s position is 1.9% of its portfolio. Its return in ETH since our entry: −78.5%. The whole portfolio: +38.1% in ETH since October 2024."
+    },
+    "x": {
+      "text": "Grass (GRASS): −78.5% in ETH since our entry. Our whole portfolio: +38.1% in ETH since October 2024.\n\nWe paid 5.00 ETH. It is now worth 1.07 ETH, 1.9% of the portfolio.\n\nAs of December 23, 2026: bcfintech.org/portfolio\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "The same form as the HYPE post, in the same order and tone, so a loss gets no softer treatment than a gain. It doesn’t claim that a small weight kept the loss small: the weight is small partly because the position lost so much."
+  },
+  {
+    "fixture": "movers",
+    "series": "week-in-the-book",
+    "instagram": {
+      "caption": "Our educational portfolio in ETH: −3.2% over the past 7 days, +38.1% since October 2024.\n\nOne of our eight positions did better than ETH in the week, and six did worse. The range: +12.7% (ENA) to −13.6% (SOLO). ETH itself is always at 0.0%: it is what we measure in.\n\nAs of December 23, 2026. Every position, priced live: bcfintech.org/portfolio (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "Chart of FOBC’s eight positions, returns in ETH over the 7 days to December 23, 2026: ENA +12.7%, ETH 0.0%, GRASS −2.7%, TAO −3.1%, DRV −3.3%, SOL −4.8%, HYPE −5.0%, SOLO −13.6%. Whole portfolio, in ETH: −3.2% for the week, +38.1% since October 2024."
+    },
+    "x": {
+      "text": "Our portfolio in ETH: −3.2% over the past 7 days, +38.1% since October 2024.\n\nOne of our eight positions did better than ETH, six did worse: from +12.7% (ENA) to −13.6% (SOLO).\n\nAs of December 23, 2026: bcfintech.org/portfolio\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "Measured in ETH, a week says who kept up with ETH, not whose price rose, so the text says “better than ETH” and never “rose”. The return since October 2024 sits beside the week, so neither hides the other, and the text gives the whole range instead of the top mover. This series runs on X only; the Instagram caption shows the form in case Ayman asks for one."
+  },
+  {
+    "fixture": "explainer",
+    "series": "how-it-works",
+    "instagram": {
+      "caption": "How a pitch becomes a position\n\nEvery position in Fintech of Boston College’s educational portfolio starts as a student’s idea.\n\n1. Pitch: any member can pitch an asset.\n2. Vote: the Investment Committee and Executive Board vote on it.\n3. Hold: an approved position is opened in FOBC’s DormDAO sub-DAO, where all our positions are held.\n4. Report: it is priced live on our website, up or down.\n\nSee what we hold: bcfintech.org/portfolio (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "How a pitch becomes a position at FOBC, in four steps. 1, Pitch: any member can pitch an asset, with a deck and a short summary. 2, Vote: the Investment Committee and Executive Board vote on it. 3, Hold: an approved position is opened in FOBC’s DormDAO sub-DAO. 4, Report: it is priced live on our website, up or down."
+    },
+    "x": {
+      "text": "How a pitch becomes a position at FOBC:\n\n1. Any member can pitch.\n2. The Investment Committee and Executive Board vote.\n3. If approved, it opens in our DormDAO sub-DAO.\n4. It is priced live, up or down.\n\nbcfintech.org/portfolio\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "The caption keeps the graphic’s steps and order, so it works without the image. The first step says a deck and a short summary, because that is what the club’s October slides ask for."
+  },
+  {
+    "fixture": "people",
+    "series": "who-runs-this",
+    "instagram": {
+      "caption": "Meet Jack Houck, Director of Research at Fintech of Boston College.\n\nJack studies mathematics and computer science, and coordinates Investment Committee research. He is also a teaching assistant in Computer Science, and has researched natural language processing at the University of Wisconsin–Milwaukee.\n\nMeet the rest of the board: bcfintech.org/team (link in bio)\n\n#BostonCollege #Fintech",
+      "alt": "Portrait of Jack Houck, Director of Research at Fintech of Boston College, in a jacket, shirt, and tie against a plain studio background."
+    },
+    "x": {
+      "text": "Meet Jack Houck, FOBC’s Director of Research. Jack studies mathematics and computer science, and coordinates Investment Committee research.\n\nMeet the rest of the board: bcfintech.org/team"
+    },
+    "why": "Every fact and the pronoun come from the Team page. The outside firm in Jack’s bio is left out, because a company name can read as an endorsement and tells a newcomer nothing they need. Jack has to agree to the post before it runs."
+  },
+  {
+    "fixture": "recruit",
+    "series": "join",
+    "instagram": {
+      "caption": "Learn markets by working in them.\n\nFintech of Boston College offers workshops, speakers, research, and a member-voted educational portfolio. It is open to full-time BC undergraduates, with no background required. Every event is open, so you can come before you join.\n\nTwo board seats are open: Head of Education, and Head of Marketing & Community.\n\nJoin the roster: bcfintech.org/join (link in bio)\n\nEducational portfolio. Not investment advice.",
+      "alt": "FOBC graphic. “Learn markets by working in them.” Workshops, speakers, research, and a member-voted educational portfolio. Open to full-time BC undergraduates, no background required, every event is open. Open seats: Head of Education, and Head of Marketing & Community. Join the roster at bcfintech.org/join."
+    },
+    "x": {
+      "text": "Learn markets by working in them: workshops, speakers, research, and a member-voted educational portfolio. Open to full-time BC undergraduates, no background required.\n\nJoin the roster: bcfintech.org/join\n\nEducational portfolio. Not investment advice."
+    },
+    "why": "It says what a member does, then answers the two worries that keep people away: not knowing enough, and committing too soon. The board seats come last because they matter to fewer readers. It promises no vote, job, or access to money, and it mentions the portfolio, so the disclaimer closes it."
+  },
+  {
+    "fixture": "notice",
+    "series": "from-the-club",
+    "instagram": {
+      "caption": "See you in January.\n\nThat’s the semester. Thank you to everyone who came. New meeting times for spring are coming soon, and our chat will have them first: bcfintech.org/chat (link in bio)",
+      "alt": "FOBC graphic. “See you in January.” That’s the semester. New meeting times for spring are coming soon. Join the chat to hear first: bcfintech.org/chat."
+    },
+    "x": {
+      "text": "That’s the semester. See you in January.\n\nNew meeting times for spring are coming soon, and our chat will have them first: bcfintech.org/chat"
+    },
+    "why": "One piece of news and where to look next. It names no date because none is set. It runs as a Story and on X; the caption can go to the members’ Telegram chat."
+  }
+]

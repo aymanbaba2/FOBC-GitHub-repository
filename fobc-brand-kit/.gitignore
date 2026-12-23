@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+# Your own exports and working copies; share finished files through the club drive, not Git.
+exports/
+*.tmp
+~$*
+# The morning posts: what was made and published on this Mac, and photos of members.
+cmo/state/
+cmo/photos/*
+!cmo/photos/README.md
+
+# This repository is public. Last fall's campaigns hold mailing-list emails, and the recruiting deck
+# isn't final, so both stay on the club's own computer.
+campaigns/
+slides/FOBC-Recruiting-Deck.pptx
+src/build-prospectus.mjs
+
+# 23 MB of made-up test pictures. v5/design/stress/README.md says how to draw them again.
+v5/design/stress/renders/

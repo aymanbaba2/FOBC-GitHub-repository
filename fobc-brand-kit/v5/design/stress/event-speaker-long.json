@@ -1,0 +1,39 @@
+{
+ "type": "event",
+ "series": "Upcoming event",
+ "kind": "Speaker",
+ "title": "How Regulators, Banks, and Builders Are Rewriting the Rules of Digital Money",
+ "accent": null,
+ "date": {
+  "iso": "2026-11-05",
+  "weekday": "Thursday",
+  "month": "November",
+  "day": "5",
+  "year": "2026",
+  "short": "Thu, Nov 5",
+  "long": "Thursday, November 5"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": {
+  "room": "The Heights Room",
+  "building": "Corcoran Commons",
+  "text": "The Heights Room, Corcoran Commons"
+ },
+ "line": "What employers and clients can already learn about you, and how to keep your accounts and keys safe.",
+ "speaker": {
+  "name": "Bartholomew Featherstonehaugh",
+  "role": "Senior Vice President for Digital Assets and Payments Strategy",
+  "org": "A Very Long Company Name Incorporated",
+  "note": null,
+  "photo": "stress/test-portrait.png"
+ },
+ "open": "Open to every student",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

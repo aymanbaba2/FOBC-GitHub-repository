@@ -1,0 +1,22 @@
+{
+  "name": "fobc-brand-kit",
+  "private": true,
+  "version": "5.0.0",
+  "description": "Fintech of Boston College brand kit: the look, the posting plan, the morning program, and slide templates",
+  "type": "module",
+  "scripts": {
+    "posts": "node cmo/cmo.mjs",
+    "test": "node --test cmo/test/*.test.mjs",
+    "build": "npm run build:slides && npm run build:social",
+    "build:slides": "node src/build-slides.mjs",
+    "build:social": "node src/build-social.mjs",
+    "build:event": "node src/build-event.mjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1",
+    "unpdf": "3.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

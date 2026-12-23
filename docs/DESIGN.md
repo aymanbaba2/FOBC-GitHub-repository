@@ -7,7 +7,7 @@ same paper. Tokens live in `public/styles.css` (`:root` for paper, `.dark` for n
 
 **Brand v5, adopted December 23, 2026.** The site takes from it the logo, the lit gold, the three
 colors of a position, and the block letters: the footer's FOBC, "Soon" on Events, and the link preview.
-The pages keep the layout they had. The whole brand is in the kit, `fobc-brand-kit/v5/`.
+The pages keep the layout they had. The whole brand is in [the kit](../fobc-brand-kit/README.md).
 
 ## Tokens
 

@@ -1,0 +1,11 @@
+{
+  "_": "What each project does, in one neutral sentence. Printed on One position graphics and quoted in the text. Say what it is, never whether it is good. Written December 23, 2026 from the club's October 19 slides and the sources named; ask the Investment Committee before changing one.",
+  "DRV": { "what": "The token of Derive, a protocol for trading options and perpetual futures on-chain.", "source": "coingecko.com/en/coins/derive" },
+  "ENA": { "what": "The token of Ethena, the protocol behind the synthetic dollar USDe.", "source": "docs.ethena.fi" },
+  "ETH": { "what": "The token of Ethereum, a blockchain that other applications run on. It is also our benchmark.", "source": "FOBC slides, October 19, 2026; bcfintech.org/portfolio" },
+  "GRASS": { "what": "The token of Grass, a network that pays people for unused internet bandwidth.", "source": "grass.io" },
+  "HYPE": { "what": "The token of Hyperliquid, a blockchain built for on-chain trading.", "source": "FOBC slides, October 19, 2026" },
+  "SOL": { "what": "The token of Solana, a blockchain that other applications run on.", "source": "FOBC slides, October 19, 2026" },
+  "SOLO": { "what": "The token of Solomon, which issues the dollar stablecoin USDv on Solana.", "source": "coingecko.com/en/coins/solomon; defillama.com/stablecoin/solomon-usdv" },
+  "TAO": { "what": "The token of Bittensor, a network that pays for AI work with tokens.", "source": "FOBC slides, October 19, 2026" }
+}
