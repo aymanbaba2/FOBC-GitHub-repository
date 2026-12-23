@@ -19,7 +19,8 @@ Join the chat: bcfintech.org/chat (link in bio)
 
 ## Instagram Story
 
-Post `story.png` and add a link sticker to `https://bcfintech.org/chat`.
+Post `story.png` and add a link sticker to `https://bcfintech.org/chat`. Then add it to the Next highlight, which
+also moves Next back to the front of the row.
 
 ## X
 

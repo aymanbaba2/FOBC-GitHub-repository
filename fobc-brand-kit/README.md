@@ -13,6 +13,7 @@ slides. The club adopted this version, and its new logo, on December 23, 2026.
 | Post something that isn't in the plan | *Make one now*, on the morning program's page |
 | Set a profile picture or a group icon | [`v5/design/logo/`](v5/design/logo/README.md): Instagram, X, and both Telegram groups |
 | Set a header or a highlight cover | [`v5/design/elements/`](v5/design/elements/) |
+| Fill Instagram's highlights | [`v5/posts/2026-12-23-highlights/`](v5/posts/2026-12-23-highlights/README.md): 26 stories, and how to post them |
 | Put the logo on something | [`v5/design/logo/README.md`](v5/design/logo/README.md): which file, how small, and what not to do |
 | Make slides | Copy a template from [`slides/`](slides/). Read [slides](guides/slides.md) |
 | Write a caption myself | [`captions/`](captions/README.md), and [voice and claims](guides/voice-and-claims.md) |

@@ -1,6 +1,7 @@
 // The semester's guest speakers in one picture:  node v5/posts/2026-12-24-guest-speakers/draw.mjs
-// Instagram and LinkedIn take the same upright picture; X takes the wide one. To add a speaker or
-// start a new semester, edit the list. The first three get the large bands, the rest share a slim one.
+// Instagram and LinkedIn take the same upright picture; X takes the wide one, and the story goes into
+// Instagram's Who highlight. To add a speaker or start a new semester, edit the list. The first three
+// get the large bands, the rest share a slim one.
 import path from 'node:path';
 import { launch, BASE } from '../../design/lib/browser.mjs';
 import { check, LIMITS } from '../../design/lib/check.mjs';
@@ -52,7 +53,7 @@ function wide(F, base) {
 }
 
 const out = path.dirname(new URL(import.meta.url).pathname), chrome = await launch(); let bad = 0;
-for (const [format, draw, file] of [['feed', feed, 'instagram-linkedin.png'], ['x', wide, 'x.png']]) {
+for (const [format, draw, file] of [['feed', feed, 'instagram-linkedin.png'], ['story', feed, 'story.png'], ['x', wide, 'x.png']]) {
   const F = frame(format), { problems } = await chrome.shoot(page({ w: F.w, h: F.h, base: BASE, title: TITLE, body: draw(F, BASE) }), { w: F.w, h: F.h, out: path.join(out, file), also: p => check(p, LIMITS[format]) });
   console.log(file, problems.length ? '\n  ' + problems.join('\n  ') : 'no problems found'); bad += problems.length;
 }

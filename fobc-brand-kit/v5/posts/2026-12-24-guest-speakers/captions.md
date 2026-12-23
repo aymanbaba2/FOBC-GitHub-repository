@@ -1,7 +1,7 @@
 # Guest speakers, fall 2026
 
-For Thursday, December 24, 2026. `instagram-linkedin.png` (1080 × 1350) goes on Instagram and LinkedIn, `x.png` (1600 × 900) on X.
-`draw.mjs` draws both; the speakers are a list at the top of it.
+For Thursday, December 24, 2026. `instagram-linkedin.png` (1080 × 1350) goes on Instagram and LinkedIn, `x.png` (1600 × 900) on X. `story.png` (1080 × 1920) goes up as an Instagram story, then into the Who highlight.
+`draw.mjs` draws all three; the speakers are a list at the top of it.
 
 ## Instagram
 
