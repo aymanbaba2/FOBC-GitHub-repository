@@ -17,3 +17,5 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Event cards, figures and portfolio math
         run: node --test scripts/test/*.test.mjs
+      - name: Brand kit, the morning program and its plan
+        run: node --test fobc-brand-kit/cmo/test/*.test.mjs

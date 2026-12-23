@@ -1,0 +1,20 @@
+{
+  "site": "https://www.bcfintech.org",
+  "repo": "../..",
+  "design": "../v5/design",
+  "strategy": "../v5/strategy",
+  "guides": "../guides",
+
+  "morning": "08:00",
+  "output": "~/Desktop/FOBC posts",
+  "port": 4180,
+  "notify": true,
+
+  "claude": {
+    "command": "claude",
+    "model": "claude-opus-5-6",
+    "effort": "high",
+    "minutes": 6,
+    "budgetUsd": 3
+  }
+}

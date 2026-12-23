@@ -38,6 +38,11 @@ been replaced; they are in this file's Git history.
 - The new logo in the header, footer, 404 page, browser tab, and phone icon; the footer's FOBC and the link
   preview in the same block letters. The header fits 390, 360, and 320 px without wrapping.
 - 24 tests in `scripts/test/`, run by CI with the page and link checks.
+- After the release, on www.bcfintech.org (published 5:09 PM): all pages answer, with the new files. In a real
+  browser, Home and Portfolio show "Prices live from CoinGecko" within a third of a second and ask again a
+  minute later; `/api/book` answered 15 of 15 tries in under a second. December 7's RSVP is gone, the new
+  link preview is served, `bcfintech.org` and `/home/` redirect, and `/sheet/Code.gs` and
+  `/docs/PRODUCT.md` are 404. No form was sent.
 - Not checked: real phones, and whether Chrome prefetches in production (`public/prefetch.json`).
 
 ## October 12 — Home scroll refinements

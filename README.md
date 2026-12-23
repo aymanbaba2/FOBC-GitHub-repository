@@ -1,7 +1,8 @@
 # Fintech of Boston College
 
-The website at [www.bcfintech.org](https://www.bcfintech.org), and what keeps it running. It is plain
-HTML, CSS, and JavaScript. There is nothing to install, and Vercel publishes whatever is on `main`.
+The website at [www.bcfintech.org](https://www.bcfintech.org), and the club's [brand kit](fobc-brand-kit/README.md):
+the logo, posts, captions, and slides. The website is plain HTML, CSS, and JavaScript. There is nothing
+to install, and Vercel publishes whatever is on `main`.
 
 ```text
 bcfintech.org/
@@ -14,12 +15,14 @@ bcfintech.org/
 ├── api/             ← One Vercel function: book.js, the live portfolio
 ├── sheet/           ← The Google Apps Script behind the Join and RSVP forms
 ├── drafts/          ← Pages that aren't live yet
-└── docs/            ← Events, deployment, design, product, and validation notes
+├── docs/            ← Events, deployment, design, product, and validation notes
+└── fobc-brand-kit/  ← The brand kit, and the program that prepares each day's posts
 ```
 
-Three folders stay on your computer, because Git ignores them: `club-materials/` (past decks,
-investment memos, member data), `outputs/` (finished pictures and files), and `fobc-brand-kit/` (the
-brand kit, its own repository). Keep a backup of `club-materials/`.
+**This repository is public.** Two folders stay on your computer, because Git ignores them:
+`club-materials/` (past decks, investment memos, member data) and `outputs/` (finished pictures and
+files). Keep a backup of `club-materials/`. The brand kit leaves out a few files of its own, listed in
+[its README](fobc-brand-kit/README.md#this-repository-is-public).
 
 ## Preview, stamp, check
 
@@ -41,7 +44,8 @@ node scripts/build-site.mjs && node scripts/check-site.mjs && node --test script
 The stamp rewrites the blocks between `<!-- @shell:… -->` markers in every page and
 gives each CSS/JS reference a content hash. The check fails on a broken local link,
 a missing `alt`, a page without one h1, a leftover placeholder, or a stale hash. The tests cover
-event cards, number formats, live prices, and the portfolio math. CI runs all three on every pull request.
+event cards, number formats, live prices, and the portfolio math. CI runs all three on every pull request,
+and the brand kit's tests with them, because the morning program reads the website's pages.
 
 ## Publish
 

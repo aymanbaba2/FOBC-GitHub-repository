@@ -1,0 +1,30 @@
+{
+  "type": "explainer",
+  "series": "How it works",
+  "title": "How a pitch becomes a position",
+  "line": "Every position in FOBC’s portfolio starts as a student’s idea.",
+  "steps": [
+    {
+      "n": 1,
+      "title": "Pitch",
+      "text": "Any member can pitch an asset, with a deck and a short summary."
+    },
+    {
+      "n": 2,
+      "title": "Vote",
+      "text": "The Investment Committee and Executive Board vote on it."
+    },
+    {
+      "n": 3,
+      "title": "Hold",
+      "text": "An approved position is opened in FOBC’s DormDAO sub-DAO."
+    },
+    {
+      "n": 4,
+      "title": "Report",
+      "text": "It is priced live on our website, up or down."
+    }
+  ],
+  "url": "bcfintech.org/portfolio",
+  "disclaimer": "Educational portfolio. Not investment advice."
+}

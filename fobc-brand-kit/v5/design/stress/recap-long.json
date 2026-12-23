@@ -1,0 +1,44 @@
+{
+ "type": "recap",
+ "series": "What we covered",
+ "kind": "Pitch review",
+ "title": "What the Next Decade of Payments Means for Every Bank, Startup, and Student",
+ "date": {
+  "iso": "2026-10-26",
+  "weekday": "Monday",
+  "month": "October",
+  "day": "26",
+  "year": "2026",
+  "short": "Mon, Oct 26",
+  "long": "Monday, October 26"
+ },
+ "takeaways": [
+  "The five parts of a pitch, and why the first one decides whether anyone reads the other four",
+  "The questions to have answers for",
+  "How the practice-pitch format works",
+  "Where to find price history",
+  "Who votes, and when"
+ ],
+ "photo": null,
+ "materials": {
+  "text": "Slides",
+  "url": "bcfintech.org/events"
+ },
+ "next": {
+  "title": "Privacy in the AI Era",
+  "date": {
+   "iso": "2026-11-05",
+   "weekday": "Thursday",
+   "month": "November",
+   "day": "5",
+   "year": "2026",
+   "short": "Thu, Nov 5",
+   "long": "Thursday, November 5"
+  },
+  "place": {
+   "room": "Fulton 115",
+   "building": "Fulton Hall",
+   "text": "Fulton 115"
+  }
+ }
+}

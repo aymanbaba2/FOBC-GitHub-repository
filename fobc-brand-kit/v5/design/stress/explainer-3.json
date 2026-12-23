@@ -1,0 +1,25 @@
+{
+ "type": "explainer",
+ "series": "How it works",
+ "title": "What is a DAO?",
+ "line": null,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Pitch",
+   "text": "Any member can pitch an asset, with a deck and a summary."
+  },
+  {
+   "n": 2,
+   "title": "Vote",
+   "text": "The Investment Committee and Executive Board vote on it."
+  },
+  {
+   "n": 3,
+   "title": "Hold",
+   "text": "An approved position is opened in FOBC’s DormDAO sub-DAO."
+  }
+ ],
+ "url": "bcfintech.org/portfolio",
+ "disclaimer": "Educational portfolio. Not investment advice."
+}

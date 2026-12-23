@@ -1,0 +1,53 @@
+{
+ "type": "change",
+ "series": "Schedule change",
+ "kind": "new room",
+ "title": "Your Chance to Invest $100K+: Pitch Teams",
+ "was": {
+  "date": {
+   "iso": "2026-10-19",
+   "weekday": "Monday",
+   "month": "October",
+   "day": "19",
+   "year": "2026",
+   "short": "Mon, Oct 19",
+   "long": "Monday, October 19"
+  },
+  "time": {
+   "start": "5:30 PM",
+   "end": "6:30 PM",
+   "text": "5:30–6:30 PM ET"
+  },
+  "place": {
+   "room": "Fulton 115",
+   "building": "Fulton Hall",
+   "text": "Fulton 115"
+  }
+ },
+ "now": {
+  "date": {
+   "iso": "2026-10-19",
+   "weekday": "Monday",
+   "month": "October",
+   "day": "19",
+   "year": "2026",
+   "short": "Mon, Oct 19",
+   "long": "Monday, October 19"
+  },
+  "time": {
+   "start": "5:30 PM",
+   "end": "6:30 PM",
+   "text": "5:30–6:30 PM ET"
+  },
+  "place": {
+   "room": "Devlin 026",
+   "building": "Devlin Hall",
+   "text": "Devlin 026"
+  }
+ },
+ "line": null,
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

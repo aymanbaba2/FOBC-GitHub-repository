@@ -1,0 +1,87 @@
+[
+  {
+    "id": "pitch-to-position",
+    "source": "bcfintech.org/portfolio and bcfintech.org/join; FOBC slides, October 19 and 26, 2026 (deck and executive summary)",
+    "title": "How a pitch becomes a position",
+    "line": "Every position in FOBC’s portfolio starts as a student’s idea.",
+    "steps": [
+      ["Pitch", "Any member can pitch an asset, with a deck and a short summary."],
+      ["Vote", "The Investment Committee and Executive Board vote on it."],
+      ["Hold", "An approved position is opened in FOBC’s DormDAO sub-DAO."],
+      ["Report", "It is priced live on our website, up or down."]
+    ],
+    "url": "bcfintech.org/portfolio",
+    "investing": true
+  },
+  {
+    "id": "token-is-not-a-share",
+    "source": "FOBC slides, October 19, 2026, slide 5",
+    "title": "A token is not a share",
+    "line": "Before you ask what one is worth, ask what it entitles you to.",
+    "steps": [
+      ["Ownership", "A share is part of a company. A token often is not."],
+      ["Cash", "Shares can pay dividends. Some tokens share fees; many pay nothing."],
+      ["Supply", "New shares need approval. New tokens can arrive on a schedule."],
+      ["Value", "So the usual ways to value a company often don’t apply directly."]
+    ],
+    "url": "bcfintech.org/events",
+    "investing": true
+  },
+  {
+    "id": "reading-the-portfolio",
+    "source": "bcfintech.org/portfolio",
+    "title": "How to read our portfolio page",
+    "line": "Every position is public and priced live, up or down.",
+    "steps": [
+      ["In ETH", "We began with ETH, and our mandate is to outperform it."],
+      ["Cost and value", "What we paid for a position, and what it is worth now."],
+      ["Return", "Value against cost. Above zero, it did better than ETH."],
+      ["Weight", "How much of the portfolio one position makes up."]
+    ],
+    "url": "bcfintech.org/portfolio",
+    "investing": true
+  },
+  {
+    "id": "membership",
+    "source": "bcfintech.org/join",
+    "title": "How membership works",
+    "line": "FOBC is open to full-time BC undergraduates.",
+    "steps": [
+      ["Join the roster", "A short form on our website. It takes under a minute."],
+      ["Come to a meeting", "Every event is open. No background required."],
+      ["Pitch an idea", "Any member can pitch for the educational portfolio."],
+      ["Apply for a vote", "The Investment Committee takes applications each semester."]
+    ],
+    "url": "bcfintech.org/join",
+    "investing": true
+  },
+  {
+    "id": "parts-of-a-pitch",
+    "source": "FOBC slides, October 26, 2026, slide 4",
+    "title": "The five parts of a pitch",
+    "line": "What a team brings to the Executive Board for feedback.",
+    "steps": [
+      ["Thesis", "One sentence: the idea, and the reason for it."],
+      ["Position", "What we would hold, and what it entitles us to."],
+      ["Why now", "What is about to change: a launch, an unlock, a new fee."],
+      ["What breaks it", "The biggest risk, named out loud."],
+      ["Size and exit", "How much of the portfolio, and what would make us leave."]
+    ],
+    "url": "bcfintech.org/events",
+    "investing": true
+  },
+  {
+    "id": "what-an-unlock-does",
+    "source": "FOBC slides, October 19, 2026, slide 6",
+    "title": "What a token unlock does",
+    "line": "Many tokens start trading with most of their supply still locked.",
+    "steps": [
+      ["Trading now", "Say 20% of a token’s supply trades today."],
+      ["Still locked", "The other 80% is released to others over time."],
+      ["Each unlock", "More tokens split the same total, so each is a smaller part."],
+      ["What we ask", "When do they unlock, how many, and who receives them?"]
+    ],
+    "url": "bcfintech.org/events",
+    "investing": true
+  }
+]

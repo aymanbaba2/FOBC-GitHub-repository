@@ -1,0 +1,40 @@
+{
+ "type": "explainer",
+ "series": "How it works",
+ "title": "What the Next Decade of Payments Means for Every Bank, Startup, and Student",
+ "line": "Every position in FOBC’s portfolio starts as a student’s idea.",
+ "steps": [
+  {
+   "n": 1,
+   "title": "Find an idea",
+   "text": "Read, listen, and write down what you think other people are missing."
+  },
+  {
+   "n": 2,
+   "title": "Build the deck",
+   "text": "Say what the asset is, why it matters, what could go wrong, and what would change your mind."
+  },
+  {
+   "n": 3,
+   "title": "Practice",
+   "text": "Bring it to a pitch review."
+  },
+  {
+   "n": 4,
+   "title": "Present to the Committee",
+   "text": "The Investment Committee asks questions, and you answer them with evidence rather than excitement."
+  },
+  {
+   "n": 5,
+   "title": "Vote",
+   "text": "The Investment Committee and Executive Board vote on it."
+  },
+  {
+   "n": 6,
+   "title": "Report",
+   "text": "It is priced live on our website, up or down."
+  }
+ ],
+ "url": "bcfintech.org/portfolio",
+ "disclaimer": "Educational portfolio. Not investment advice."
+}

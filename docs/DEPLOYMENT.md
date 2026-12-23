@@ -26,7 +26,7 @@ Production. Then revert the pull request on GitHub, so `main` matches.
   updated" with the time. The DormDAO rank appears only in the top five.
 - `/events`, `/events#materials`, `/team`, `/join`, `/chat`, and an unknown address (the 404 page).
 - `/home/` goes to `/`; `/about` goes to `/join#membership`; `/events.html` goes to `/events`.
-- `/sheet/Code.gs` and `/docs/PRODUCT.md` are 404: only `public/` is served.
+- `/sheet/Code.gs`, `/docs/PRODUCT.md`, and `/fobc-brand-kit/README.md` are 404: only `public/` is served.
 - The Index opens from the header on every page, and back and forward work.
 - Paste a link into a chat: the new preview picture appears.
 - Send no forms. They reach the club's real Sheet.

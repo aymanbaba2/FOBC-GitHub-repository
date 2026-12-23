@@ -1,0 +1,26 @@
+{
+ "type": "recap",
+ "series": "What we covered",
+ "kind": "Pitch review",
+ "title": "Pitch Review: Bring Your Team’s Idea",
+ "date": {
+  "iso": "2026-10-26",
+  "weekday": "Monday",
+  "month": "October",
+  "day": "26",
+  "year": "2026",
+  "short": "Mon, Oct 26",
+  "long": "Monday, October 26"
+ },
+ "takeaways": [
+  "The five parts of a pitch",
+  "The questions to have answers for",
+  "How the practice-pitch format works"
+ ],
+ "photo": "stress/test-photo.png",
+ "materials": {
+  "text": "Slides",
+  "url": "bcfintech.org/events"
+ },
+ "next": null
+}

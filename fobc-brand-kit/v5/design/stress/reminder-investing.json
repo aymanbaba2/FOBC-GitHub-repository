@@ -1,0 +1,35 @@
+{
+ "type": "reminder",
+ "series": "Tomorrow",
+ "when": "tomorrow",
+ "kind": "Workshop",
+ "title": "Your Chance to Invest $100K+: Pitch Teams",
+ "accent": null,
+ "date": {
+  "iso": "2026-12-07",
+  "weekday": "Monday",
+  "month": "December",
+  "day": "7",
+  "year": "2026",
+  "short": "Mon, Dec 7",
+  "long": "Monday, December 7"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": {
+  "room": "Devlin 026",
+  "building": "Devlin Hall",
+  "text": "Devlin 026"
+ },
+ "line": "Form a team, pick an asset, and learn what the Investment Committee will ask.",
+ "speaker": null,
+ "open": "Open to every BC student",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ },
+ "disclaimer": "Educational portfolio. Not investment advice."
+}

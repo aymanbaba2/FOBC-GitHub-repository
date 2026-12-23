@@ -1,0 +1,34 @@
+{
+ "type": "reminder",
+ "series": "Tomorrow",
+ "when": "tomorrow",
+ "kind": "General meeting",
+ "title": "What the Next Decade of Payments Means for Every Bank, Startup, and Student",
+ "accent": null,
+ "date": {
+  "iso": "2026-12-07",
+  "weekday": "Monday",
+  "month": "December",
+  "day": "7",
+  "year": "2026",
+  "short": "Mon, Dec 7",
+  "long": "Monday, December 7"
+ },
+ "time": {
+  "start": "5:30 PM",
+  "end": "6:30 PM",
+  "text": "5:30–6:30 PM ET"
+ },
+ "place": {
+  "room": "Devlin 026",
+  "building": "Devlin Hall",
+  "text": "Devlin 026"
+ },
+ "line": "The threats AI poses to the cryptography that secures wallets, banks, and the internet, and what P vs NP actually asks.",
+ "speaker": null,
+ "open": "Open to every BC student",
+ "cta": {
+  "text": "RSVP",
+  "url": "bcfintech.org/events"
+ }
+}

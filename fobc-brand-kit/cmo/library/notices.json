@@ -1,0 +1,12 @@
+{
+  "see-you-in-january": {
+    "title": "See you in January",
+    "line": "That’s the semester. New meeting times for spring are coming soon. Join the chat to hear first.",
+    "cta": { "text": "Join the chat", "url": "bcfintech.org/chat" }
+  },
+  "dates-are-up": {
+    "title": "Spring dates are up",
+    "line": "The semester’s first meetings are on the Events page. Every one is open to every BC student.",
+    "cta": { "text": "Events", "url": "bcfintech.org/events" }
+  }
+}
