@@ -1,0 +1,100 @@
+{
+  "readAt": "2026-12-23T21:58:55.402Z",
+  "invested": 103893.64606732,
+  "investedEth": 40,
+  "opened": "2024-10-01",
+  "standing": {
+    "rank": 3,
+    "schools": 17
+  },
+  "positions": [
+    {
+      "ticker": "ETH",
+      "name": "Ethereum",
+      "id": "ethereum",
+      "tokens": 6.8842120000000016,
+      "costEth": 6.8842120000000016,
+      "entry": 2597.341151683,
+      "opened": "2024-10-01",
+      "lots": 1,
+      "sheetPrice": 1515.38
+    },
+    {
+      "ticker": "GRASS",
+      "name": "Grass",
+      "id": "grass",
+      "tokens": 5280.361096,
+      "costEth": 5,
+      "entry": 3.338344215,
+      "opened": "2024-11-26",
+      "lots": 1,
+      "sheetPrice": 0.307096
+    },
+    {
+      "ticker": "SOL",
+      "name": "Solana",
+      "id": "solana",
+      "tokens": 72.16951,
+      "costEth": 5,
+      "entry": 175.0791031,
+      "opened": "2024-10-30",
+      "lots": 1,
+      "sheetPrice": 58.73
+    },
+    {
+      "ticker": "TAO",
+      "name": "Bittensor",
+      "id": "bittensor",
+      "tokens": 35.885688,
+      "costEth": 4.749863819,
+      "entry": 352.272586,
+      "opened": "2025-02-12",
+      "lots": 1,
+      "sheetPrice": 167.87
+    },
+    {
+      "ticker": "ENA",
+      "name": "Ethena",
+      "id": "ethena",
+      "tokens": 57196.549,
+      "costEth": 8,
+      "entry": 0.35789533727306794,
+      "opened": "2025-02-10",
+      "lots": 2,
+      "sheetPrice": 0.125658
+    },
+    {
+      "ticker": "HYPE",
+      "name": "Hyperliquid",
+      "id": "hyperliquid",
+      "tokens": 587.5794999999999,
+      "costEth": 4.250036165580494,
+      "entry": 15.378293969999998,
+      "opened": "2025-03-06",
+      "lots": 1,
+      "sheetPrice": 67.58
+    },
+    {
+      "ticker": "SOLO",
+      "name": "Solomon",
+      "id": "solomon",
+      "tokens": 10446.574,
+      "costEth": 3,
+      "entry": 0.707892,
+      "opened": "2026-10-14",
+      "lots": 1,
+      "sheetPrice": 0.424104
+    },
+    {
+      "ticker": "DRV",
+      "name": "Derive",
+      "id": "derive",
+      "tokens": 28940.01,
+      "costEth": 4.72,
+      "entry": 0.386147758760277,
+      "opened": "2026-10-14",
+      "lots": 1,
+      "sheetPrice": 0.338525
+    }
+  ]
+}

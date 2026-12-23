@@ -8,11 +8,11 @@ web
 
 ## Stack
 
-Static HTML, CSS, and JavaScript; self-hosted GSAP/ScrollTrigger on Home.
-Cloudflare Pages hosts `public/` directly. That folder is both the editable
-website and the upload directory. No build, frontend framework, or application server.
-Join and club-owned RSVP submissions use a separately deployed Google Apps
-Script backend; `sheet/Code.gs` is its maintained source.
+Static HTML, CSS, and JavaScript with no framework or library. Home's scroll story is
+plain WebGL2. Vercel serves `public/` as it stands; one script stamps the shared header,
+footer, and events into the pages before a commit. One serverless function, `/api/book`,
+feeds the portfolio. Join and club-owned RSVP submissions use a separately deployed
+Google Apps Script backend; `sheet/Code.gs` is its maintained source.
 
 ## Users and purpose
 
@@ -24,10 +24,9 @@ The primary path is Home → Events/RSVP or Join. Events contains Upcoming and
 Materials views. Navigation is the Index (Learn, Invest, People, Join) on every
 screen size; there is no separate phone bar.
 
-Home features the earliest confirmed upcoming event; publishers update the two
-pages and Home's Learn column together using EVENT_GUIDE.md. There is no
-automatic rollover. The mobile event badge derives its month and day from the
-existing event date's time element; it is not a second editorial date source.
+Home and the Index feature the earliest confirmed upcoming event. An event is one entry
+in `site/site.json`; its card, RSVP form, and every mention leave the site by themselves
+when it ends (EVENT_GUIDE.md).
 
 ## Product truth
 
@@ -43,28 +42,25 @@ interests, not sponsorship. Club-owned event forms require explicit Sheet routin
 
 ## Brand and interaction commitments
 
-Brand system v4: Boston College maroon and gold on ivory paper, set like a fund letter;
-Source Serif 4, Geist, and Geist Mono. The logo is always the full-color artwork.
+Boston College maroon and gold on ivory paper, set like a fund letter; Source Serif 4,
+Geist, and Geist Mono. The club adopted brand v5 and its block-letter logo on December 23,
+2026; the logo is never redrawn, recolored, or joined to Boston College's own marks.
 Home opens with a scroll story (pixel Earth → Boston → Chestnut Hill campus →
 the live book as bars), followed by a four-column index (Learn, Invest, People, Join) that doubles as the
 site navigation. The live book (DormDAO sheet composition, CoinGecko prices) is
-on `portfolio.html`. Mobile keeps the same
-order with compact type and the pocket-guide navigation.
+on `portfolio.html`. Mobile keeps the same order with compact type.
 See DESIGN.md for layout details.
 
 Destinations: Home, Events, Portfolio, Team, Chat, Join (About was folded into
 Events and Join). Keep keyboard access, visible focus, reduced motion, and useful
-no-script fallbacks (the header's plain link list). Biography, Holdings, and slide-preview disclosures progressively
-enhance mobile content; without JavaScript, their content remains expanded and
+no-script fallbacks (the header's plain link list). Biography and slide-preview disclosures
+progressively enhance mobile content; without JavaScript, their content remains expanded and
 direct resource links stay usable.
 
-Load portfolio prices near view on desktop and when Holdings opens on mobile.
-The seven semantic holdings rows in Home are the shared source for desktop and
-mobile rendering; preserve quantities, totals, and unavailable-price feedback.
-Load Slides when Materials opens on desktop, and only when the individual
-preview opens in the active Materials view on mobile. Private club materials
-must not enter the public bundle.
+Portfolio figures always say how old they are. The page paints the last saved figures with
+their date and replaces them when live ones arrive; a slow source never leaves a blank or an
+undated number. Slides load only when someone opens them. Private club materials must not
+enter the public bundle.
 
-The mobile implementation is scoped below 768px. Desktop geometry was unchanged
-in 16 comparison cases during verification. Real-phone testing remains outstanding;
+The mobile implementation is scoped below 768px. Real-phone testing remains outstanding;
 browser checks do not establish physical-device keyboard or safe-area behavior.

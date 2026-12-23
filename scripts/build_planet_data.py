@@ -8,7 +8,8 @@ OSM data © OpenStreetMap contributors, ODbL.
 
 Usage:
   python3 scripts/build_planet_data.py <ne50> <ne10> <osm_campus> <osm_water> public/assets/data
-Writes earth.json, boston.json, campus.json.
+Writes earth.js, boston.json, campus.json. The globe is on screen first, so its data loads as a
+script beside story.js; Safari downloads a preloaded JSON file twice.
 """
 import base64
 import json
@@ -70,7 +71,7 @@ for key, n in (("desktop", 42000), ("mobile", 18000)):
         py = min(1799, int((90 - lat) / 180 * 1800))
         flags.append(world.getpixel((px, py)) == 1)
     earth[key] = {"n": n, "land": bits(flags), "count": sum(flags)}
-json.dump(earth, open(out / "earth.json", "w"), separators=(",", ":"))
+(out / "earth.js").write_text("window.FOBCEarth=" + json.dumps(earth, separators=(",", ":")) + ";\n")
 
 
 # ---- Boston: land grid with OSM water carved out. ----

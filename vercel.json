@@ -5,6 +5,7 @@
   "installCommand": "",
   "outputDirectory": "public",
   "cleanUrls": true,
+  "functions": { "api/book.js": { "maxDuration": 30 } },
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
@@ -28,12 +29,23 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/assets/(fonts|vendor)/(.*)",
+      "source": "/assets/fonts/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/assets/(data|brand|logos|team|materials)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/((?!assets/|api/|.*\\.).*)",
+      "headers": [{ "key": "Speculation-Rules", "value": "\"/prefetch.json\"" }]
+    },
+    {
+      "source": "/prefetch.json",
+      "headers": [
+        { "key": "Content-Type", "value": "application/speculationrules+json" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
     },
     {
       "source": "/assets/materials/(.*)\\.pdf",
