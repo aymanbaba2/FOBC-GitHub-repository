@@ -1,113 +1,143 @@
 // FOBC live book.
-// /api/book (api/book.js) reads the DormDAO sheet and CoinGecko server-side, merges lots
-// per ticker, and caches for a minute; this file only fetches it and renders. The snapshot
-// stamped into the page (#book-snapshot, refreshed by `node scripts/build-site.mjs
-// --refresh-snapshot`) paints first and stands in if the API is unreachable.
-// Publishes window.FOBCBook (a Promise) and dispatches "fobc:book" on window.
+// /api/book (api/book.js) reads the DormDAO sheet and CoinGecko server-side and works out every
+// figure; this file fetches it and prints it. The snapshot stamped into the page (#book-snapshot,
+// refreshed by `node scripts/build-site.mjs --refresh-snapshot`) is the same shape: it paints
+// first and stands in, with its date, if the API can't be reached.
+// Every percentage is measured in ETH, the book's benchmark. Dollars are only a price or a value.
+// Publishes window.FOBCBook (a Promise with .fmt, .kind, .snapshot and .current) and dispatches
+// "fobc:book" on window every time fresher figures arrive.
 (() => {
-  const SHOW_RANK_AT_OR_ABOVE = 5;
   const snapshot = JSON.parse(document.getElementById("book-snapshot")?.textContent || "null");
 
-  // Pure, exposed for testing: FOBCBook.compute(book). Mirrors compute() in api/_lib/book-source.js.
-  function compute(book) {
-    const positions = book.positions.map(p => ({ ...p, value: p.tokens * p.price, roi: p.entry > 0 ? p.price / p.entry - 1 : null }));
-    const nav = positions.reduce((sum, p) => sum + p.value, 0);
-    positions.forEach(p => { p.weight = nav > 0 ? p.value / nav : 0; });
-    positions.sort((a, b) => b.value - a.value);
-    const ret = nav / book.invested - 1;
-    const bench = book.ethEntry > 0 && book.ethNow ? book.ethNow / book.ethEntry - 1 : null;
-    const outperformance = bench == null ? null : (1 + ret) / (1 + bench) - 1;
-    const others = book.others || [];
-    const rank = others.length ? 1 + others.filter(r => r > ret).length : null;
-    return {
-      positions, nav, ret, bench, outperformance, invested: book.invested, opened: book.opened,
-      rank, schools: rank ? others.length + 1 : null,
-      showRank: rank != null && rank <= SHOW_RANK_AT_OR_ABOVE,
-      showOutperformance: outperformance != null && outperformance > 0,
-      live: !!book.live, asOf: book.asOf,
-    };
-  }
+  // ---------- Figures ----------
+  // The same rules as scripts/lib/format.mjs (a test compares them): one decimal on every
+  // percentage, four on prices under a dollar, and a true minus sign.
+  const nf = options => { const f = new Intl.NumberFormat("en-US", options); return n => f.format(n).replace(/-/g, "−"); };
+  const dollars = digits => ({ style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const usd2 = nf(dollars(2)), usd4 = nf(dollars(4));
+  const units2 = nf({ maximumFractionDigits: 2 }), units4 = nf({ maximumFractionDigits: 4 });
+  const fmt = {
+    usd: nf(dollars(0)),
+    pct: nf({ style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" }),
+    price: n => (n < 1 ? usd4 : usd2)(n),
+    units: n => (n < 100 ? units4 : units2)(n),
+    eth: nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 }), // an amount of ETH; the page adds the unit
+    share: w => `${(w * 100).toFixed(1)}%`,
+  };
 
+  // ---------- Loading ----------
+  const age = book => Date.now() - Date.parse(book.asOf);
   async function load() {
-    const res = await fetch("/api/book", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(9000) });
+    const res = await fetch("/api/book", { headers: { accept: "application/json" }, signal: AbortSignal.timeout?.(25000) });
     if (!res.ok) throw new Error(`book ${res.status}`);
     const book = await res.json();
-    if (!Array.isArray(book.positions) || !(book.invested > 0)) throw new Error("book shape");
-    return compute(book);
+    // An answer without its ETH figures (an old copy, say) is turned down: its percentages would
+    // be dollar ones, and the dated snapshot is better than that.
+    if (!Array.isArray(book.positions) || !(book.nav > 0) || !(book.investedEth > 0)) throw new Error("book shape");
+    return book;
+  }
+  let current = null;
+  function use(book) {
+    if (current && Date.parse(book.asOf) <= Date.parse(current.asOf)) return current;
+    current = api.current = book;
+    render(book);
+    window.dispatchEvent(new CustomEvent("fobc:book", { detail: book }));
+    return book;
+  }
+  // ---------- Keeping up ----------
+  // The edge has new prices every minute, so an open page asks once a minute for as long as it is
+  // in view. After a quiet spell the edge answers with its last copy, which can be hours old, while
+  // it fetches the next: that one is shown, dated, and asked about again within seconds.
+  const MINUTE = 60e3, SOON = [5e3, 10e3, 20e3];
+  let tries = 0, timer = 0;
+  function refresh() {
+    clearTimeout(timer);
+    return load().then(use).finally(() => {
+      const late = !current || age(current) > 3 * MINUTE;
+      if (!late) tries = 0;
+      timer = setTimeout(() => { timer = 0; if (!document.hidden) refresh().catch(() => {}); }, late && tries < SOON.length ? SOON[tries++] : MINUTE);
+    });
   }
 
-  const promise = load().then(book => { window.dispatchEvent(new CustomEvent("fobc:book", { detail: book })); return book; });
-  window.FOBCBook = Object.assign(promise, { compute, snapshot });
-
-  // ---------- Rendering ----------
-  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  const usd2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
-  const usdSigned = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0, signDisplay: "always" });
-  const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
-  const units = new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 });
-  const price = p => p < 1 ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 4 }).format(p) : usd2.format(p);
-  const month = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  // ---------- Printing ----------
   const set = (sel, text) => document.querySelectorAll(sel).forEach(el => { el.textContent = text; });
-  const sign = n => n >= 0 ? "is-up" : "is-down";
+  const sign = n => (n == null || fmt.pct(n) === "0.0%" ? "" : n > 0 ? "is-up" : "is-down"); // ETH, always 0.0%, is neither
+  const kind = p => (p.ticker === "ETH" || p.roi == null ? "is-eth" : p.roi < 0 ? "is-loss" : "is-gain"); // the posts' colors: gold gained on ETH, maroon lost to it, stone is ETH
+  const month = iso => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const gain = n => (n == null ? "—" : fmt.pct(n)), eth = n => (n == null ? "—" : fmt.eth(n));
+  const chg = (p, cls) => (p.change24h == null ? "" : `<span class="${cls} ${sign(p.change24h)}">${fmt.pct(p.change24h)}</span>`);
+  const date = (t, options) => new Date(t).toLocaleDateString("en-US", options);
 
+  function asOf(book) {
+    if (book.live && age(book) < 15 * 60e3) return `Prices live from CoinGecko · updated ${new Date(book.asOf).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`;
+    return `Prices as of ${date(book.asOf, { month: "long", day: "numeric", year: "numeric" })}`;
+  }
   function render(book) {
-    set("[data-book=nav]", usd.format(book.nav));
-    set("[data-book=return]", pct.format(book.ret));
+    set("[data-book=start]", fmt.units(book.investedEth));
+    set("[data-book=start-usd]", fmt.usd(book.invested));
+    set("[data-book=nav]", eth(book.navEth));
+    set("[data-book=nav-usd]", fmt.usd(book.nav));
+    set("[data-book=return]", gain(book.ret));
+    document.querySelectorAll("[data-book=return]").forEach(el => { el.classList.remove("is-up", "is-down"); if (sign(book.ret)) el.classList.add(sign(book.ret)); });
     set("[data-book=since]", month(book.opened));
     set("[data-book=count]", String(book.positions.length));
-    set("[data-book=pnl]", usdSigned.format(book.nav - book.invested));
-    // Return measured in ETH: how the book did against simply holding ETH. The mandate is to beat it.
-    set("[data-book=eth-return]", book.outperformance == null ? "—" : pct.format(book.outperformance));
-    const tint = (sel, n) => document.querySelectorAll(sel).forEach(el => { el.classList.remove("is-up", "is-down"); if (n != null) el.classList.add(sign(n)); });
-    tint("[data-book=return]", book.ret);
-    tint("[data-book=pnl]", book.nav - book.invested);
-    tint("[data-book=eth-return]", book.outperformance);
-    document.querySelectorAll("[data-book-badge=rank]").forEach(el => {
-      el.hidden = !book.showRank;
-      if (book.showRank) el.querySelector("strong").textContent = `#${book.rank} of ${book.schools}`;
+    // Our place comes from the sheet. When the sheet didn't answer, the last one printed stands.
+    if (book.rank != null || book.sheetLive) document.querySelectorAll("[data-book-badge=rank]").forEach(el => {
+      el.hidden = book.rank == null;
+      if (book.rank != null) el.querySelector("strong").textContent = `#${book.rank} of ${book.schools}`;
     });
-    document.querySelectorAll("[data-book-badge=bench]").forEach(el => {
-      el.hidden = !book.showOutperformance;
-      if (book.showOutperformance) el.querySelector("strong").textContent = pct.format(book.outperformance);
-    });
-    set("[data-book=asof]", book.live
-      ? `Prices live from CoinGecko · ${new Date(book.asOf).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`
-      : `Prices as of ${new Date(book.asOf).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} (live prices unavailable)`);
+    set("[data-book=asof]", asOf(book));
+    // Home: "priced live", or "priced December 23" when the figures aren't.
+    set("[data-book=when]", age(book) < 864e5 ? "live" : date(book.asOf, { month: "long", day: "numeric" }));
 
     const alloc = document.querySelector("#book-allocation");
-    if (alloc) alloc.innerHTML = book.positions.map((p, i) => `<span style="flex-grow:${(p.weight * 1000).toFixed(0)}" class="alloc-${i % 3}"><b>${p.ticker}</b><i>${(p.weight * 100).toFixed(1)}%</i></span>`).join("");
+    if (alloc) alloc.innerHTML = book.positions.map(p => `<span style="flex-grow:${(p.weight * 1000).toFixed(1)}" class="${kind(p)}" title="${p.name}: ${fmt.share(p.weight)}"><b>${p.ticker}</b><i>${fmt.share(p.weight)}</i></span>`).join("");
+    alloc?.setAttribute("aria-label", `Allocation by position: ${book.positions.map(p => `${p.ticker} ${fmt.share(p.weight)}`).join(", ")}`);
 
     const body = document.querySelector("#book-body");
     if (body) body.innerHTML = book.positions.map(p => `<tr>
-      <th scope="row"><span class="ticker">${p.ticker}</span><span class="asset-name">${p.name}</span><span class="weight-bar" aria-hidden="true"><i style="width:${(p.weight * 100).toFixed(1)}%"></i></span></th>
-      <td class="num">${units.format(p.tokens)}</td>
-      <td class="num">${price(p.price)}${p.change24h == null ? "" : `<span class="chg ${sign(p.change24h)}">${pct.format(p.change24h)}</span>`}</td>
-      <td class="num">${price(p.entry)}</td>
-      <td class="num ${p.roi == null ? "" : sign(p.roi)}">${p.roi == null ? "—" : pct.format(p.roi)}</td>
-      <td class="num">${usd.format(p.value)}<span class="asset-name">${(p.weight * 100).toFixed(1)}%</span></td>
+      <th scope="row"><span class="ticker">${p.ticker}</span><span class="asset-name">${p.name}</span><span class="weight-bar" aria-hidden="true"><i style="width:${fmt.share(p.weight)}"></i></span></th>
+      <td class="num">${fmt.units(p.tokens)}</td>
+      <td class="num">${fmt.price(p.price)}${chg(p, "chg")}</td>
+      <td class="num">${eth(p.costEth)}<span class="asset-name">at ${fmt.price(p.entry)}</span></td>
+      <td class="num">${eth(p.valueEth)}<span class="asset-name">${fmt.usd(p.value)} · ${fmt.share(p.weight)}</span></td>
+      <td class="num ${sign(p.roi)}">${gain(p.roi)}</td>
     </tr>`).join("");
-    set("#book-total", usd.format(book.nav));
 
     const list = document.querySelector("#mobile-book-list");
     if (list) list.innerHTML = book.positions.map(p => `<li>
-      <div class="mobile-asset-heading"><span><strong>${p.ticker}</strong><span>${p.name}</span></span><strong>${usd.format(p.value)}</strong></div>
-      <dl><div><dt>Price</dt><dd>${price(p.price)}</dd></div><div><dt>ROI</dt><dd class="${p.roi == null ? "" : sign(p.roi)}">${p.roi == null ? "—" : pct.format(p.roi)}</dd></div></dl>
+      <div class="mobile-asset-heading"><span><strong>${p.ticker}</strong><span>${p.name} · ${fmt.share(p.weight)}</span></span><span><strong class="${sign(p.roi)}">${gain(p.roi)}</strong><span>in ETH</span></span></div>
+      <dl><div><dt>Price</dt><dd>${fmt.price(p.price)}</dd></div><div><dt>Cost</dt><dd>${eth(p.costEth)} ETH</dd></div><div><dt>Value</dt><dd>${eth(p.valueEth)} ETH</dd></div></dl>
     </li>`).join("");
     document.querySelector("#book-content")?.classList.add("has-mobile-rows");
-    set("#mobile-book-total", usd.format(book.nav));
 
     const tape = document.querySelector("#tape-track");
     if (tape) {
-      const items = book.positions.map(p => `<li><span class="t-sym">${p.ticker}</span><span class="t-px">${price(p.price)}</span>${p.change24h == null ? "" : `<span class="t-chg ${sign(p.change24h)}">${pct.format(p.change24h)}</span>`}<span class="t-name">ROI ${p.roi == null ? "—" : pct.format(p.roi)}</span></li>`).join("");
+      const items = book.positions.map(p => `<li><span class="t-sym">${p.ticker}</span><span class="t-px">${fmt.price(p.price)}</span>${chg(p, "t-chg")}<span class="t-name">ROI ${gain(p.roi)} in ETH</span></li>`).join("");
       tape.innerHTML = items + items.replace(/<li>/g, '<li aria-hidden="true">');
-      tape.closest(".tape")?.classList.toggle("tape-moving", !matchMedia("(prefers-reduced-motion: reduce)").matches);
     }
   }
-  // Paint the stamped snapshot at once so every element is present on first load; the
-  // live book replaces it when it arrives.
-  if (snapshot) {
-    render(compute({ ...snapshot, live: false }));
-    set("[data-book=asof]", "Updating live prices…");
+
+  // The tape loops for as long as the page is open, so it can be stopped: by hovering, or for good.
+  const tape = document.querySelector(".tape");
+  if (tape && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    tape.classList.add("tape-moving");
+    const pause = document.createElement("button");
+    pause.type = "button";
+    pause.className = "tape-pause";
+    const label = paused => { pause.setAttribute("aria-label", paused ? "Play the price tape" : "Pause the price tape"); tape.classList.toggle("tape-paused", paused); };
+    label(false);
+    pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg>';
+    pause.addEventListener("click", () => label(!tape.classList.contains("tape-paused")));
+    tape.append(pause);
   }
-  promise.then(render).catch(() => { if (snapshot) render(compute({ ...snapshot, live: false })); });
+
+  if (snapshot) render(snapshot);
+  const api = refresh();
+  window.FOBCBook = Object.assign(api, { fmt, kind, snapshot });
+  api.catch(() => { /* the dated snapshot stands */ });
+  // Back to a tab left open for more than a minute: the prices are brought up to date at once.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !timer) { tries = 0; refresh().catch(() => {}); }
+  });
 })();

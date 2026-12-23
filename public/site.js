@@ -1,56 +1,65 @@
-// FOBC navigation: the Index.
-// The header's plain link list is the no-JS fallback; with JS it becomes an "Index" button
-// that opens a full-screen, four-column index (Learn · Invest · People · Join).
-// Each column fills with maroon from its base on hover, like the bars at the end of Home's story.
+// ---------- Events roll over by themselves ----------
+// Pages are stamped with every upcoming event and its end time (site/site.json → upcoming), so a
+// finished one drops out without a new deploy. "Tonight" and "tomorrow" are Boston days, worked
+// out when the page is read. events.js uses the same two helpers.
+window.FOBCEvents = (() => {
+  const day = t => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(t);
+  return {
+    over: ends => Date.parse(ends) <= Date.now(),
+    rsvp(starts, label) {
+      const on = starts.slice(0, 10);
+      if (on === day(Date.now())) return Number(starts.slice(11, 13)) >= 17 ? "RSVP for tonight" : "RSVP for today";
+      return on === day(Date.now() + 864e5) ? "RSVP for tomorrow" : label;
+    },
+  };
+})();
+
+// ---------- Navigation: the Index ----------
+// The header's plain link list is the no-JS fallback; with JS the stamped "Index" button opens a
+// full-screen, four-column index (Learn · Invest · People · Join). Each column fills with maroon
+// from its base on hover, like the bars at the end of Home's story.
 (() => {
   const ARROW = '<svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
   // The columns are stamped into every page from site/site.json (scripts/build-site.mjs),
   // so the overlay and Home's "Where to next." always agree.
-  let INDEX = [];
-  try { INDEX = JSON.parse(document.getElementById("site-nav")?.textContent || "{}").columns || []; } catch { /* keep the plain header links */ }
+  let nav = {};
+  try { nav = JSON.parse(document.getElementById("site-nav")?.textContent || "{}"); } catch { /* keep the plain header links */ }
   const header = document.querySelector(".site-header");
-  if (!header || !INDEX.length) return;
-  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1, signDisplay: "always" });
+  const toggle = header?.querySelector(".index-toggle");
+  if (!toggle || !nav.columns?.length) return;
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  // The Learn column carries the first event that hasn't finished.
+  const next = nav.events?.find(e => !FOBCEvents.over(e.ends));
+  const INDEX = nav.columns.map(c => (c.next && next
+    ? { ...c, label: next.label, detail: next.title, links: [[next.starts ? FOBCEvents.rsvp(next.starts, next.cta) : next.cta, next.href], ...c.links] } : c));
+  // Clean URLs: /events, /events.html and /events/ all mean the Events page.
+  const current = "/" + location.pathname.replace(/\.html$/, "").replace(/^\/|\/$/g, "").replace(/^index$/, "");
+  const detail = c => `<p class="index-detail"><span>${esc(c.label)}</span><strong${c.live ? " data-index-live" : ""}>${esc(c.detail)}</strong></p>
+        <ul class="index-links">${c.links.map(([t, h]) => `<li><a href="${h}"${h === current ? ' aria-current="page"' : ""}><span>${esc(t)}</span>${ARROW}</a></li>`).join("")}</ul>`;
 
-  // Header controls.
-  const live = document.createElement("a");
-  live.className = "header-live";
-  live.href = "/portfolio";
-  const toggle = document.createElement("button");
-  toggle.type = "button";
-  toggle.className = "index-toggle";
-  toggle.setAttribute("aria-haspopup", "dialog");
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-controls", "site-index");
-  toggle.innerHTML = '<span class="index-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Index</span>';
-  const join = document.createElement("a");
-  join.className = "header-join";
-  join.href = "/join";
-  join.innerHTML = `<span>Join</span>${ARROW}`;
-  header.append(live, toggle, join);
+  // Home's own copy of the column was stamped when the site was built: bring it up to date.
+  const learn = document.querySelector(".home-index [data-next]");
+  if (learn && nav.events?.length) {
+    learn.querySelectorAll(".index-detail, .index-links").forEach(el => el.remove());
+    learn.insertAdjacentHTML("beforeend", detail(INDEX.find(c => c.next)));
+  }
 
-  // Overlay.
   const overlay = document.createElement("div");
   overlay.className = "site-index dark";
   overlay.id = "site-index";
   overlay.setAttribute("role", "dialog");
   overlay.setAttribute("aria-modal", "true");
   overlay.setAttribute("aria-label", "Site index");
-  // Clean URLs: /events, /events.html and /events/ all mean the Events page.
-  const current = "/" + location.pathname.replace(/\.html$/, "").replace(/^\/|\/$/g, "").replace(/^index$/, "");
-  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   overlay.innerHTML = `
     <div class="site-index-head">
-      <a class="brand" href="/" aria-label="FOBC, Fintech of Boston College, home"><img src="assets/brand/logo.svg" alt="" width="38" height="38"><span>FOBC</span></a>
+      ${header.querySelector(".brand").outerHTML}
       <button type="button" class="site-index-close"><span>Close</span><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <ul class="index-grid">${INDEX.map(c => `
       <li class="index-col">
         <span class="index-num">${c.n}.</span>
         <h2><a href="${c.href}">${esc(c.title)}</a></h2>
-        <p class="index-detail"><span>${esc(c.label)}</span><strong${c.live ? ' data-index-live' : ""}>${esc(c.detail)}</strong></p>
-        <ul class="index-links">${c.links.map(([t, h]) => `<li><a href="${h}"${h.split("#")[0] === current ? ' aria-current="page"' : ""}><span>${esc(t)}</span>${ARROW}</a></li>`).join("")}</ul>
+        ${detail(c)}
       </li>`).join("")}
     </ul>
     <div class="site-index-foot"><a href="/">Home</a><span>Fintech of Boston College · Chestnut Hill, Massachusetts</span></div>`;
@@ -70,6 +79,7 @@
     overlay.querySelector(".site-index-close").focus();
   }
   function close() {
+    if (!overlay.classList.contains("is-open")) return;
     overlay.classList.remove("is-open");
     document.documentElement.classList.remove("index-open");
     toggle.setAttribute("aria-expanded", "false");
@@ -91,22 +101,18 @@
   });
 
   // Live NAV wherever the book is loaded (Home and Portfolio); elsewhere the static detail stands.
+  const live = header.querySelector(".header-live");
   window.addEventListener("fobc:book", ({ detail: book }) => {
-    live.innerHTML = `NAV <strong>${usd.format(book.nav)}</strong> <span class="${book.ret >= 0 ? "is-up" : "is-down"}">${pct.format(book.ret)}</span><span class="visually-hidden">, DormDAO portfolio</span>`;
-    live.classList.add("has-data");
+    const { eth, pct } = window.FOBCBook.fmt;
+    if (!(book.navEth > 0) || book.ret == null) return;
+    if (live) {
+      live.innerHTML = `NAV <strong>${eth(book.navEth)} ETH</strong> <span class="${book.ret >= 0 ? "is-up" : "is-down"}">${pct(book.ret)}</span><span class="visually-hidden">, DormDAO portfolio, measured in ETH</span>`;
+      live.classList.add("has-data");
+    }
     document.querySelectorAll("[data-index-live]").forEach(el => {
-      el.innerHTML = `<span class="figure">${usd.format(book.nav)}</span> NAV, ${pct.format(book.ret)} since ${new Date(book.opened + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}`;
+      el.innerHTML = `<span class="figure">${eth(book.navEth)} ETH</span>, ${book.ret >= 0 ? "up" : "down"} ${pct(Math.abs(book.ret)).replace("+", "")} since ${new Date(book.opened + "T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" })}`;
     });
   });
-
-  // About: highlight the clause in view in the contents.
-  const toc = [...document.querySelectorAll(".prospectus-toc a")];
-  if (toc.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) toc.forEach(a => a.classList.toggle("is-current", a.hash === "#" + e.target.id));
-    }), { rootMargin: "-30% 0px -60% 0px" });
-    document.querySelectorAll(".clause").forEach(c => io.observe(c));
-  }
 
   // Team: board counts follow the cards.
   const officers = document.querySelector('[data-count="officers"]');
@@ -116,39 +122,35 @@
   }
 })();
 
-// Footer: the wordmark built from pixel blocks, halftoned by an ordered dither that thickens
-// toward the bottom edge, where the word bleeds off the page. It builds upward once in view;
-// blocks near the pointer turn gold. Without JS or canvas, the serif word stands in.
+// Footer: the brand's block letters built from pixels, halftoned by an ordered dither that thickens
+// toward the bottom edge they stand on. The word builds upward once in view; blocks near the
+// pointer turn gold. Without JS or canvas, the drawing it is made from stands in.
 (() => {
   const mark = document.querySelector(".footer-mark");
   const canvas = mark && mark.querySelector("canvas");
-  if (!canvas || !canvas.getContext) return;
+  if (!canvas || !canvas.getContext || !window.Path2D) return;
   const ctx = canvas.getContext("2d");
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + 0.5) / 16);
   const hash = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FONT = '500 100px "Source Serif 4"';
+  const svg = mark.querySelector(".footer-word"), box = svg.viewBox.baseVal, word = new Path2D(svg.querySelector("path").getAttribute("d"));
   let cells = [], W = 0, H = 0, unit = 8, colors = {}, start = still ? -Infinity : null, pointer = null, raf = 0;
 
   function layout() {
     const css = getComputedStyle(document.documentElement);
     const v = name => css.getPropertyValue(name).trim();
-    colors = { block: v("--maroon"), gold: v("--gold"), dot: v("--line-strong") };
+    colors = { block: v("--maroon"), gold: v("--lit"), dot: v("--line-strong") };
     W = mark.clientWidth;
-    if (!W) return; // not laid out yet (fonts can resolve before layout); the ResizeObserver retries
     unit = Math.max(3, Math.round(W / 150));
-    const cols = Math.ceil(W / unit);
-    ctx.font = FONT;
-    const fs = 100 * W * 0.9 / ctx.measureText("FOBC").width;
-    const rows = Math.round(0.674 * fs / unit);
+    const cols = Math.ceil(W / unit), rows = Math.round(0.271 * W / unit); // the room styles.css keeps for it
+    if (!(rows > 0)) return; // not laid out yet: the ResizeObserver tries again
     H = rows * unit;
     // Rasterize the word at one pixel per cell, then read coverage straight from the alpha channel.
     const off = document.createElement("canvas");
     off.width = cols; off.height = rows;
     const o = off.getContext("2d");
-    o.font = `500 ${fs / unit}px "Source Serif 4"`;
-    o.textAlign = "center";
-    o.fillText("FOBC", cols / 2, (0.14 * H + 0.66 * fs) / unit);
+    o.setTransform(cols * 0.9 / box.width, 0, 0, rows * 0.86 / box.height, cols * 0.05, rows * 0.14);
+    o.fill(word);
     const alpha = o.getImageData(0, 0, cols, rows).data;
     cells = [];
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
@@ -161,6 +163,7 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mark.classList.add("is-drawn");
   }
 
   function draw(now) {
@@ -182,18 +185,17 @@
   }
   const request = () => { if (!raf) raf = requestAnimationFrame(draw); };
 
-  const ready = document.fonts && document.fonts.load ? document.fonts.load(FONT) : Promise.resolve();
-  ready.catch(() => {}).then(() => {
-    layout();
-    mark.classList.add("is-drawn");
-    request();
-    if (start === null && "IntersectionObserver" in window) {
-      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start = performance.now(); request(); io.disconnect(); } }, { threshold: 0.25 });
-      io.observe(mark);
-    } else if (start === null) start = -Infinity;
-    let lastW = W;
-    if ("ResizeObserver" in window) new ResizeObserver(() => { if (mark.clientWidth !== lastW) { lastW = mark.clientWidth; layout(); request(); } }).observe(mark);
-    mark.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; request(); });
-    mark.addEventListener("pointerleave", () => { pointer = null; request(); });
-  });
+  layout();
+  request();
+  if (start === null && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { start = performance.now(); request(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(mark);
+  } else if (start === null) start = -Infinity;
+  let lastW = W;
+  if ("ResizeObserver" in window) new ResizeObserver(() => { if (mark.clientWidth !== lastW) { lastW = mark.clientWidth; layout(); request(); } }).observe(mark);
+  mark.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; request(); });
+  mark.addEventListener("pointerleave", () => { pointer = null; request(); });
 })();
+
+// Home: if the scroll story's script never arrived, let its chapters read as plain pages.
+addEventListener("load", () => { if (!window.FOBCStory) document.getElementById("story-css")?.remove(); });

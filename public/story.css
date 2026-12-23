@@ -1,0 +1,81 @@
+/* Home's scroll story, pinned: captions in a column of their own beside a framed figure that the
+   reader scrubs by scrolling. Nothing overlaps the figure.
+   Linked only where the story can run (scripting on, motion allowed), so the headline is in its
+   final place from the first paint. story.js takes this sheet off when there is no WebGL, which
+   leaves the chapters as the plain pages in styles.css. */
+.story { height: 360vh; }
+.story-stage { --edge: max(var(--gutter), calc((100vw - var(--width)) / 2)); --measure: clamp(260px, 27vw, 440px); position: sticky; top: var(--header); display: grid; grid-template-columns: calc(var(--edge) + var(--measure) + 40px) minmax(0, 1fr); height: calc(100vh - var(--header)); height: calc(100svh - var(--header)); overflow: hidden; }
+.story-figure { position: relative; display: block; grid-area: 1 / 2; margin-bottom: 52px; border: solid var(--fg); border-width: 0 0 1px 1px; background: radial-gradient(60% 55% at 50% 52%, #fffdf8 0, rgba(255, 253, 248, 0) 75%); }
+.story-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 700ms ease; }
+.story-ready .story-canvas { opacity: 1; }
+.story-fig-label { display: block; position: absolute; left: 0; top: calc(100% + 12px); margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+
+/* Captions, set like a book page: a running head at the top of the column, then every heading on
+   the same line, so nothing jumps between chapters. The space above the heading (::before) gives
+   way first when a caption is long or the window is short, so it never runs into the rail.
+   The old caption clears before the new one arrives, and one that isn't showing stays readable
+   to assistive technology. */
+.story-chapters { position: relative; grid-area: 1 / 1; container-type: size; width: auto; margin: 0; }
+.chapter { --at: 38cqh; position: absolute; left: var(--edge); top: clamp(28px, 5vh, 56px); bottom: 100px; display: flex; flex-direction: column; align-items: flex-start; width: var(--measure); padding: 0; opacity: 0; transform: translateY(14px); pointer-events: none; user-select: none; transition: opacity 200ms ease, transform 0s 200ms; }
+.chapter.is-active { opacity: 1; transform: none; pointer-events: auto; user-select: auto; transition: opacity 560ms ease 170ms, transform 760ms var(--ease) 170ms; }
+.chapter + .chapter { border-top: 0; }
+.chapter > * { order: 2; }
+.chapter::before { content: ""; order: 1; flex: 0 1 calc(var(--at) - clamp(28px, 5vh, 56px) - 32px); min-height: 18px; }
+.chapter-intro { --at: 28cqh; }
+.chapter-kicker { order: 0; align-self: stretch; margin: 0; }
+.chapter .hero-actions { margin-top: 12px; }
+.chapter h1 { font-size: clamp(2.2rem, min(4vw, 7.4vh), 4.2rem); }
+.chapter h2 { font-size: clamp(2.1rem, 3.2vw, 3.2rem); }
+.scroll-hint { display: flex; align-items: center; gap: 12px; margin-top: 44px; font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-muted); }
+.scroll-hint span { position: relative; width: 1px; height: 44px; background: var(--line-strong); overflow: hidden; }
+.scroll-hint span::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--maroon); animation: hint 1.8s var(--ease) infinite; }
+@keyframes hint { to { top: 100%; } }
+
+/* Where the reader is: a line that fills, and the five chapters, the current one by name. */
+.story-rail { display: block; position: absolute; left: var(--edge); bottom: 52px; width: var(--measure); padding-top: 12px; border-top: 1px solid var(--line-strong); font-family: var(--mono); font-size: 11.5px; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-faint); }
+.story-progress { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--maroon); transform: scaleX(0); transform-origin: left; }
+.story-rail ol { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: chapter; }
+.story-rail li { counter-increment: chapter; font-size: 0; }
+.story-rail li::before { content: counter(chapter, upper-roman) "."; font-size: 11.5px; }
+.story-rail li.is-current { font-size: 11px; font-weight: 600; color: var(--fg); }
+.story-rail li.is-current::before { margin-right: 8px; color: var(--maroon); }
+
+@media (max-width: 1000px) {
+  .story-rail ol { display: none; }
+}
+@media (min-width: 768px) and (max-height: 720px) {
+  .scroll-hint { display: none; }
+  .chapter { --at: 30cqh; }
+}
+/* A phone held sideways. */
+@media (min-width: 768px) and (max-height: 520px) {
+  .story-rail, .chapter-kicker, .story-fig-label, .badges { display: none; }
+  .story-figure { margin-bottom: 0; border-bottom: 0; }
+  .chapter { --at: 0px; top: 6px; bottom: 6px; }
+  .chapter h1, .chapter h2 { margin-bottom: 12px; font-size: 1.8rem; }
+  .chapter p:not([class]) { margin-bottom: 8px; font-size: 14.5px; line-height: 1.5; }
+  .chapter .hero-actions { margin-top: 4px; gap: 2px 24px; }
+  .chapter .btn { min-height: 44px; padding-block: 10px; }
+}
+
+/* Phones: the figure above, the captions below in a space sized by the longest of them, so none
+   is ever cut off however short the screen. */
+@media (max-width: 767px) {
+  .story { height: 340vh; }
+  .story-stage { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .story-figure { grid-area: 1 / 1; margin: 0; border-left: 0; }
+  .story-fig-label, .scroll-hint { display: none; }
+  .story-chapters { grid-area: 2 / 1; display: grid; align-items: start; container-type: normal; padding: 22px var(--gutter) calc(var(--pocket-bottom) + 14px); }
+  .chapter { position: relative; grid-area: 1 / 1; inset: auto; display: block; width: auto; }
+  .chapter::before { content: none; }
+  .chapter-kicker { margin: 0 0 12px; padding-bottom: 8px; }
+  .chapter h1 { margin-bottom: 10px; font-size: clamp(32px, 9.4vw, 44px); }
+  .chapter h2 { margin-bottom: 8px; font-size: clamp(28px, 8vw, 36px); }
+  .chapter p:not([class]) { margin-bottom: 8px; font-size: 15px; }
+  .chapter .hero-actions { margin-top: 12px; gap: 6px 20px; }
+  .chapter .hero-actions .btn { flex: 1; }
+  .badges { margin-bottom: 4px; }
+  /* The rail is one line along the foot of the figure. */
+  .story-rail { position: relative; inset: auto; grid-area: 1 / 1; align-self: end; width: auto; height: 0; padding: 0; border: 0; }
+  .story-progress { top: -2px; }
+}

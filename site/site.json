@@ -9,34 +9,25 @@
   "telegram": "https://t.me/+3tS8RvDOLqIyODAx",
   "email": "contact@bcfintech.org",
   "ogImage": "/assets/brand/og.png",
-  "ogImageAlt": "Fintech of Boston College: a pixel Earth turned toward Boston, with Chestnut Hill marked in gold.",
+  "ogImageAlt": "The world’s markets, from Chestnut Hill. Fintech of Boston College, bcfintech.org.",
   "themeColor": "#f6f2ea",
 
   "meetings": {
-    "line": "Mondays · 5:30 PM · Devlin 026",
-    "weekday": "MO",
-    "start": "17:30",
-    "end": "18:30",
-    "room": "Devlin 026",
-    "building": "Devlin Hall",
+    "line": "New meeting times for spring are coming soon",
+    "pending": {
+      "title": "New meeting times for spring are coming soon.",
+      "text": "Speakers, pitch sessions, and workshops return next semester."
+    },
     "timezone": "America/New_York"
   },
 
-  "next": {
-    "title": "Last Meeting of the Semester",
-    "date": "2026-12-07",
-    "start": "17:30",
-    "end": "18:30",
-    "room": "Devlin 026",
-    "href": "/events#last-meeting-rsvp",
-    "cta": "RSVP for tonight"
-  },
+  "upcoming": [],
 
   "index": [
     {
       "n": "I", "title": "Learn", "href": "/events",
-      "label": "Workshops & speakers",
-      "detail": "Every meeting's slides, recordings, and transcripts",
+      "label": "Spring semester",
+      "detail": "New meeting times are coming soon",
       "next": true,
       "links": [["Upcoming events", "/events"], ["Meeting materials", "/events#materials"]]
     },

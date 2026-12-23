@@ -37,7 +37,7 @@ for (const name of pages) {
     if (!target) { problems.push(`${name}: ${attr} not found: ${url}`); continue; }
     const v = url.match(/\?v=([0-9a-f]{10})\b/);
     if (v && hashOf(target) !== v[1]) problems.push(`${name}: stale ?v= on ${url} (run node scripts/build-site.mjs)`);
-    if (/\.(css|js)(\?|$)/.test(url) && !v && !url.includes("/vendor/")) problems.push(`${name}: ${url} has no content hash`);
+    if (/\.(css|js)(\?|$)/.test(url) && !v) problems.push(`${name}: ${url} has no content hash`);
   }
   for (const tag of ["og:title", "og:description", "og:image", "twitter:card", "twitter:image"]) {
     const m = html.match(new RegExp(`<meta (?:property|name)="${tag}" content="([^"]*)"`));

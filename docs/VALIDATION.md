@@ -1,5 +1,70 @@
 # Website validation
 
+What was checked, newest first. Entries from before October 12, 2026 describe designs that have since
+been replaced; they are in this file's Git history.
+
+## December 23, 2026 — speed, live prices, returns in ETH, and the new logo
+
+- Weight on a phone, first visit: Home 380 → 165 KB (scripts 172 → 26), Team 338 → 192, Events 199 → 131,
+  Portfolio 198 → 130. Load on a simulated phone (slow 4G, 4× slower CPU, median of 3): Home 2.2 → 1.2 s,
+  Team 2.1 → 1.3, Events 1.4 → 1.0, Portfolio 1.4 → 1.0. Where it came from: subset serif, 320 px
+  portraits, slide covers as images, and the Home story drawn without three.js.
+- Headlines no longer move while the page loads: the fallback font now takes the same room as the serif.
+- `/api/book` with the club's sheet slow or down: the page keeps its printed figures, and the server
+  answers from `api/_lib/book-snapshot.json` with fresh prices. Other schools' returns are not kept.
+  An answer without its ETH figures is turned down, and the printed ones stay.
+  Production answered 503 after about 7 s on two of three tries today, before this release;
+  seven more tries around 4 PM all answered.
+- Every return is now measured in ETH, the book's benchmark. Our figures match the sheet's "ROI
+  (ETH)" for all eight positions at the sheet's own prices, and the book's return within 0.1 point.
+  By that measure BC was #2 of 17 in DormDAO at 3 PM and #3 by 5 PM; the site, which follows the
+  leaderboard, had said #1, from returns in dollars. Portfolio (10 widths) and Home's chart (8), from
+  320 to 1440 px: no figure wraps or overlaps, and nothing scrolls sideways.
+- One entry in `site/site.json` makes the card, form, calendar file, structured data, and nav line. A
+  finished event leaves the page by itself; checked before, during, and after a made-up meeting.
+- RSVP and Join, with the Sheet mocked: empty forms, a dropped connection, a server error, a retry, and the
+  fields that are sent. Nothing went to the live Sheet.
+- Chromium: every page at 390 and 1440 px; Home also from 360 to 1920 px wide, in landscape, with reduced
+  motion, without JavaScript, and without WebGL. No sideways scroll and no script errors. Keyboard
+  through the Index and the story. WebKit (Safari 18.0's engine): every page loads without errors or
+  overflow.
+- `scripts/serve.mjs` answers with production's headers, redirects, and 404.
+- Live prices: CoinGecko is asked twice before the server falls back on the last good prices, which stand
+  for ten minutes under their own time. The page asks again every minute while it is in view, and after 5,
+  10, and 20 seconds if it was given an old copy. Five tests cover this, with a slow sheet, a refused
+  request, and a hidden tab.
+- Between semesters: with no event listed, Events shows the "Soon" panel, and the Index, Home, Join, and
+  the footer say new meeting times are coming. The two old lines are kept in the event guide.
+- The new logo in the header, footer, 404 page, browser tab, and phone icon; the footer's FOBC and the link
+  preview in the same block letters. The header fits 390, 360, and 320 px without wrapping.
+- 24 tests in `scripts/test/`, run by CI with the page and link checks.
+- Not checked: real phones, and whether Chrome prefetches in production (`public/prefetch.json`).
+
+## October 12 — Home scroll refinements
+
+Removed mobile Fig. labels while retaining the Roman chapter kickers. The globe
+faces Boston earlier, fills the figure with maroon pixels, then reveals the
+regional coastline outward at viewport scale. Greater Boston’s caption continues
+through the handoff. The sticky stage starts below the header and its progress
+counts the first scroll pixel, removing the preliminary page shift and zoom pause.
+
+Verified at 1440×900 and 375×812: stage top stays at 68px / 64px from progress 0
+to .015; mobile Fig. labels take no space; no horizontal overflow; pixel field,
+coastline reveal, and final portfolio render correctly. Reduced motion renders
+four static chapter images with explicit offscreen dimensions (the hidden canvas
+previously produced empty images). JavaScript syntax and diff whitespace checks
+pass. Physical-device testing remains a follow-up.
+
+## October 12 — production release and audit
+
+[PR #1](https://github.com/aymanbaba2/FOBC-GitHub-repository/pull/1), after a local audit and a Vercel
+preview. Checked on `www.bcfintech.org`: every page, the redirects, the 404s for private paths, and the
+cache and security headers.
+
+The audit corrected secondary-text contrast, phone navigation without scripts, what a screen reader
+could reach behind the open Index, its state after going back, and the `#materials` and `#upcoming`
+links. No form was sent. Real phones and slow connections were left for later.
+
 ## October 12 — load audit, running head, portrait focus
 
 - Portfolio (and the Home Index NAV) now paint the saved snapshot instantly and swap in
@@ -28,7 +93,7 @@
 
 - “The book” renamed Portfolio (`portfolio.html`, `/portfolio`); copy tightened on every page.
 - About folded into Events (“What we cover”) and Join (“How membership works”);
-  `/about` and `/about.html` permanently redirect to `/join#membership` (Vercel and `_redirects`).
+  `/about` and `/about.html` permanently redirect to `/join#membership`.
 - Phone bottom bar removed; header Index and Join remain. Story chapter rail restyled
   on a paper plate with roman numerals and a maroon progress line.
 - Checked at 1440px and 375px: no overflow; no console errors after a clean load.
@@ -59,8 +124,8 @@
 - Index overlay checked: opens from the header, focus moves to Close, `aria-expanded`
   updates, and keyboard focus fills a column's maroon bar. The header switches to night
   over the story and back to paper after it.
-- `portfolio.html` renders live: sheet and CoinGecko both live, #1 of 17 (Villanova's
-  leaderboard row now has a value). Fixed a late-JSONP ReferenceError after a timeout.
+- `portfolio.html` renders live: sheet and CoinGecko both live. Fixed a late-JSONP
+  ReferenceError after a timeout.
 - 1440px and 375px: no horizontal overflow; logo shown in full color on every surface.
 
 ## October 12 — v3 "Pixel Planet" scroll story and live book
@@ -75,166 +140,3 @@
   outperformance hidden. Live at the time: sheet and CoinGecko both live, #1 of 16.
 - Not yet verified in a real browser setting: reduced-motion stills and the no-WebGL
   fallback (code paths reviewed only), real phones, and frame time on low-end devices.
-
-## October 12 — Brand system v2 ("Dark Institutional") redesign
-
-- Every public page moved to the v2 tokens, Geist / Geist Mono / Instrument
-  Serif, a sticky translucent header, and the new footer. Class names used by
-  EVENT_GUIDE templates are unchanged; Join and RSVP payloads are untouched.
-- Home rebuilt: canvas ledger field (static SVG fallback), live price tape and
-  holdings from one CoinGecko request (live response verified: seven assets,
-  book total rendered), facts band, Next up card, pillars, archive cards.
-  GSAP and the pixel handoff were removed; reveals use IntersectionObserver.
-- Browser checks at 1440px and 375px: no horizontal overflow; mobile quick nav,
-  Holdings disclosure, and pocket date unchanged in behavior.
-- Real-phone testing remains outstanding.
-
-## September 19 — Vishal Karir event replacement
-
-- Replaced the canceled September 21 session on Home and Events with Vishal
-  Karir, CFA, September 24, 2026, 6:30–7:30 PM, in person at 245 Beacon Street,
-  Room 205. Cancellation and Investment Committee attendance notices are present.
-- Chromium checks passed at 375, 390, 1024, and 1440px without page overflow.
-  Reviewed Home/mobile and Events/desktop captures. The existing typography,
-  VK fallback visual, name/email form, and single submit button fit the layout.
-- Verified the resolved Home link reaches the new form within public/ despite
-  the Home base element; confirmed Calendar dates, timezone, and room.
-- Mocked RSVP error/retry/success passed with the new exact event source.
-  An isolated Apps Script mock confirmed all five routes: Vishal, Kevin,
-  Solana, canceled DeFi, and Join. Existing rows are not migrated or deleted.
-- Materials retains two entries and mobile preview lazy loading. The layout
-  detector and diff whitespace checks passed. No live submissions were sent.
-- Approved email and Telegram copy is saved in
-  `announcements/vishal-karir-september-24.md`, outside the public upload.
-
-Release dependency: update the bound Apps Script with `sheet/Code.gs`, preserving
-any live spreadsheet/inbox configuration, then edit the existing deployment to
-use a new version. Confirm the intended tab before publishing public/. The local
-source update does not update the live deployment. No site publication, backend
-deployment, or announcement sending was performed in this change.
-
-## September 17 event rollover and RSVP
-
-Verified locally in Chromium at 375px, 390px, 1024px, and 1440px. Google Slides
-previews, portfolio prices, and the RSVP endpoint were mocked; no live form
-submission was sent.
-
-- Home and Events agree on Monday, September 21, 2026, 5:30–6:30 PM, the
-  pending Boston College room, and “Putting Capital to Work: Yield Strategies
-  in DeFi.” Home’s primary action leads to the event RSVP form.
-- The RSVP form preserves the existing name/email payload and uses the unique
-  source `Event RSVP — DeFi Yield Strategies`. `sheet/Code.gs` maps it to the
-  dedicated `DeFi Yield Strategies RSVP` tab. The Apps Script must be versioned
-  and redeployed before the public site is updated.
-- The Google Calendar URL carries the correct title, local date/time,
-  `America/New_York` timezone, pending location, and description.
-- Solana Across Campuses no longer appears in Upcoming. Its September 17 deck,
-  “Blockchain as Financial Infrastructure,” is first in Materials and in Home’s
-  latest-meeting link.
-- Materials has two newest-first entries. The new Slides preview loads when the
-  Materials view opens on desktop and only when its disclosure opens on mobile;
-  the direct resource remains usable without JavaScript.
-- Responsive overflow, Home/Events synchronization, mobile and desktop layouts,
-  no-JavaScript materials access, JavaScript syntax, and diff whitespace pass.
-  The layout detector returned no findings.
-
-The connected Drive account can read the Solana deck. Anonymous access remains
-a signed-out browser check before release. Nothing was published or submitted.
-
-## Current mobile pocket guide — September 15, 2026
-
-Verified locally in Chromium with mocked prices, Google Slides preview content,
-and Apps Script responses. No live registrations were sent.
-
-- All eight page templates checked at 375×844 and 390×844.
-- Home additionally checked at 320×667, 667×375 landscape, 767×844, and 768×900.
-- Desktop baseline: eight templates at 1024×900 and 1440×900, using equivalent
-  loaded portfolio prices and reduced motion. All 16 geometry comparisons and
-  all 16 PNG screenshots were identical before and after the mobile redesign.
-- Mobile Home has no pixel overlay, spacer, scroll cue, or event translation.
-  The event title is visible above bottom navigation in the first 390×844 viewport.
-- Bottom navigation has four labeled destinations, correct Events/Materials hash
-  state, and browser back/forward support. Editing a form field hides the bar;
-  leaving the field restores it. Safe-area insets and bottom content padding are
-  present; physical keyboard/browser chrome behavior remains a device check.
-- Holdings stay collapsed without triggering a request, then load once on first
-  expansion. All seven assets, total, long values, failures, and repeated expansion
-  were checked. Desktop loading remains deferred near view.
-- Without JavaScript, semantic holdings rows retain names and quantities,
-  biographies stay expanded, and navigation and resource links remain available.
-- Materials keep direct slides, recording, transcript, and folder links.
-  Mobile preview loads only on expansion; desktop preview loads on tab activation.
-  Direct hash navigation and keyboard tab switching pass.
-- Join required-field validation, mocked failure/retry, success, and
-  `full_time: "yes"` pass. Field names and endpoint remain unchanged.
-- Breakpoint resizing, one desktop pixel layer / zero mobile layers, reduced
-  motion, enlarged text, failed animation script, and page overflow checks pass.
-- Independent visual review accepted the composition and flagged one Materials
-  focus-order issue. Details/resources now precede the disclosure/preview in HTML;
-  named desktop grid areas retain the existing visual arrangement.
-  Final review approved the fix with no outstanding material findings. Keyboard
-  traversal passed slides → recording → transcript → folder → preview → iframe;
-  the affected desktop geometry remained unchanged at 1024px and 1440px.
-
-The layout detector returned no findings. Supporting test captures are local
-artifacts, not part of the public upload.
-
-## Content and deployment boundaries
-
-`public/` remains the only maintained and deployable website. No duplicate
-mobile site, mobile URL, packaging step, new dependency, or backend was introduced.
-The new mobile stylesheet and enhancement script total approximately 4.6KB gzip;
-the stylesheet applies only below 768px.
-
-The September 14 Drive folder and its Slides, MP3, and DOCX files were verified
-through the connected account. Anonymous public access was not verified. Test the
-folder and every resource while signed out before publishing. New meeting folders
-require a manual website entry; there is no automatic Drive synchronization.
-
-Backend source, documentation, and club materials remain outside `public/`.
-Local-file testing cannot verify Cloudflare extensionless routes, redirect rules,
-custom domains, or HTTP 404 behavior. Validate those on a preview deployment.
-
-## Release checks still required
-
-- Review Home and destination pages on an actual phone, including iOS Safari:
-  safe areas, browser chrome, keyboard transitions, rotation, tap targets,
-  disclosure scrolling, and bottom navigation.
-- Check resource permissions and real Slides rendering while signed out.
-- Measure production performance on a throttled mobile connection. Previous Home
-  transfer was approximately 226KB gzip before this change, excluding deferred
-  imagery/data; this is not a current production benchmark. Targets remain
-  LCP ≤2.5s, CLS ≤0.1, and initial compressed transfer below 350KB.
-- Verify preview deployment routes and the final event details before release.
-
-Nothing was published, pushed, committed, or redeployed. Follow
-[DEPLOYMENT.md](DEPLOYMENT.md) for the separate publication step.
-
-## October 12 — audited Vercel production release
-
-Published through PR #1 (merge `467779e`) after the local audit and a successful
-protected Vercel preview. Production deployment and custom-domain route checks
-passed; full release evidence is in VERCEL_DEPLOYMENT.md and
-RELEASE_AUDIT_2026-10-12.md. The earlier historical statements that nothing was
-published refer to those individual validation entries, not this release.
-
-Corrected secondary-text contrast, mobile no-script navigation, Index modal
-background isolation and cache restoration, and native Materials/Upcoming hash
-targets. Apps Script and Join payload code remain unchanged. Physical-phone and
-throttled Core Web Vitals checks remain follow-ups.
-
-
-## October 12 — Home scroll refinements
-
-Removed mobile Fig. labels while retaining the Roman chapter kickers. The globe
-faces Boston earlier, fills the figure with maroon pixels, then reveals the
-regional coastline outward at viewport scale. Greater Boston’s caption continues
-through the handoff. The sticky stage starts below the header and its progress
-counts the first scroll pixel, removing the preliminary page shift and zoom pause.
-
-Verified at 1440×900 and 375×812: stage top stays at 68px / 64px from progress 0
-to .015; mobile Fig. labels take no space; no horizontal overflow; pixel field,
-coastline reveal, and final portfolio render correctly. Reduced motion renders
-four static chapter images with explicit offscreen dimensions (the hidden canvas
-previously produced empty images). JavaScript syntax and diff whitespace checks
-pass. Physical-device testing remains a follow-up.

@@ -1,19 +1,40 @@
 const SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxGDPcKHdnr8zchUXPf8QtY_NnwtELqb4JcNU0O_Otg6kLGCTR4_29LvpshoPmSh152/exec";
 
+// Finished events leave on their own; when none is left, the "coming soon" panel takes their place.
+(() => {
+  const list = document.querySelector(".program-list");
+  list?.querySelectorAll("[data-ends]").forEach(entry => { if (FOBCEvents.over(entry.dataset.ends)) entry.remove(); });
+  if (list && !list.children.length) {
+    list.hidden = true;
+    document.querySelector(".pending-events").hidden = false;
+  }
+  document.querySelectorAll("[data-rsvp-start]").forEach(button => { button.textContent = FOBCEvents.rsvp(button.dataset.rsvpStart, button.textContent); });
+})();
+
 const eventTabs = Array.from(document.querySelectorAll(".events-view-tab"));
 const eventPanels = Array.from(document.querySelectorAll(".events-view-panel"));
 const tabList = document.querySelector(".events-view-switch");
-const materialsMobile = matchMedia('(max-width: 767px)');
 
-function loadVisiblePreviews() {
-  document.querySelectorAll('.events-view-panel:not([hidden]) iframe[data-src]').forEach(frame => {
-    if (!materialsMobile.matches || !frame.closest('.material-preview').hidden) {
-      if (!frame.hasAttribute('src')) frame.src = frame.dataset.src;
-    }
-  });
+// A Google Slides embed costs megabytes, so each deck starts as a picture of its first slide and
+// becomes the live deck when asked for: a click here, or "Preview slides" on a phone.
+// Without JS the picture links to the deck.
+function openDeck(cover) {
+  const frame = document.createElement("iframe");
+  frame.title = `${cover.dataset.deck} slides`;
+  frame.allowFullscreen = true;
+  frame.src = cover.dataset.embed;
+  cover.replaceWith(frame);
+  return frame;
 }
-document.addEventListener('fobc:disclosure', loadVisiblePreviews);
-materialsMobile.addEventListener('change', loadVisiblePreviews);
+document.addEventListener("click", event => {
+  const cover = event.target.closest?.("a[data-embed]");
+  if (!cover || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openDeck(cover).focus();
+});
+document.addEventListener("fobc:disclosure", event => {
+  if (event.detail.expanded) event.target.querySelectorAll("a[data-embed]").forEach(openDeck);
+});
 
 function selectEventsView(selectedTab, updateHash = false) {
   if (!selectedTab) return;
@@ -29,13 +50,11 @@ function selectEventsView(selectedTab, updateHash = false) {
     panel.setAttribute("aria-labelledby", panel.id.replace("-panel", "-tab"));
     panel.tabIndex = 0;
   });
-  loadVisiblePreviews();
   if (updateHash) {
     const hash = selectedTab.id === "materials-tab" ? "#materials" : "#upcoming";
     // file: previews may disallow pushState; native hash links remain the fallback.
     try { history.pushState(null, "", hash); } catch { location.hash = hash; }
   }
-  window.dispatchEvent(new Event('fobc:viewchange'));
 }
 function viewFromHash() {
   selectEventsView(document.getElementById(location.hash === "#materials" ? "materials-tab" : "upcoming-tab"));

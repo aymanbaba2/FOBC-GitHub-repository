@@ -1,24 +1,6 @@
-/* Mobile pocket guide: shared content, reversible enhancements, no route forks. */
+/* Phones: long details fold behind a button. Same content everywhere; without this script it is all open. */
 (() => {
   const mobile = matchMedia('(max-width: 767px)');
-  const eventDate = document.querySelector('.next-event-date time');
-  if (eventDate && /^\d{4}-\d{2}-\d{2}$/.test(eventDate.dateTime)) {
-    const date = new Date(eventDate.dateTime + 'T12:00:00');
-    const stamp = document.createElement('span');
-    stamp.className = 'mobile-only pocket-date';stamp.setAttribute('aria-hidden', 'true');
-    const month = document.createElement('span');
-    month.textContent = date.toLocaleDateString('en-US', { month: 'short' });
-    const day = document.createElement('strong');day.textContent = String(date.getDate());
-    stamp.append(month, day);document.querySelector('.next-event-inner')?.prepend(stamp);
-  }
-  function editing() {
-    const active = document.activeElement;
-    document.body.classList.toggle('pocket-editing', mobile.matches && !!active?.matches('input, select, textarea, [contenteditable="true"]'));
-  }
-  document.addEventListener('focusin', editing);
-  document.addEventListener('focusout', () => requestAnimationFrame(editing));
-  mobile.addEventListener('change', editing);
-
   // Buttons are an enhancement: unenhanced content stays expanded and usable.
   const disclosures = [];
   function disclosure(content, label, openLabel, name) {
@@ -44,8 +26,7 @@
     });
     disclosures.push(sync);sync();
   }
-  if (document.body.dataset.page !== 'portfolio') disclosure(document.querySelector('#book-content'), 'View holdings', 'Close holdings');
-  document.querySelectorAll('.officer').forEach(officer => disclosure(officer.querySelector('.bio'), 'Read biography', 'Close biography', officer.querySelector('h2')?.textContent));
+  document.querySelectorAll('.officer:not(.is-open)').forEach(officer => disclosure(officer.querySelector('.bio'), 'Read biography', 'Close biography', officer.querySelector('h2')?.textContent));
   document.querySelectorAll('.material-preview').forEach(preview => disclosure(preview, 'Preview slides', 'Close preview', preview.closest('.material-entry')?.querySelector('h3')?.textContent));
   mobile.addEventListener('change', () => disclosures.forEach(sync => sync()));
 })();
